@@ -72,7 +72,7 @@ const ProjectPage: React.FC<{ project: typeof projects[0], index: number }> = ({
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden p-8 md:p-10">
+        <div className={`grid grid-cols-1 gap-8 mt-8 bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden p-8 md:p-10 ${project.id === 'ai-courseware' ? 'lg:grid-cols-2' : 'lg:grid-cols-3'}`}>
           
           {/* 左侧：职责 */}
           <motion.div
@@ -80,12 +80,12 @@ const ProjectPage: React.FC<{ project: typeof projects[0], index: number }> = ({
              whileInView={{ opacity: 1, x: 0 }}
              viewport={{ once: true }}
              transition={{ duration: 0.5, delay: 0.2 }}
-             className="space-y-6"
+             className={`space-y-6 ${project.id !== 'ai-courseware' ? 'lg:col-span-2' : ''}`}
           >
             <h3 className="text-base font-bold text-indigo-600 uppercase tracking-wider mb-6 flex items-center gap-2">
               <GanttChartSquare className="w-5 h-5"/> 个人职责
             </h3>
-            <ul className="space-y-4 text-base text-slate-700 bg-slate-50 p-6 rounded-lg border-l-2 border-indigo-200">
+            <ul className="space-y-3 text-base text-slate-700 bg-slate-50 p-4 rounded-lg border-l-2 border-indigo-200">
               {project.responsibilities.map((resp, i) => {
                 const idx = resp.indexOf("：");
                 const [titleRaw, desc] = idx === -1 ? [resp, ""] : [resp.slice(0, idx), resp.slice(idx + 1)];
@@ -118,14 +118,14 @@ const ProjectPage: React.FC<{ project: typeof projects[0], index: number }> = ({
              transition={{ duration: 0.5, delay: 0.3 }}
              className="flex flex-col gap-6"
           >
-            <div className="flex-1 space-y-6">
-              <h3 className="text-base font-bold text-indigo-600 uppercase tracking-wider mb-6 flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5"/> 项目成就
+            <div className="flex-1 space-y-3">
+              <h3 className="text-sm font-bold text-indigo-600 uppercase tracking-wider mb-3 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4"/> 项目成就
               </h3>
-              <ul className="space-y-4 text-base text-slate-700 bg-slate-50 p-6 rounded-lg border-l-2 border-indigo-200">
+              <ul className="space-y-2 text-sm text-slate-700 bg-slate-50 p-4 rounded-lg border-l-2 border-indigo-200">
                 {project.achievements.map((ach, i) => (
-                  <li key={i} className="flex gap-3 text-slate-800 leading-relaxed font-medium">
-                     <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2"></span>
+                  <li key={i} className="flex gap-2 text-slate-800 leading-snug font-medium">
+                     <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5"></span>
                      {ach}
                   </li>
                 ))}
