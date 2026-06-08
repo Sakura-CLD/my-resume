@@ -1,0 +1,150 @@
+<h2>逐模块讲解流程图</h2>
+<p>这一部分用于对外介绍流程图里的每个模块。讲解重点不是“节点很多”，而是说明这些节点如何把一个模糊的 AI 改写需求，拆成可配置、可分流、可批量、可质检的产品流程。</p>
+
+<h3>模块 1：输入治理与准入门禁</h3>
+<p><b>这个模块负责回答：</b>这篇讲稿是否适合进入当前工作流？如果适合，应该用什么结构进入后续处理？</p>
+<table>
+  <colgroup><col width="140"/><col width="300"/><col width="360"/></colgroup>
+  <thead><tr><th background-color="light-gray">节点</th><th background-color="light-gray">作用</th><th background-color="light-gray">输出给下游什么</th></tr></thead>
+  <tbody>
+    <tr><td><b>开始</b></td><td>接收原始稿件和参数，包括 input、Fenduan、IP、Student、Style、subject。</td><td>提供后续所有节点共同引用的基础变量。</td></tr>
+    <tr><td><b>学科判断</b></td><td>判断 subject 是否为英语。当前工作流对英语内容提前结束。</td><td>输出准入结果，决定是否继续风格化链路。</td></tr>
+    <tr><td><b>结构化分段与解析</b></td><td>根据分段符将长讲稿拆成结构化段落，并提取原始讲稿、核心知识点、学习目标。</td><td>输出 structured_segments、script_list 等结构化数据，供大纲分析、批量改写和完整性校验使用。</td></tr>
+  </tbody>
+</table>
+<callout background-color="light-gray" border-color="gray">
+  <p><b>面试讲法：</b>我没有让模型直接吃一整篇长稿，而是先用输入治理定义工作流边界，再把长文本拆成可批量处理、可校验的结构化段落。这样后续生成才有稳定输入，也能避免长文本上下文失控。</p>
+</callout>
+
+<h3>模块 2：体裁、IP 与用户画像配置</h3>
+<p><b>这个模块负责回答：</b>这篇讲稿应该用什么语言边界、角色口吻和学生适配方式来生成？</p>
+<table>
+  <colgroup><col width="150"/><col width="300"/><col width="360"/></colgroup>
+  <thead><tr><th background-color="light-gray">节点</th><th background-color="light-gray">作用</th><th background-color="light-gray">容易混淆的点</th></tr></thead>
+  <tbody>
+    <tr><td><b>体裁选择</b></td><td>根据 Style 判断题材类型，决定情感温度、表达边界和是否适合强风格化。</td><td>体裁不是文案标签，而是生成边界。例如严肃题材要克制，概念讲解可以更生活化。</td></tr>
+    <tr><td><b>IP 选择</b></td><td>根据用户选择的 IP 分流到不同人设配置。</td><td>这是路由节点，只负责选哪套 IP，不直接生成语言。</td></tr>
+    <tr><td><b>IP 风格化参数</b></td><td>沉淀角色设定、思维模式、互动比例、情绪温度、禁忌等规则。</td><td>参数是“规则说明书”，告诉模型应该怎么扮演角色。</td></tr>
+    <tr><td><b>IP 语料</b></td><td>提供角色表达样本，供语言润色和风格校准参考。</td><td>语料是“语言样本库”，帮助最终文本更像这个 IP。</td></tr>
+    <tr><td><b>目标用户画像获取</b></td><td>按 Student 查询学生画像，包括年龄、认知水平、兴趣点和语言理解能力。</td><td>用户画像决定例子难度、互动密度和语言复杂度。</td></tr>
+  </tbody>
+</table>
+<callout background-color="light-blue" border-color="blue" text-color="blue">
+  <p><b>相似节点区分：</b>IP 参数和 IP 语料最容易混淆。参数负责“规则”，比如角色性格、禁忌和互动比例；语料负责“口吻样本”，比如这个角色常用什么表达。前者控制方向，后者校准语言质感。</p>
+</callout>
+
+<h3>模块 3：原文理解与教学策略规划</h3>
+<p><b>这个模块负责回答：</b>原文到底在讲什么？哪些信息必须保留？哪些地方需要例子帮助学生理解？</p>
+<table>
+  <colgroup><col width="150"/><col width="310"/><col width="350"/></colgroup>
+  <thead><tr><th background-color="light-gray">节点</th><th background-color="light-gray">输出内容</th><th background-color="light-gray">下游用途</th></tr></thead>
+  <tbody>
+    <tr><td><b>原文大纲分析</b></td><td>输出原文总段落数、章节结构、段落要点、红线清单、例子、逻辑关系、衔接点和切分建议。</td><td>给风格化策略制定、改写、组装和完整性校验提供结构依据。</td></tr>
+    <tr><td><b>实例化分析</b></td><td>判断是否需要生活化实例，并输出实例密度、植入段落、对应知识点、实例建议和设计理由。</td><td>让后续改写在指定位置加入合适例子，而不是模型临时乱举例。</td></tr>
+  </tbody>
+</table>
+<p><b>实例：</b>如果原文讲“电流通过小灯泡，小灯泡会发光”，模块 3 不会直接改写成风格化语言，而是先输出：这一段讲电流与发光现象；红线包括“电流”“小灯泡发光”等科学事实；可使用的实例是“把电路比作一条能量通道”；段落关系是“现象到原因”。后续改写可以更生动，但不能把科学关系讲错。</p>
+<callout background-color="light-gray" border-color="gray">
+  <p><b>面试讲法：</b>模块 3 的价值在于把原文从自然语言变成可审查的中间资产。大纲分析锁住结构和红线，实例化分析规划教学辅助，两者共同解决 AI 改写最容易出现的漏点和乱发挥问题。</p>
+</callout>
+
+<h3>模块 4：包装策略分流</h3>
+<p><b>这个模块负责回答：</b>这篇内容应该使用哪一种包装方式，包装强度应该多高？</p>
+<table>
+  <colgroup><col width="170"/><col width="290"/><col width="350"/></colgroup>
+  <thead><tr><th background-color="light-gray">节点或策略</th><th background-color="light-gray">判断逻辑或输出</th><th background-color="light-gray">讲解重点</th></tr></thead>
+  <tbody>
+    <tr><td><b>包装策略适用性判断</b></td><td>通过 subject、grade、style 判断是否进入强包装。工作流中排除语文、政治；小学到初中且体裁为概念/知识讲解时更适合强包装。</td><td>这是“能不能强包装”的门禁，不是具体包装方案。</td></tr>
+    <tr><td><b>包装策略分流</b></td><td>根据适用性判断结果进入不同策略路径。</td><td>这是“走哪条路”的路由，不负责写具体话术。</td></tr>
+    <tr><td><b>顾爷策略</b></td><td>输出口语化讲解节奏、犀利点评点、比喻方向、包袱位置和段落收束方式。</td><td>适合需要强个人风格、讲解节奏和观点感的内容。</td></tr>
+    <tr><td><b>侦探/探险策略</b></td><td>输出任务设定、角色定位、线索结构、闯关步骤和庆祝式结尾。</td><td>适合中低龄学生的概念讲解，把学生定位为解决问题的主角。</td></tr>
+    <tr><td><b>常规风格化策略</b></td><td>输出克制的表达优化规则：保留原结构，只调整语气、过渡、顺滑度和少量 IP 表达。</td><td>适合严肃、审美化或不宜游戏化的内容。</td></tr>
+  </tbody>
+</table>
+<p><b>实例：</b>同样是讲“分类”，低龄数学内容可以走侦探/探险策略，把分类包装成“整理线索、找到规律、完成任务”；如果是顾爷风格讲解，可以走顾爷策略，用“先别急着背，先看它到底解决了什么问题”的方式强化口语节奏；如果是严肃题材，则走常规风格化，只做清晰化和适度润色。</p>
+<callout background-color="light-blue" border-color="blue" text-color="blue">
+  <p><b>相似节点区分：</b>包装策略适用性判断是“是否适合强包装”，包装策略分流是“选择哪条策略路”，顾爷/侦探/常规策略是“具体输出什么包装说明”。这三个层级不能混讲。</p>
+</callout>
+
+<h3>模块 5：风格化生产与组装</h3>
+<p><b>这个模块负责回答：</b>如何把前面的理解、策略、IP 参数和包装方案真正变成完整讲稿？</p>
+<table>
+  <colgroup><col width="150"/><col width="300"/><col width="360"/></colgroup>
+  <thead><tr><th background-color="light-gray">节点</th><th background-color="light-gray">作用</th><th background-color="light-gray">输出</th></tr></thead>
+  <tbody>
+    <tr><td><b>风格化策略制定</b></td><td>综合原文、体裁、目标用户、IP 人设、实例规划、原文大纲和包装策略，生成重写策略。</td><td>输出一份“风格化写作说明书”，包括语言模式、情感温度、红线内容、可改写区域和禁止事项。</td></tr>
+    <tr><td><b>保护词库</b></td><td>沉淀必须保护的教学结构词和关键概念。</td><td>给改写节点提供不可随意替换的词和关系。</td></tr>
+    <tr><td><b>风格化改写</b></td><td>对 structured_segments 进行批量改写。工作流里 batchSize 为 100，concurrentSize 为 10。</td><td>输出每个结构化段落的风格化版本。</td></tr>
+    <tr><td><b>数组组装</b></td><td>把批量改写结果收集成可继续处理的数组或文本集合。</td><td>解决批量生成后的结果整理问题。</td></tr>
+    <tr><td><b>组装</b></td><td>把分段结果按大纲顺序、衔接逻辑和讲稿结构合成为完整稿。</td><td>输出完整风格化讲稿初稿。</td></tr>
+  </tbody>
+</table>
+<callout background-color="light-gray" border-color="gray">
+  <p><b>相似节点区分：</b>风格化策略制定是“先写生成规则”，风格化改写是“按规则逐段生成”，数组组装是“收集批量结果”，组装是“形成完整讲稿”。这四个节点共同解决长文本生成的稳定性问题。</p>
+</callout>
+
+<h3>模块 6：质量控制与最终交付</h3>
+<p><b>这个模块负责回答：</b>如何保证最终稿既有风格，又没有漏掉知识点、改错事实或过度发挥？</p>
+<table>
+  <colgroup><col width="150"/><col width="300"/><col width="360"/></colgroup>
+  <thead><tr><th background-color="light-gray">节点</th><th background-color="light-gray">检查重点</th><th background-color="light-gray">解决的风险</th></tr></thead>
+  <tbody>
+    <tr><td><b>完整性校验</b></td><td>对照原文大纲、核心知识点、学习目标和结构化段落，检查是否漏点、断逻辑或偏离目标。</td><td>解决“讲得好听但少了内容”的问题。</td></tr>
+    <tr><td><b>语言润色</b></td><td>根据 IP 语料和教学表达要求，让语言更顺、更像角色、更适合学生听。</td><td>解决“内容正确但不像可讲稿”的问题。</td></tr>
+    <tr><td><b>风格化讲稿质检</b></td><td>最终检查红线、事实、语气、包装强度和是否新增无关内容。</td><td>解决“最后一步又引入新错误”的问题。</td></tr>
+    <tr><td><b>结束</b></td><td>输出最终通过质检的讲稿。</td><td>形成可交付产物。</td></tr>
+  </tbody>
+</table>
+<p><b>实例：</b>如果原文有三个学习目标，改写稿只覆盖了两个，完整性校验要把遗漏目标补回来；如果语言润色让语气过度游戏化，最终质检要把语气调回合适范围，但不能新增案例或改动知识点。</p>
+<callout background-color="light-gray" border-color="gray">
+  <p><b>面试讲法：</b>我把质量控制拆成完整性、语言和最终质检三层，是因为 AI 内容产品不能只看生成结果是否流畅。完整性管有没有漏，语言润色管能不能讲，最终质检管有没有跑偏。这是从 Demo 到可交付工作流的关键差异。</p>
+</callout>
+
+<h2>相似节点速查表</h2>
+<table>
+  <colgroup><col width="210"/><col width="280"/><col width="330"/></colgroup>
+  <thead><tr><th background-color="light-gray">容易混淆的节点</th><th background-color="light-gray">区别</th><th background-color="light-gray">对外讲法</th></tr></thead>
+  <tbody>
+    <tr><td><b>IP 参数 vs IP 语料</b></td><td>参数是角色规则，语料是表达样本。</td><td>一个控制角色怎么想，一个校准角色怎么说。</td></tr>
+    <tr><td><b>原文大纲分析 vs 实例化分析</b></td><td>大纲分析保护结构和红线，实例化分析规划教学例子。</td><td>一个保证不丢原文，一个保证学生听得懂。</td></tr>
+    <tr><td><b>适用性判断 vs 策略分流</b></td><td>适用性判断决定是否强包装，策略分流决定走哪条包装路线。</td><td>先判断能不能包，再判断怎么包。</td></tr>
+    <tr><td><b>风格化策略制定 vs 风格化改写</b></td><td>策略制定输出生成规则，改写节点执行生成。</td><td>先写说明书，再按说明书施工。</td></tr>
+    <tr><td><b>数组组装 vs 组装</b></td><td>数组组装收集批量结果，组装生成完整讲稿。</td><td>一个处理数据集合，一个形成最终文本结构。</td></tr>
+    <tr><td><b>完整性校验 vs 语言润色 vs 最终质检</b></td><td>完整性看有没有漏，润色看是否顺，质检看是否跑偏。</td><td>三者分别管覆盖度、表达质量和最终风险。</td></tr>
+  </tbody>
+</table>
+
+<h2>我在这个项目中做的事情</h2>
+<p>这个项目的核心贡献不是写某一个 Prompt，而是把“教学讲稿风格化”拆成一套可复用的 AI 工作流，并明确每个模块的输入、输出、边界和质量标准。</p>
+<ol>
+  <li>设计工作流输入字段和准入规则，明确哪些内容能进入这条链路，哪些内容应提前结束。</li>
+  <li>把长讲稿拆成结构化段落，让后续改写、组装和校验都有稳定数据基础。</li>
+  <li>把体裁、IP、用户画像拆成独立上下文模块，让风格化从单一提示词升级为可配置能力。</li>
+  <li>设计包装策略分流，在顾爷策略、侦探/探险策略和常规风格化策略之间控制包装强度。</li>
+  <li>设计批量改写、数组组装和完整稿组装链路，提高长文本处理效率。</li>
+  <li>设计红线、保护词库、完整性校验、语言润色和最终质检，降低漏点、误改和幻觉风险。</li>
+</ol>
+
+<h2>AI 产品经理核心能力</h2>
+<p>这一部分需要保留，并且要按工作流证据来讲。不要只说“会用 AI”，而要说明我如何把 AI 能力变成稳定的产品流程。</p>
+<table>
+  <colgroup><col width="170"/><col width="320"/><col width="330"/></colgroup>
+  <thead><tr><th background-color="light-gray">AI 产品经理能力</th><th background-color="light-gray">工作流证据</th><th background-color="light-gray">面试讲法</th></tr></thead>
+  <tbody>
+    <tr><td><b>AI 工作流架构设计</b></td><td>从输入治理、上下文配置、原文理解、策略分流、生成组装到最终质检，形成完整链路。</td><td>我能把模糊 AI 需求拆成稳定流程，而不是依赖一次性提示词。</td></tr>
+    <tr><td><b>上下文工程</b></td><td>将 input、Fenduan、Style、Student、subject、IP 参数、IP 语料、用户画像分别作为上下文源。</td><td>我能设计模型需要的上下文结构，让生成方向、学生适配和角色风格可控。</td></tr>
+    <tr><td><b>Prompt Chain 设计</b></td><td>大纲分析、实例化分析、风格化策略、风格化改写、组装、完整性校验、润色、质检分别承担不同任务。</td><td>我能把复杂生成拆成多阶段链路，提高中间结果可审查性。</td></tr>
+    <tr><td><b>策略路由设计</b></td><td>学科判断、IP 选择、包装策略适用性判断、包装策略分流构成多层条件路由。</td><td>我能根据业务规则决定什么时候用哪种策略，而不是所有内容一刀切。</td></tr>
+    <tr><td><b>IP 人设参数化</b></td><td>IP 风格化参数和 IP 语料分别控制角色规则与语言样本，并进入策略制定和语言润色。</td><td>我能把抽象人设拆成模型可读取、可复用、可约束的参数。</td></tr>
+    <tr><td><b>教学内容理解与保真设计</b></td><td>原文大纲分析提取红线、例子、逻辑、衔接点和切分建议。</td><td>我能让 AI 先理解内容再生成，避免为了风格化牺牲事实和教学目标。</td></tr>
+    <tr><td><b>策略包装与体验设计</b></td><td>顾爷策略、侦探/探险策略、常规风格化策略对应不同学生场景和表达强度。</td><td>我能把“有趣”设计成可路由的策略，而不是让模型随意发挥。</td></tr>
+    <tr><td><b>批量生成自动化</b></td><td>风格化改写节点对 structured_segments 批量处理，batchSize 为 100，concurrentSize 为 10。</td><td>我能把单次 AI 生成升级为可规模化处理长文本的自动化链路。</td></tr>
+    <tr><td><b>AI 质量评估与反幻觉治理</b></td><td>保护词库、红线机制、完整性校验、语言润色、最终质检形成多层门禁。</td><td>我能为 AI 产物设计验收标准，降低漏点、误改、跑题和幻觉风险。</td></tr>
+    <tr><td><b>产品化交付能力</b></td><td>工作流有明确输入、分支、节点职责、输出和边界。</td><td>我能把大模型能力转化为团队可复用、可解释、可交付的产品功能。</td></tr>
+  </tbody>
+</table>
+
+<h2>对外讲解话术</h2>
+<callout background-color="light-yellow" border-color="yellow">
+  <p><b>推荐表达：</b>我做的是一套教学讲稿 IP 风格化工作流。它不是让模型直接改写一篇稿子，而是先做输入治理和结构化解析，再配置体裁、用户画像和 IP 人设；接着通过原文大纲分析和实例化分析锁住原文结构、红线和教学辅助策略；之后根据包装策略适用性在顾爷策略、侦探/探险策略和常规风格化策略之间分流；最后进行批量改写、组装、完整性校验、语言润色和最终质检。这样最终稿既有风格，又能保留核心知识点、学习目标和事实红线。</p>
+</callout>

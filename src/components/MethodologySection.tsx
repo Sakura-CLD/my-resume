@@ -77,7 +77,7 @@ export function MethodologySection() {
                     {step.items.map((item, i) => (
                       <li
                         key={i}
-                        className="relative flex items-center gap-2 text-slate-500 font-medium text-base cursor-default"
+                        className="relative flex items-center gap-2 text-slate-500 font-medium text-lg cursor-default"
                         onMouseEnter={() => setHoveredItem(`${step.id}-${i}`)}
                         onMouseLeave={() => setHoveredItem(null)}
                       >

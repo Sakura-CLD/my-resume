@@ -5,7 +5,7 @@ import { Mail, Phone, MapPin } from "lucide-react";
 export function HeroSection() {
   return (
     <section id="home" className="h-[100dvh] overflow-hidden snap-start bg-slate-50 flex flex-col relative">
-      
+
       {/* Contact Info Banner */}
       <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 px-8 hidden md:flex justify-between items-center bg-white/80 backdrop-blur-md border border-slate-200 shadow-lg rounded-2xl" style={{ width: '1871px', height: '90px' }}>
          <div className="flex items-center gap-4">

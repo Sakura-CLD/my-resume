@@ -4,6 +4,29 @@ import { projects } from "../data";
 import { Dialog } from "./ui/dialog";
 import { ChevronRight, GanttChartSquare, Info, Workflow, CheckCircle2, X, Play, ChevronLeft } from "lucide-react";
 
+function RichText({ text }: { text: string }) {
+  const parts = text.split(/(\[\[.*?\]\])/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = part.match(/^\[\[(.+?)\|(.+?)\]\]$/);
+        if (!m) return <span key={i}>{part}</span>;
+        return (
+          <span key={i} className="relative group inline-block">
+            <span className="cursor-help bg-indigo-100 text-indigo-700 font-semibold px-1.5 py-0.5 rounded text-sm border border-indigo-200">
+              {m[1]}
+            </span>
+            <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 bg-slate-800 text-white text-xs rounded-lg px-3 py-2 leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-xl">
+              {m[2]}
+              <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-800" />
+            </span>
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
 export function ProjectSection() {
   return (
     <>
@@ -59,19 +82,27 @@ const ProjectPage: React.FC<{ project: typeof projects[0], index: number }> = ({
              transition={{ duration: 0.5, delay: 0.2 }}
              className="space-y-6"
           >
-            <h3 className="text-sm font-bold text-indigo-600 uppercase tracking-wider mb-6 flex items-center gap-2">
+            <h3 className="text-base font-bold text-indigo-600 uppercase tracking-wider mb-6 flex items-center gap-2">
               <GanttChartSquare className="w-5 h-5"/> 个人职责
             </h3>
-            <ul className="space-y-4 text-sm text-slate-700 bg-slate-50 p-6 rounded-lg border-l-2 border-indigo-200">
+            <ul className="space-y-4 text-base text-slate-700 bg-slate-50 p-6 rounded-lg border-l-2 border-indigo-200">
               {project.responsibilities.map((resp, i) => {
                 const idx = resp.indexOf("：");
-                const [title, desc] = idx === -1 ? [resp, ""] : [resp.slice(0, idx), resp.slice(idx + 1)];
+                const [titleRaw, desc] = idx === -1 ? [resp, ""] : [resp.slice(0, idx), resp.slice(idx + 1)];
+                const tagParts = titleRaw.split('#');
+                const title = tagParts[0];
+                const tags = tagParts.slice(1);
                 return (
                   <li key={i} className="flex gap-3">
                     <ChevronRight className="shrink-0 w-4 h-4 text-indigo-500 mt-0.5" />
                     <div>
-                      <strong className="text-slate-900 block mb-1 font-bold">{title}：</strong>
-                      <span className="text-slate-600 leading-relaxed italic">{desc}</span>
+                      <strong className="text-slate-900 mb-1 font-bold flex flex-wrap items-center gap-2">
+                        {title}：
+                        {tags.map((tag, ti) => (
+                          <span key={ti} className="text-xs font-semibold bg-indigo-50 text-indigo-600 border border-indigo-200 px-2 py-0.5 rounded-full">{tag}</span>
+                        ))}
+                      </strong>
+                      <span className="text-slate-600 leading-relaxed italic"><RichText text={desc} /></span>
                     </div>
                   </li>
                 );
@@ -88,10 +119,10 @@ const ProjectPage: React.FC<{ project: typeof projects[0], index: number }> = ({
              className="flex flex-col gap-6"
           >
             <div className="flex-1 space-y-6">
-              <h3 className="text-sm font-bold text-indigo-600 uppercase tracking-wider mb-6 flex items-center gap-2">
+              <h3 className="text-base font-bold text-indigo-600 uppercase tracking-wider mb-6 flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5"/> 项目成就
               </h3>
-              <ul className="space-y-4 text-sm text-slate-700 bg-slate-50 p-6 rounded-lg border-l-2 border-indigo-200">
+              <ul className="space-y-4 text-base text-slate-700 bg-slate-50 p-6 rounded-lg border-l-2 border-indigo-200">
                 {project.achievements.map((ach, i) => (
                   <li key={i} className="flex gap-3 text-slate-800 leading-relaxed font-medium">
                      <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2"></span>
@@ -102,12 +133,14 @@ const ProjectPage: React.FC<{ project: typeof projects[0], index: number }> = ({
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4 border-t border-slate-100">
-               <button
-                  onClick={() => setFlowOpen(true)}
-                  className="flex-1 py-4 bg-slate-100 text-slate-900 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-slate-200 transition-colors"
-               >
-                 <Workflow className="w-5 h-5" /> 查看项目流程图
-               </button>
+               {!(project as any).moreLink && (
+                 <button
+                    onClick={() => setFlowOpen(true)}
+                    className="flex-1 py-4 bg-slate-100 text-slate-900 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-slate-200 transition-colors"
+                 >
+                   <Workflow className="w-5 h-5" /> 查看项目流程图
+                 </button>
+               )}
                <button
                   onClick={() => setDetailOpen(true)}
                   className="flex-1 py-4 border-2 border-indigo-600 text-indigo-600 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-indigo-50 transition-colors"
@@ -121,6 +154,16 @@ const ProjectPage: React.FC<{ project: typeof projects[0], index: number }> = ({
                  >
                    <Play className="w-5 h-5" /> 成果展示
                  </button>
+               )}
+               {(project as any).moreLink && (
+                 <a
+                   href={(project as any).moreLink}
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   className="flex-1 py-4 bg-slate-100 text-slate-900 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-slate-200 transition-colors"
+                 >
+                   更多 <ChevronRight className="w-5 h-5" />
+                 </a>
                )}
             </div>
           </motion.div>

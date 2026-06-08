@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工作流程</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:#f0f2f8;color:#1e293b}
+
+/* 第二屏：流程图卡片样式 */
+:root {
+    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --bg: #f8f9fc;
+    --surface: #ffffff;
+    --surface2: #f1f3f8;
+    --border: rgba(0,0,0,.07);
+    --border-bright: rgba(0,0,0,.13);
+    --text: #1a1d2e;
+    --text-dim: #6b7280;
+
+    --amber: #d97706; --amber-dim: rgba(217,119,6,.08); --amber-bg: #fffbeb;
+    --indigo: #4f46e5; --indigo-dim: rgba(79,70,229,.08); --indigo-bg: #eef2ff;
+    --violet: #7c3aed; --violet-dim: rgba(124,58,237,.08); --violet-bg: #f5f3ff;
+    --blue: #1d4ed8; --blue-dim: rgba(29,78,216,.08); --blue-bg: #eff6ff;
+    --green: #059669; --green-dim: rgba(5,150,105,.08); --green-bg: #f0fdf4;
+    --orange: #ea580c; --orange-dim: rgba(234,88,12,.08);
+    --slate: #64748b; --slate-dim: rgba(100,116,139,.08);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  .flow-screen {
+    background: var(--bg);
+    background-image: radial-gradient(circle, rgba(0,0,0,.035) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--text);
+    font-family: var(--font-body);
+    padding: 60px 80px 48px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(10px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .animate { animation: fadeUp .4s ease-out both; animation-delay: calc(var(--i,0) * .07s); }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation-duration:.01ms!important; } }
+
+  .flow-screen h1 { font-size:34px; font-weight:700; letter-spacing:-1px; margin-bottom:6px; }
+  .flow-screen .subtitle { font-family:var(--font-mono); font-size:12px; color:var(--text-dim); margin-bottom:10px; }
+  .flow-screen .desc { font-size:14px; color:var(--text-dim); line-height:1.7; max-width:760px; margin-bottom:36px; }
+
+  /* ── 横向 pipeline ── */
+  .pipeline {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  /* 阶段卡片 */
+  .stage {
+    background: var(--surface);
+    border-radius: 18px;
+    border: 1.5px solid var(--border);
+    padding: 24px 20px 20px;
+    min-width: 210px;
+    flex: 1;
+    box-shadow: 0 2px 12px rgba(0,0,0,.04);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .stage-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .stage-label .dot { width:7px; height:7px; border-radius:50%; display:inline-block; }
+
+  .stage-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--border);
+    line-height: 1.4;
+  }
+
+  /* 节点 */
+  .node {
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .node-sub { font-size: 11px; font-weight:400; margin-top:4px; opacity:.7; line-height:1.5; }
+
+  .node.amber  { background:var(--amber-bg);  border:1px solid rgba(217,119,6,.25);  color:#92400e; }
+  .node.indigo { background:var(--indigo-bg); border:1px solid rgba(79,70,229,.2);   color:#3730a3; }
+  .node.violet { background:var(--violet-bg); border:1px solid rgba(124,58,237,.2);  color:#5b21b6; }
+  .node.blue   { background:var(--blue-bg);   border:1px solid rgba(29,78,216,.2);   color:#1e40af; }
+  .node.green  { background:var(--green-bg);  border:1px solid rgba(5,150,105,.2);   color:#065f46; }
+  .node.slate  { background:#f8fafc; border:1px solid rgba(100,116,139,.2); color:#475569; }
+
+  .node.sm { font-size:12px; padding:8px 11px; }
+
+  /* 并行行 */
+  .row { display:flex; gap:8px; margin-bottom:8px; }
+  .row .node { flex:1; margin-bottom:0; text-align:center; }
+
+  /* 箭头 */
+  .arr { text-align:center; color:var(--text-dim); font-size:13px; margin:5px 0; user-select:none; }
+
+  /* 判断菱形（纯CSS） */
+  .diamond-wrap { display:flex; flex-direction:column; align-items:center; margin:6px 0 8px; }
+  .diamond {
+    width: 64px; height: 64px;
+    border-radius: 5px;
+    transform: rotate(45deg);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .diamond-text { transform:rotate(-45deg); font-size:10px; font-weight:700; text-align:center; line-height:1.4; white-space:nowrap; }
+  .diamond.amber  { background:var(--amber-bg);  border:2px solid rgba(217,119,6,.4);  }
+  .diamond.amber .diamond-text  { color:#92400e; }
+  .diamond.blue   { background:var(--blue-bg);   border:2px solid rgba(29,78,216,.35); }
+  .diamond.blue .diamond-text   { color:#1e40af; }
+  .diamond-note { display:flex; justify-content:space-between; width:120px; font-size:10px; color:var(--text-dim); font-weight:600; margin-top:5px; }
+
+  /* 分组虚线框 */
+  .group {
+    border: 1.5px dashed rgba(79,70,229,.2);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    background: rgba(79,70,229,.02);
+  }
+  .group-title { font-family:var(--font-mono); font-size:9px; font-weight:600; color:var(--indigo); letter-spacing:1px; text-transform:uppercase; margin-bottom:6px; }
+
+  /* 阶段连接箭头 */
+  .stage-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    color: var(--border-bright);
+    font-size: 20px;
+    align-self: center;
+    margin-top: -20px;
+  }
+
+  /* 阶段颜色 border-top */
+  .stage.s1 { border-top: 3px solid var(--amber); }
+  .stage.s2 { border-top: 3px solid var(--indigo); }
+  .stage.s3 { border-top: 3px solid var(--violet); }
+  .stage.s4 { border-top: 3px solid var(--blue); }
+  .stage.s5 { border-top: 3px solid var(--green); }
+
+  /* callout 底部 */
+  .callout {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 3px solid var(--indigo);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 20px; font-size:13px; line-height:1.6; color:var(--text-dim);
+    margin-top: 28px; max-width: 860px;
+  }
+  .callout strong { color:var(--text); }
+
+  @media (max-width:900px) {
+    .pipeline { flex-direction:column; }
+    .stage-arrow { transform:rotate(90deg); width:auto; height:32px; margin:0 auto; }
+    .stage { min-width:unset; }
+  }
+
+/* ── Hero（同 styled-script）── */
+.hero{height:100vh;background:#f5f6fa;display:flex;align-items:center;padding:0 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(99,102,241,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.05) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.hero-inner{width:100%;display:grid;grid-template-columns:1fr 3fr;gap:48px;align-items:center;position:relative;z-index:1}
+.hero-top{display:contents}
+.hero-text{display:flex;flex-direction:column}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.25);color:#6366f1;font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;width:fit-content}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:#34d399;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:36px;font-weight:800;color:#0f172a;line-height:1.25;margin-bottom:14px}
+.hero h1 em{color:#6366f1;font-style:normal}
+.hero-desc{font-size:13px;color:#475569;line-height:1.85;margin-bottom:24px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:#fff;border:1px solid #e2e8f0;color:#475569;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px}
+.chip.hi{background:#ede9fe;border-color:#c4b5fd;color:#6d28d9}
+.video-wrap{position:relative;border-radius:16px;overflow:hidden;background:#e8edf5;border:1.5px solid #dde3ee;box-shadow:0 12px 40px rgba(99,102,241,.1)}
+.video-wrap::before{content:'';display:block;padding-top:56.25%}
+.video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.vp-icon{width:64px;height:64px;border-radius:50%;background:#e0e7ff;border:2px solid #a5b4fc;display:flex;align-items:center;justify-content:center}
+.vp-icon svg{width:24px;height:24px;fill:#6366f1;margin-left:3px}
+.vp-label{font-size:13px;color:#94a3b8;font-weight:500}
+
+/* 第二屏（流程图屏）单屏 */
+.flow-screen{height:100vh;display:flex;flex-direction:column;position:relative}
+
+/* 顶部标题区 */
+.page-header{padding:0 0 32px;flex-shrink:0}
+.page-label{font-size:11px;font-weight:700;letter-spacing:3px;color:#6366f1;text-transform:uppercase;margin-bottom:8px}
+.page-title{font-size:32px;font-weight:800;color:#1e293b;margin-bottom:10px}
+.page-desc{font-size:14px;color:#64748b;line-height:1.7;max-width:680px}
+.edit-btn{position:fixed;top:28px;right:40px;padding:6px 18px;border-radius:20px;border:1.5px solid #6366f1;background:#fff;color:#6366f1;font-size:12px;font-weight:600;cursor:pointer}
+
+/* 流程图区域 */
+.flow-area{flex:1;padding:0 40px 28px;min-height:0;display:flex;gap:12px}
+
+/* 卡片 — 截图风格：白底、大圆角、浅色边框 */
+.card{flex:1;background:#fff;border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;gap:0;overflow-y:auto;border:1.5px solid #e8ebf5;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+
+.card-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding-bottom:10px;border-bottom:1.5px solid currentColor;margin-bottom:12px;opacity:.9}
+
+/* 节点 — 截图风格：浅色背景、无左侧粗边 */
+.node{border-radius:10px;padding:9px 13px;font-size:13px;font-weight:600;margin-bottom:6px;line-height:1.4;position:relative}
+.node-sub{font-size:11px;font-weight:400;margin-top:3px;opacity:.75}
+.node.amber{background:#fff8e7;color:#92400e;border:1px solid #fde68a}
+.node.purple{background:#f3f0ff;color:#5b21b6;border:1px solid #ddd6fe}
+.node.violet{background:#fdf4ff;color:#6b21a8;border:1px solid #e9d5ff}
+.node.blue{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+.node.green{background:#f0fdf4;color:#065f46;border:1px solid #bbf7d0}
+.node.gray{background:#f8fafc;color:#475569;border:1px solid #e2e8f0}
+.node.sm{font-size:11px;padding:6px 10px}
+
+/* 并行区 */
+.row{display:flex;gap:6px;margin-bottom:6px}
+.row .node{flex:1;margin-bottom:0;text-align:center}
+
+/* 箭头 */
+.arr{text-align:center;color:#b0b8cc;font-size:12px;margin:3px 0;user-select:none}
+
+/* 菱形判断 */
+.diamond-wrap{display:flex;flex-direction:column;align-items:center;margin:4px 0 6px}
+.diamond{width:60px;height:60px;background:#fff8f0;border:2px solid #fdba74;border-radius:5px;transform:rotate(45deg);display:flex;align-items:center;justify-content:center}
+.diamond-text{transform:rotate(-45deg);font-size:9px;font-weight:700;color:#9a3412;text-align:center;line-height:1.3;white-space:nowrap}
+.diamond-note{display:flex;justify-content:space-between;width:115px;font-size:10px;color:#94a3b8;font-weight:600;margin-top:4px}
+
+/* subcard */
+.sub-group{border:1.5px dashed #c7d2fe;border-radius:10px;padding:10px 11px;margin-bottom:6px;background:rgba(99,102,241,.02)}
+.sub-group-title{font-size:9px;font-weight:700;color:#6366f1;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+
+/* tooltip */
+.node[data-tip]{cursor:help}
+.node[data-tip]:hover{filter:brightness(.97)}
+.tip{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#1e293b;color:#f1f5f9;font-size:11px;line-height:1.6;padding:10px 14px;border-radius:10px;width:230px;z-index:100;white-space:normal;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#1e293b}
+.tip strong{color:#a5f3fc;display:block;margin-bottom:3px}
+.node[data-tip]:hover .tip{display:block}
+</style>
+</head>
+<body>
+
+<!-- Hero（同 styled-script 布局，只换文字） -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="hero-text">
+        <div class="hero-tag">表演设计 · 颗粒拆分</div>
+        <h1>表演方案<em>分析及设计</em><br>工作流</h1>
+        <p class="hero-desc">先在不改动原文的前提下完成片段切分和策略判断，再只对需要戏剧化表达的片段进行改编，最终输出完整表演类型设计表和 TTS 合成脚本。</p>
+        <div class="hero-chips">
+          <span class="chip hi">完整知识颗粒切分</span>
+          <span class="chip hi">上下文滑窗衔接</span>
+          <span class="chip">原文保真优先</span>
+          <span class="chip">多表演方案设计</span>
+          <span class="chip">Hook/Bridge 出入场</span>
+        </div>
+      </div>
+    </div>
+    <div class="video-wrap">
+      <video controls style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        <source src="video.mov" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- 第二屏：流程图 -->
+<div class="flow-screen" style="overflow-y:auto;height:auto;min-height:100vh;">
+<h1 class="animate" style="--i:0">表演方案分析及设计工作流</h1>
+<p class="subtitle animate" style="--i:1">AI 生产线 &rarr; 5 个真实阶段</p>
+<p class="desc animate" style="--i:2">先在不改动原文的前提下完成片段切分和策略判断，再只对需要戏剧化表达的片段进行改编，最终输出完整表演类型设计表和 TTS 合成脚本。核心：切分时保证知识闭环，改编前通过滑窗补入上下文，靠 Hook/Bridge 保证衔接。</p>
+
+<div class="pipeline animate" style="--i:3">
+
+  <!-- 阶段 1 -->
+  <div class="stage s1">
+    <div class="stage-label" style="color:var(--amber)"><span class="dot" style="background:var(--amber)"></span>阶段 1</div>
+    <div class="stage-title">输入与并行辅助分析</div>
+
+    <div class="node amber">开始：输入 3 类参数<div class="node-sub">raw_transcript / artist / 课时名称</div></div>
+    <div class="arr">↓</div>
+    <div class="row">
+      <div class="node amber sm">原稿输入<div class="node-sub">切分主链路</div></div>
+      <div class="node amber sm">artist 输入<div class="node-sub">画像与生卒年</div></div>
+    </div>
+    <div class="arr">↓</div>
+    <div class="node amber">主人翁画像分析<div class="node-sub">角色卡供后续改编使用</div></div>
+    <div class="arr">↓</div>
+    <div class="node amber">出生日期提取<div class="node-sub">从 Description 抽 birth/death</div></div>
+    <div class="arr">↓</div>
+    <div class="diamond-wrap">
+      <div class="diamond amber"><div class="diamond-text">is_true<br>== TRUE?</div></div>
+      <div class="diamond-note"><span>FALSE: 联网</span><span>TRUE ↓</span></div>
+    </div>
+    <div class="arr" style="font-size:10px;color:var(--amber)">TRUE → 年龄计算结果进入最终聚合</div>
+  </div>
+
+  <div class="stage-arrow">›</div>
+
+  <!-- 阶段 2 -->
+  <div class="stage s2">
+    <div class="stage-label" style="color:var(--indigo)"><span class="dot" style="background:var(--indigo)"></span>阶段 2</div>
+    <div class="stage-title">原文切分</div>
+
+    <div class="node indigo">表演颗粒切分<div class="node-sub">虚拟幻灯片：认知换点完成化裁切<br>画作出现优先，保留完整知识环</div></div>
+    <div class="arr">↓</div>
+    <div class="node indigo">格式提取<div class="node-sub">解析 JSON，确输 segments</div></div>
+    <div class="arr">↓</div>
+    <div class="group">
+      <div class="group-title">切分规则</div>
+      <div class="node slate sm">① 只切边界，不改原文</div>
+      <div class="node slate sm" style="margin-top:4px">② 观看 / 分析 / 语境 / 升华分层</div>
+      <div class="node slate sm" style="margin-top:4px">③ 不切断一个论证或画面描述</div>
+    </div>
+  </div>
+
+  <div class="stage-arrow">›</div>
+
+  <!-- 阶段 3 -->
+  <div class="stage s3">
+    <div class="stage-label" style="color:var(--violet)"><span class="dot" style="background:var(--violet)"></span>阶段 3</div>
+    <div class="stage-title">表演类型分析</div>
+
+    <div class="node violet">确定表演方案类型<div class="node-sub">识别赏析区，选择 A/C/D/E/F/G</div></div>
+    <div class="arr">↓</div>
+    <div class="node violet">数据对齐与合并<div class="node-sub">按 id 合并切分与决策<br>强制 A/B/C/E 进入改写集合</div></div>
+    <div class="arr">↓</div>
+    <div class="node" style="background:#fdf4ff;border:1.5px solid rgba(168,85,247,.3);color:#6b21a8;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:700;margin-bottom:5px;">
+      上下文滑窗（衔接核心）
+      <div class="node-sub">上一段结尾 100 字 → prev_context_hint<br>下一段开头 100 字 → next_context_hint</div>
+    </div>
+  </div>
+
+  <div class="stage-arrow">›</div>
+
+  <!-- 阶段 4 -->
+  <div class="stage s4">
+    <div class="stage-label" style="color:var(--blue)"><span class="dot" style="background:var(--blue)"></span>阶段 4</div>
+    <div class="stage-title">表演颗粒拆解及剧本改编</div>
+
+    <div class="node blue">单一表演颗粒拆解<div class="node-sub">开启单一表演颗粒处理</div></div>
+    <div class="arr">↓</div>
+    <div class="node blue">数据整理<div class="node-sub">scheme/content + prev-next</div></div>
+    <div class="arr">↓</div>
+    <div class="diamond-wrap">
+      <div class="diamond blue"><div class="diamond-text">是否需要<br>改写</div></div>
+      <div class="diamond-note"><span>FALSE ↙</span><span>TRUE ↘</span></div>
+    </div>
+    <div class="row" style="align-items:flex-start">
+      <div class="node blue" style="flex:1">语料改编<div class="node-sub">Hook/Bridge 衔接，禁止抢词</div></div>
+      <div class="node blue" style="flex:1">不改编格式整理<div class="node-sub">D/F/G 纯净 TTS</div></div>
+    </div>
+    <div class="arr">↓ 汇聚</div>
+    <div class="node blue">单段结果整合<div class="node-sub">id/type/original/TTS</div></div>
+  </div>
+
+  <div class="stage-arrow">›</div>
+
+  <!-- 阶段 5 -->
+  <div class="stage s5">
+    <div class="stage-label" style="color:var(--green)"><span class="dot" style="background:var(--green)"></span>阶段 5</div>
+    <div class="stage-title">最终聚合与交付</div>
+
+    <div class="node green">数据聚合输出<div class="node-sub">合并遍历结果 + 年龄与 time_range</div></div>
+    <div class="arr">↓</div>
+    <div class="node green">完整表演类型设计<div class="node-sub">片段 / 表演类型 / 原稿摘要 / 优化稿</div></div>
+    <div class="arr">↓</div>
+    <div class="node green">TTS 合成脚本<div class="node-sub">按片段输出可合成文本</div></div>
+  </div>
+
+</div>
+
+<div class="callout animate" style="--i:4">
+  <strong>核心设计：</strong>切分时保证每个颗粒有完整知识闭环，不能用字数机械切段。改编前注入 <strong>prev/next context_hint</strong>，让改编节点知道前段如何结尾、后段如何开头，从而设计正确的 Hook 和 Bridge，避免旁白割裂。
+</div>
+</div><!-- /flow-screen -->
+</body>
+</html>

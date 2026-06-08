@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1400" viewBox="0 0 2600 1400">
+  <defs>
+    <style>
+      .bg{fill:#f3f6fb}
+      .title{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:34px;font-weight:700;fill:#14265f}
+      .sub{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:15px;fill:#355070}
+      .logic{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:15px;font-weight:700;fill:#14265f}
+      .stageLabel{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:13px;font-weight:700}
+      .stageTitle{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:23px;font-weight:700}
+      .miniTitle{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:14px;font-weight:700;fill:#18263b}
+      .txt{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:12px;fill:#405269}
+      .tiny{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:10.5px;fill:#5b6b7c}
+      .note{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:11px;fill:#7a3413}
+      .arrow{stroke:#6b7585;stroke-width:2.4;fill:none;marker-end:url(#arrow)}
+      .thin{stroke:#8b96a8;stroke-width:1.7;fill:none;marker-end:url(#arrow)}
+      .dash{stroke:#ff7a1a;stroke-width:1.7;fill:none;stroke-dasharray:7 6;marker-end:url(#arrowOrange)}
+      .dashGray{stroke:#9aa6b2;stroke-width:1.6;fill:none;stroke-dasharray:6 6;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#6b7585"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ff7a1a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="2600" height="1400"/>
+  <text class="title" x="64" y="64">AI 生产线：畅销书微课分析及课件生产工作流</text>
+  <text class="sub" x="66" y="98">按真实导出节点重绘：书籍输入与受众策略 → 动态提示词 → 分集规划 → 微课颗粒交接 → 单集分镜 → 镜头素材分支 → 剪映草稿交付</text>
+
+  <rect x="64" y="128" width="2470" height="54" rx="6" fill="#ffffff" stroke="#b9d3ff"/>
+  <text class="logic" x="92" y="161">总逻辑</text>
+  <text class="logic" x="174" y="161">先把一本书拆成可生产的系列微课颗粒，再让每个微课颗粒进入单集课件生产；核心交接物是 fenjicelue / full_script，而不是两个割裂流程。</text>
+
+  <!-- Stage 1 -->
+  <rect x="62" y="232" width="348" height="662" rx="6" fill="#fffdfb" stroke="#ff6b1a" stroke-width="2"/>
+  <rect x="92" y="260" width="138" height="28" rx="14" fill="#ffeadb"/>
+  <text class="stageLabel" x="119" y="279" fill="#d9480f">真实阶段 1</text>
+  <text class="stageTitle" x="92" y="326" fill="#b8320a">题材输入与受众策略</text>
+  <line x1="92" y1="352" x2="380" y2="352" stroke="#ffb18a"/>
+  <text class="tiny" x="92" y="376" fill="#d9480f">START + AUDIENCE STRATEGY</text>
+
+  <rect x="120" y="410" width="232" height="58" rx="6" fill="#f8fbff" stroke="#a8b8d0"/>
+  <text class="miniTitle" x="162" y="434">开始：输入 4 类参数</text>
+  <text class="tiny" x="154" y="454">bookname / author / platform / duration</text>
+
+  <path class="thin" d="M236 468 V502"/>
+  <rect x="92" y="504" width="140" height="66" rx="6" fill="#fff4ed" stroke="#ff6b1a"/>
+  <text class="miniTitle" x="113" y="530">受众与场景分析</text>
+  <text class="tiny" x="108" y="550">身份标签、痛点</text>
+  <text class="tiny" x="108" y="566">观看场景、爆款逻辑</text>
+
+  <rect x="248" y="504" width="132" height="66" rx="6" fill="#fff4ed" stroke="#ff6b1a"/>
+  <text class="miniTitle" x="276" y="530">标题知识库</text>
+  <text class="tiny" x="270" y="550">query = platform</text>
+  <text class="tiny" x="270" y="566">补充平台表达</text>
+
+  <path class="thin" d="M162 570 V618"/>
+  <path class="thin" d="M314 570 V618"/>
+  <rect x="116" y="620" width="240" height="76" rx="6" fill="#fff4ed" stroke="#ff6b1a"/>
+  <text class="miniTitle" x="158" y="648">分集策略动态提示词生成</text>
+  <text class="tiny" x="142" y="670">根据受众画像生成后续分集规则</text>
+  <text class="tiny" x="142" y="688">约束内容角度、标题风格和讲述口径</text>
+
+  <path class="dash" d="M356 658 C392 658, 392 734, 430 734"/>
+  <text class="note" x="240" y="738">动态提示词注入下游规划节点</text>
+
+  <!-- Stage 2 -->
+  <rect x="460" y="232" width="348" height="662" rx="6" fill="#fbfdff" stroke="#1f7aff" stroke-width="2"/>
+  <rect x="490" y="260" width="208" height="28" rx="14" fill="#dceaff"/>
+  <text class="stageLabel" x="552" y="279" fill="#0b63f6">真实阶段 2</text>
+  <text class="stageTitle" x="490" y="326" fill="#0057d9">书籍分级与微课颗粒</text>
+  <line x1="490" y1="352" x2="778" y2="352" stroke="#aac7ff"/>
+  <text class="tiny" x="490" y="376" fill="#0b63f6">BOOK PLANNING + EPISODE GRANULARITY</text>
+
+  <rect x="514" y="414" width="238" height="70" rx="6" fill="#eef6ff" stroke="#1f7aff"/>
+  <text class="miniTitle" x="548" y="440">获取信息及分级策略分析</text>
+  <text class="tiny" x="546" y="462">输出 plan_overview + episodes</text>
+  <text class="tiny" x="546" y="478">集数、时长、内容范围、核心情节点</text>
+
+  <path class="thin" d="M633 484 V520"/>
+  <rect x="514" y="522" width="238" height="78" rx="6" fill="#ffffff" stroke="#93b8ff"/>
+  <text class="miniTitle" x="584" y="548">遍历 episodes</text>
+  <text class="tiny" x="548" y="570">episode_id / title / style_mode</text>
+  <text class="tiny" x="548" y="588">content_scope / planning_logic</text>
+
+  <path class="thin" d="M633 600 V636"/>
+  <rect x="514" y="638" width="238" height="74" rx="6" fill="#eef6ff" stroke="#1f7aff"/>
+  <text class="miniTitle" x="596" y="664">数据提取</text>
+  <text class="tiny" x="548" y="686">把列表字段转成字符串</text>
+  <text class="tiny" x="548" y="704">供分集剧本节点稳定读取</text>
+
+  <path class="thin" d="M633 712 V748"/>
+  <rect x="514" y="750" width="238" height="82" rx="6" fill="#eef6ff" stroke="#1f7aff"/>
+  <text class="miniTitle" x="562" y="776">分集剧本及语料设计</text>
+  <text class="tiny" x="548" y="798">oral_script / time_range</text>
+  <text class="tiny" x="548" y="816">plot_visual_description / narrator_action</text>
+
+  <rect x="548" y="858" width="170" height="48" rx="6" fill="#fff8e6" stroke="#d49b00"/>
+  <text class="miniTitle" x="584" y="886">输出 fenjicelue</text>
+
+  <path class="arrow" d="M752 446 C820 446, 820 746, 858 746"/>
+
+  <!-- Stage 3 -->
+  <rect x="858" y="232" width="348" height="662" rx="6" fill="#fffdfd" stroke="#8b4cff" stroke-width="2"/>
+  <rect x="888" y="260" width="152" height="28" rx="14" fill="#eee3ff"/>
+  <text class="stageLabel" x="919" y="279" fill="#6a2cf5">真实阶段 3</text>
+  <text class="stageTitle" x="888" y="326" fill="#6425d6">单集输入与风格 IP</text>
+  <line x1="888" y1="352" x2="1176" y2="352" stroke="#ceb6ff"/>
+  <text class="tiny" x="888" y="376" fill="#6a2cf5">COURSE INPUT + STYLE CONSISTENCY</text>
+
+  <rect x="902" y="414" width="246" height="62" rx="6" fill="#f5f0ff" stroke="#8b4cff"/>
+  <text class="miniTitle" x="956" y="440">开始：单集生产输入</text>
+  <text class="tiny" x="932" y="462">full_script / style / IP / IPxingxiang</text>
+
+  <path class="thin" d="M1025 476 V508"/>
+  <rect x="902" y="510" width="112" height="72" rx="6" fill="#ffffff" stroke="#b79cff"/>
+  <text class="miniTitle" x="930" y="536">风格选型</text>
+  <text class="tiny" x="922" y="558">selected_style_id</text>
+  <text class="tiny" x="922" y="576">style_name</text>
+
+  <rect x="1038" y="510" width="112" height="72" rx="6" fill="#ffffff" stroke="#b79cff"/>
+  <text class="miniTitle" x="1062" y="536">知识检索</text>
+  <text class="tiny" x="1058" y="558">按风格 ID</text>
+  <text class="tiny" x="1058" y="576">取提示词库</text>
+
+  <path class="thin" d="M1014 546 H1038"/>
+  <path class="thin" d="M1094 582 V618"/>
+  <rect x="902" y="620" width="246" height="72" rx="6" fill="#f5f0ff" stroke="#8b4cff"/>
+  <text class="miniTitle" x="968" y="646">风格获得</text>
+  <text class="tiny" x="930" y="668">positive_prompts / negative_prompts</text>
+  <text class="tiny" x="930" y="686">visual_guide 注入分镜与素材生成</text>
+
+  <path class="dashGray" d="M902 662 H846 V770 H902"/>
+  <rect x="878" y="720" width="272" height="92" rx="6" fill="#f7f9ff" stroke="#b8c2d6" stroke-dasharray="7 6"/>
+  <text class="miniTitle" x="914" y="748">角色自定义生成支线</text>
+  <text class="tiny" x="902" y="770">fengge_juese + fulltext → 角色着装提示词</text>
+  <text class="tiny" x="902" y="788">即梦文/图生图输出可复用 IP 形象</text>
+
+  <path class="arrow" d="M1148 654 C1218 654, 1218 444, 1256 444"/>
+
+  <!-- Stage 4 -->
+  <rect x="1240" y="196" width="780" height="1010" rx="6" fill="#f8fcff" stroke="#0095ff" stroke-width="2"/>
+  <rect x="1286" y="224" width="144" height="28" rx="14" fill="#d8f1ff"/>
+  <text class="stageLabel" x="1314" y="243" fill="#0075cc">真实阶段 4</text>
+  <text class="stageTitle" x="1286" y="290" fill="#0072c6">分镜拆解、镜头遍历与素材分支</text>
+  <line x1="1286" y1="316" x2="1980" y2="316" stroke="#9edbff"/>
+  <text class="tiny" x="1286" y="340" fill="#0075cc">SHOT DESIGN + TTS DURATION + MATERIAL ROUTING</text>
+
+  <rect x="1328" y="374" width="174" height="58" rx="6" fill="#eaf7ff" stroke="#0095ff"/>
+  <text class="miniTitle" x="1382" y="398">分镜拆解</text>
+  <text class="tiny" x="1354" y="418">连续故事拆成镜头表</text>
+
+  <rect x="1542" y="374" width="174" height="58" rx="6" fill="#eaf7ff" stroke="#0095ff"/>
+  <text class="miniTitle" x="1584" y="398">标题内容提取</text>
+  <text class="tiny" x="1570" y="418">抽取标题镜头内容</text>
+  <path class="thin" d="M1502 403 H1542"/>
+
+  <path class="thin" d="M1629 432 V468"/>
+  <rect x="1360" y="470" width="322" height="78" rx="6" fill="#eaf7ff" stroke="#0095ff"/>
+  <text class="miniTitle" x="1434" y="498">素材生成策略与提示词构建</text>
+  <text class="tiny" x="1402" y="520">输出 prompts：shot_id / text_content / is_ip / method</text>
+  <text class="tiny" x="1402" y="538">image_prompt / start_img / end_img / video_prompt</text>
+
+  <path class="thin" d="M1521 548 V586"/>
+  <rect x="1402" y="588" width="238" height="58" rx="6" fill="#ffffff" stroke="#79caff"/>
+  <text class="miniTitle" x="1456" y="612">代码执行 9</text>
+  <text class="tiny" x="1454" y="632">提取 prompts 数组用于遍历</text>
+
+  <path class="thin" d="M1521 646 V680"/>
+  <rect x="1402" y="682" width="238" height="58" rx="6" fill="#ffffff" stroke="#79caff"/>
+  <text class="miniTitle" x="1458" y="706">遍历每个 shot</text>
+  <text class="tiny" x="1434" y="726">结构化信息提取镜头字段</text>
+
+  <path class="thin" d="M1521 740 V772"/>
+  <rect x="1308" y="774" width="170" height="58" rx="6" fill="#eaf7ff" stroke="#0095ff"/>
+  <text class="miniTitle" x="1356" y="798">豆包 TTS</text>
+  <text class="tiny" x="1334" y="818">text_content → audio_url</text>
+
+  <rect x="1566" y="774" width="170" height="58" rx="6" fill="#eaf7ff" stroke="#0095ff"/>
+  <text class="miniTitle" x="1610" y="798">时长计算</text>
+  <text class="tiny" x="1588" y="818">duration → video 参数</text>
+  <path class="thin" d="M1478 803 H1566"/>
+
+  <polygon points="1510,860 1583,902 1510,944 1437,902" fill="#ffffff" stroke="#0095ff" stroke-width="1.8"/>
+  <text class="miniTitle" x="1485" y="895">is_ip?</text>
+  <text class="tiny" x="1483" y="914">是否含 IP 老师</text>
+  <path class="thin" d="M1651 832 C1651 852, 1510 842, 1510 860"/>
+
+  <polygon points="1710,974 1783,1016 1710,1058 1637,1016" fill="#ffffff" stroke="#0095ff" stroke-width="1.8"/>
+  <text class="miniTitle" x="1679" y="1008">method?</text>
+  <text class="tiny" x="1669" y="1027">Image2Video?</text>
+  <path class="thin" d="M1510 944 C1510 980, 1637 980, 1637 1016"/>
+
+  <rect x="1320" y="968" width="190" height="64" rx="6" fill="#fff8ed" stroke="#ff9b38"/>
+  <text class="miniTitle" x="1358" y="992">IP + 图生视频</text>
+  <text class="tiny" x="1350" y="1012">带 IP 形象约束生成</text>
+
+  <rect x="1648" y="1102" width="190" height="64" rx="6" fill="#fff8ed" stroke="#ff9b38"/>
+  <text class="miniTitle" x="1680" y="1126">非 IP + 首尾帧</text>
+  <text class="tiny" x="1680" y="1146">首尾帧图 → URL → 即梦</text>
+
+  <rect x="1320" y="1102" width="190" height="64" rx="6" fill="#fff8ed" stroke="#ff9b38"/>
+  <text class="miniTitle" x="1350" y="1126">非 IP + 图生视频</text>
+  <text class="tiny" x="1348" y="1146">文/图生图 → URL → 即梦</text>
+
+  <rect x="1648" y="968" width="190" height="64" rx="6" fill="#fff8ed" stroke="#ff9b38"/>
+  <text class="miniTitle" x="1686" y="992">IP + 首尾帧</text>
+  <text class="tiny" x="1680" y="1012">首尾帧保持形象</text>
+
+  <path class="dash" d="M1438 902 H1415 V968"/>
+  <text class="tiny" x="1390" y="922">TRUE</text>
+  <path class="dash" d="M1582 902 H1743 V968"/>
+  <text class="tiny" x="1726" y="922">TRUE</text>
+  <path class="dashGray" d="M1710 1058 C1710 1086, 1415 1076, 1415 1102"/>
+  <path class="dashGray" d="M1710 1058 V1102"/>
+
+  <rect x="1848" y="844" width="150" height="54" rx="6" fill="#eef2f7" stroke="#9aa6b2"/>
+  <text class="miniTitle" x="1882" y="868">变量聚合器</text>
+  <text class="tiny" x="1872" y="888">统一 video_url</text>
+  <path class="thin" d="M1510 1000 C1600 1000, 1730 872, 1848 872"/>
+  <path class="thin" d="M1838 1000 C1855 1000, 1848 894, 1848 884"/>
+  <path class="thin" d="M1510 1134 C1640 1134, 1760 894, 1848 884"/>
+  <path class="thin" d="M1838 1134 C1900 1134, 1998 940, 1998 884"/>
+
+  <!-- Stage 5 -->
+  <rect x="2100" y="232" width="420" height="662" rx="6" fill="#fbfffd" stroke="#00a878" stroke-width="2"/>
+  <rect x="2130" y="260" width="158" height="28" rx="14" fill="#d6f7ec"/>
+  <text class="stageLabel" x="2162" y="279" fill="#00825e">真实阶段 5</text>
+  <text class="stageTitle" x="2130" y="326" fill="#007a58">聚合、剪映与交付</text>
+  <line x1="2130" y1="352" x2="2480" y2="352" stroke="#8fe4ca"/>
+  <text class="tiny" x="2130" y="376" fill="#00825e">FINAL ASSEMBLY + CAPCUT DRAFT</text>
+
+  <rect x="2162" y="416" width="260" height="58" rx="6" fill="#eafff7" stroke="#00a878"/>
+  <text class="miniTitle" x="2218" y="440">代码执行 13</text>
+  <text class="tiny" x="2200" y="460">video_url + audio_url + caption</text>
+  <path class="arrow" d="M1998 872 C2065 872, 2065 445, 2162 445"/>
+
+  <path class="thin" d="M2292 474 V508"/>
+  <rect x="2162" y="510" width="260" height="70" rx="6" fill="#eafff7" stroke="#00a878"/>
+  <text class="miniTitle" x="2224" y="536">CapCut 数据组装</text>
+  <text class="tiny" x="2210" y="558">video_infos / audio_infos</text>
+  <text class="tiny" x="2210" y="576">caption_infos 时间线</text>
+
+  <path class="thin" d="M2292 580 V614"/>
+  <rect x="2162" y="616" width="260" height="58" rx="6" fill="#eafff7" stroke="#00a878"/>
+  <text class="miniTitle" x="2232" y="640">创建视频草稿</text>
+  <text class="tiny" x="2232" y="660">create_draft</text>
+
+  <path class="thin" d="M2292 674 V708"/>
+  <rect x="2162" y="710" width="260" height="74" rx="6" fill="#eafff7" stroke="#00a878"/>
+  <text class="miniTitle" x="2224" y="736">批量添加轨道</text>
+  <text class="tiny" x="2218" y="758">add_videos → add_audios</text>
+  <text class="tiny" x="2218" y="776">add_captions</text>
+
+  <rect x="2144" y="818" width="134" height="58" rx="6" fill="#f5fffb" stroke="#00a878"/>
+  <text class="miniTitle" x="2192" y="842">BGM</text>
+  <text class="tiny" x="2168" y="862">LLM6 → LLM5</text>
+  <text class="tiny" x="2168" y="876">Suno → BGM</text>
+
+  <rect x="2320" y="818" width="148" height="58" rx="6" fill="#f5fffb" stroke="#00a878"/>
+  <text class="miniTitle" x="2366" y="842">最终输出</text>
+  <text class="tiny" x="2342" y="862">结束节点 output</text>
+  <text class="tiny" x="2342" y="876">draft_url</text>
+  <path class="thin" d="M2292 784 C2292 814, 2211 800, 2211 818"/>
+  <path class="thin" d="M2278 847 H2320"/>
+
+  <rect x="72" y="1260" width="2460" height="86" rx="6" fill="#ffffff" stroke="#ccd6e0"/>
+  <text class="logic" x="100" y="1296">读图重点</text>
+  <text class="sub" x="210" y="1296">1. 上半段不是直接写脚本，而是通过受众与平台知识生成动态提示词，再拆出 episodes；episodes 再被遍历成 fenjicelue。</text>
+  <text class="sub" x="210" y="1326">2. 下半段不是单一路径生成视频，而是按 is_ip 和 method 分流；TTS 的真实时长会反推视频生成参数和剪映时间线。</text>
+</svg>

@@ -1,0 +1,36 @@
+<h4>面试追问：模块 3 到底输出什么？</h4>
+<p>模块 3 的关键产出不是最终稿，而是给后续生成使用的“中间策略资产”。它把原文从一段自然语言，转成模型可以稳定引用的结构：原文大纲、红线内容、段落衔接、生活化实例规划。</p>
+<table>
+  <colgroup><col width="135"/><col width="280"/><col width="350"/></colgroup>
+  <thead>
+    <tr><th background-color="light-gray">输出物</th><th background-color="light-gray">内容结构</th><th background-color="light-gray">后续用途</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>原文大纲</b></td>
+      <td>章节主题、段落要点、段落关系符号、切分点、衔接注意事项。</td>
+      <td>帮助后续改写知道每段在整体中的位置，避免逐段生成后前后断裂。</td>
+    </tr>
+    <tr>
+      <td><b>红线清单</b></td>
+      <td>课文原句、定义、公式、数据、人名、地名、时间、实验步骤、推理链、学习目标。</td>
+      <td>作为改写和质检的一票否决标准，防止模型为了风格化而改事实。</td>
+    </tr>
+    <tr>
+      <td><b>实例规划</b></td>
+      <td>判断是否需要实例、建议密度、植入段落、对应知识点、实例建议、设计思路。</td>
+      <td>让生活化例子有位置、有目的、有适配对象，而不是模型临时乱举例。</td>
+    </tr>
+    <tr>
+      <td><b>衔接逻辑</b></td>
+      <td>顺承、因果、转折、递进、并列、总结等段落关系。</td>
+      <td>给组装和润色节点提供连接依据，保证最终讲稿像一篇完整课稿。</td>
+    </tr>
+  </tbody>
+</table>
+<callout emoji="🧪" background-color="light-blue" border-color="blue" text-color="blue">
+  <p><b>示例：</b>如果原文讲“电流通过小灯泡，小灯泡会发光”，模块 3 不会直接改成风格化语言，而是先输出：§1 讲电流与发光现象；红线为“电流”“小灯泡发光”等科学事实；建议实例为“把电路比作一条能量通道”；衔接关系为“现象 → 原因”。这样后续改写时可以变得生动，但不能把科学关系讲错。</p>
+</callout>
+<callout emoji="🎤" background-color="light-yellow" border-color="yellow" text-color="yellow">
+  <p><b>面试回答口径：</b>“我把理解原文单独做成一个模块，是因为 AI 生成最容易出问题的地方不是语言不够漂亮，而是它没有真正锁住原文结构和红线。模块 3 的作用就是先把内容拆成可审查的中间资产，再交给后续节点生成。”</p>
+</callout>

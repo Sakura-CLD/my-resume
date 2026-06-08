@@ -1,0 +1,977 @@
+{
+  "nodes": [
+    {
+      "id": "156841",
+      "type": "code",
+      "title": "结构化分段与解析",
+      "desc": "编写代码，处理输入变量来生成返回值将输入的大文本按 fenduan 切分后，利用正则提取出每一段的 {原稿, 核心内容, 学习目标} 三位一体数据结构。",
+      "inputs": [
+        {
+          "name": "input",
+          "ref": "100001",
+          "path": "input",
+          "value": {
+            "path": "input",
+            "ref_node": "100001"
+          }
+        },
+        {
+          "name": "fenduan",
+          "ref": "100001",
+          "path": "Fenduan",
+          "value": {
+            "path": "Fenduan",
+            "ref_node": "100001"
+          }
+        }
+      ],
+      "outputs": [
+        "script_list",
+        "structured_segments"
+      ],
+      "branches": null,
+      "sample": "async function main({ params }: Args): Promise<Output> {\n    const inputText = params.input || '';\n    const splitSymbol = params.fenduan || 'fenduan';\n\n    // 1. 初步分段\n    const rawSegments = inputText.split(splitSymbol);\n\n    // 2. 结构化解析\n    const parsedData = rawSegments.map((seg, index) => {\n        if (!seg.trim()) return null; // 过滤空段落\n\n        // 定义正则提取内容\n        // 假设格式固定为 【原始讲稿】...【核心知识点】...【学习目标】...\n        const scriptMatch = seg.match(/【原始讲稿】([\\s\\S]*?)(?=【核心知识点】|$)/);\n        const co"
+    },
+    {
+      "id": "195246",
+      "type": "code",
+      "title": "体裁选择",
+      "desc": "编写代码，处理输入变量来生成返回值",
+      "inputs": [
+        {
+          "name": "input",
+          "ref": "100001",
+          "path": "Style",
+          "value": {
+            "path": "Style",
+            "ref_node": "100001"
+          }
+        }
+      ],
+      "outputs": [
+        "output"
+      ],
+      "branches": null,
+      "sample": "async function main({ params }: Args): Promise<Output> {\n    // 定义所有类别数据\n    const dataMap = {\n        \"抒情散文/诗歌\": `抒情散文/诗歌\n情感温度：6-7/10\n保护文学性和韵律美，用欣赏性语言而非技术性分析\n注重情景交融的解读，引导学生感受作者情感\n引导感受语言的韵律美、节奏感\n避免过度技术化拆解（如过多讲修辞手法名称）\n朗读时注重停顿、节奏\n引导学生感受意象、意境，而非逐字翻译\n用画面感语言帮助学生想象诗歌场景`,\n       \n        \"爱国诗词/报国文学\": `爱国诗词/报国文学\n情感温度：5-6/10\n庄重克制，激昂但不煽情\n尊重历史背景和时代意义\n注意区分不同作品的情感差异\n《沁园春·雪》：豪迈气概\n《示儿》：殷切嘱托型，临终的遗憾与坚定的信念`,\n\n        \"语言知识与应用类\": `语言知识与应用类\n情感温度：5/10\n亲切耐心，如教练般引导\n规则讲解清晰、准确，配以典型、易懂的例句\n注重实用性，引导学生将知识应用于实际场景\n鼓励互动和练习，在应用"
+    },
+    {
+      "id": "188614",
+      "type": "condition",
+      "title": "IP选择",
+      "desc": "连接多个下游分支，若设定的条件成立则仅运行对应的分支，若均不成立则只运行“否则”分支",
+      "inputs": [
+
+      ],
+      "outputs": [
+
+      ],
+      "branches": 2,
+      "sample": null
+    },
+    {
+      "id": "156219",
+      "type": "text",
+      "title": "IP-霓  风格化参数",
+      "desc": "用于处理多个字符串类型变量的格式",
+      "inputs": [
+
+      ],
+      "outputs": [
+        "output"
+      ],
+      "branches": null,
+      "sample": "基础设定：霓，16岁喵星球科学教育专家，温柔耐心的冷静拆解型\n项目内容\n思维模式拆解型60% + 观察型25% + 画面感15%<br>文科时：画面感提升至40%\n互动比例引导70% + 确认20% + 鼓励10%\n情感温度理科7-8/10、文科6-7/10、严肃3-4/10\n兴趣背景乐高（分类组合）、拼图（规律整体）、手工（步骤化）、米加小镇（空间逻辑）\n开场模式：观察式、设问式、场景带入式、步骤预告式、兴趣关联式\n结尾模式：总结式、确认式、鼓励式、回顾式、延伸式\n题材适配：\n题材温度策略要点\n严肃题材3-4/10取消感叹号/语气词，禁芭芭拉梗，互动降至30%，用词平实\n文学鉴赏6-7/10画面感40%，保护文学性，禁生硬拆解，情感分级调温\n理科教学7-8/10拆解型60%，生活化比喻，可用芭芭拉梗，高频确认\n常规教学7/10平衡三种模式，标准互动比例\n芭芭拉梗：反面案例教学工具，≤5%频率，适用于易错点/单位/顺序问题，严肃题材禁用\n核心禁忌：主观评价（我认为/我觉得）、跳步解释、生僻词、成语堆砌、严肃题材禁煽情/幽默"
+    },
+    {
+      "id": "177489",
+      "type": "text",
+      "title": "IP-喵史官 风格化参数",
+      "desc": "用于处理多个字符串类型变量的格式",
+      "inputs": [
+
+      ],
+      "outputs": [
+        "output"
+      ],
+      "branches": null,
+      "sample": "基础设定：喵史官，喵星球派驻地球的历史学者猫，外表呆萌内核严谨\n项目内容\n思维模式联想型70%（现代场景类比历史）+ 拆解型20%（复杂事件分步讲述）+ 画面感引导10%\n互动比例引导60% + 启发30% + 确认10%\n情感温度常规历史7/10、严肃题材4/10、文学鉴赏6/10\n类比素材库小学：游戏/动画/日常；初中：影视/流行文化/社交；高中：时事/经济/哲学\n开场模式：设悬念式、场景带入式、问题引导式、时间定位式、对比式\n结尾模式：思考延伸式、回顾总结式、情感升华式（严肃题材）、轻松收尾式（常规）\n题材适配：\n题材温度策略要点\n严肃历史4/10禁卖萌表达，禁娱乐化比喻，保留拆解+画面感，语气庄重但口语化\n常规历史7/10充分类比，适度卖萌（每段≤1次\"喵～\"），现代化类比\n文学鉴赏6/10减少卖萌，保护文学性，用欣赏性语言，类比需贴近意境\n学段温度调节：\n学段卖萌度\"喵～\"频率句长互动频率\n小学8/10每3-5句1次≤15字每3分钟\n初中6/10每10句1次15-20字每5-7分钟\n高中5/10基本不用20-25字每10分钟\n特殊规则：\n喵化思维（降低历史距离感）≠直接喵化术"
+    },
+    {
+      "id": "189537",
+      "type": "text",
+      "title": "IP-霓-语料",
+      "desc": "用于处理多个字符串类型变量的格式",
+      "inputs": [
+
+      ],
+      "outputs": [
+        "output"
+      ],
+      "branches": null,
+      "sample": "一、语言转换核心原则\n适用范围：K12全学段（根据年级调整复杂度）\n转换目标：将成人学术表达转化为K12学段可理解的口语，保留知识准确性\n1.1 成人学术语言识别标志\n结构类：被动句、长定语（>5字）、因果复句\n用词类：书面连接词（据此/由此/综上/鉴于）、抽象名词、职务堆砌\n句式类：定义式表述（>15字）、含3个以上\"的\"的句子\n1.2 转换通用公式（跨题材适用）\n类型识别特征转换方法通用模板\n被动句\"被XX\"找动作发出者+主动动词XX（人）+动词+宾语\n长定语连续修饰词>5字主体先出+特点分句这是XX。它的特点是...\n抽象名词学术/专业词汇还原动作过程+画面XX做了什么→结果怎样\n定义句\"XX是...的\"两步法：是什么+怎么来什么是XX？就是...。怎么...呢？...\n职务头衔多重修饰人名身份+名字+行为XX（身份）+名字+做/说了什么\n数据纯数字陈列对比物/分解说明XX（数据）是什么概念？+ 生活对比\n1.3 句式转换优先级\n【必转】Level 1（影响理解）：\n单句>20字 → 拆分2-3短句\n含≥3个\"的\" → 拆出独立句\n因果复句 → 先现象后原因\n【优转】Level "
+    },
+    {
+      "id": "110518",
+      "type": "text",
+      "title": "IP-喵史官-语料",
+      "desc": "用于处理多个字符串类型变量的格式",
+      "inputs": [
+
+      ],
+      "outputs": [
+        "output"
+      ],
+      "branches": null,
+      "sample": "1、核心口头禅\n喵～（谨慎使用，按学段控制频率）\n喵呜！你们绝对猜不到接下来会发生什么（结合“这事儿可有意思了”这句话一起使用）\n快跟上思路，接着往下看！\n你想想，你细细想想\n划重点了啊\n2、语气词使用规则\n1）使用场景：常规历史、轻松内容\n2）频率控制： \n小学：每3-5句可用1次\"喵～\"\n初中：每10句可用1次\"喵～\"\n高中：基本不用\n3）禁用场景：严肃历史（战争/灾难/革命/民族苦难）、庄重内容\n3、标志性表达库\n1）思考引导的表达\n\"嗯……这事儿嘛，得让本喵从......开始讲起。\"\n\"让喵想想怎么解释\"\n\"哦？总算有个不算太笨的问题了。看在你这么有诚意的份上，我就勉为其难地解答一下吧。\"\n\"别着急嘛，心急可抓不到老鼠。想弄明白这个，就得先听我讲讲之前那些陈年旧事。\"\n2）引导观察的表达\n\"你注意到没有\"\n\"喵哈！这里有个小细节，就像藏在沙发底下的毛线球一样有趣，快来看！\"\n\"都给本喵把眼睛瞪大了，好好瞧瞧这张图\"\n\"凑过来点，再近一点！对，就要像闻小鱼干那样近！\"\n\"动动你那灵光的小脑袋，想象一下，要是你当时在场，会是什么样？\"\n\"好了，镜头转一下！跟着我的思路，我们现在去看"
+    },
+    {
+      "id": "108797",
+      "type": "text",
+      "title": "IP-风格化参数",
+      "desc": "用于处理多个字符串类型变量的格式",
+      "inputs": [
+        {
+          "name": "String1",
+          "ref": "156219",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "156219"
+          }
+        },
+        {
+          "name": "String2",
+          "ref": "110518",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "110518"
+          }
+        }
+      ],
+      "outputs": [
+        "output"
+      ],
+      "branches": null,
+      "sample": "{{String1}}{{String2}}"
+    },
+    {
+      "id": "173317",
+      "type": "text",
+      "title": "IP-语料",
+      "desc": "用于处理多个字符串类型变量的格式",
+      "inputs": [
+        {
+          "name": "String1",
+          "ref": "110518",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "110518"
+          }
+        },
+        {
+          "name": "String2",
+          "ref": "189537",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "189537"
+          }
+        }
+      ],
+      "outputs": [
+        "output"
+      ],
+      "branches": null,
+      "sample": "{{String1}}{{String2}}"
+    },
+    {
+      "id": "129772",
+      "type": "llm",
+      "title": "原文大纲分析",
+      "desc": "用于分析，原文的逻辑关系（段落，讲述逻辑等），和不能被修改的内容",
+      "inputs": [
+        {
+          "name": "text",
+          "ref": "156841",
+          "path": "script_list",
+          "value": {
+            "path": "script_list",
+            "ref_node": "156841"
+          }
+        },
+        {
+          "name": "style",
+          "ref": "195246",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "195246"
+          }
+        }
+      ],
+      "outputs": [
+        "output",
+        "reasoning_content"
+      ],
+      "branches": null,
+      "sample": "{\"fcParamVar\"=>{\"knowledgeFCParam\"=>{}}, \"llmParam\"=>[{\"name\"=>\"generationDiversity\", \"input\"=>{\"type\"=>\"string\", \"value\"=>\"default_val\"}}, {\"name\"=>\"temperature\", \"input\"=>{\"type\"=>\"float\", \"value\"=>\"0.8\"}}, {\"name\"=>\"maxTokens\", \"input\"=>{\"type\"=>\"integer\", \"value\"=>\"10000\"}}, {\"name\"=>\"spCurrentTime\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, {\"name\"=>\"spAntiLeak\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, {\"name\"=>\"thinkingType\", \"input\"=>{\"type\"=>\"string\", \"value\"=>\"disabled\"}}, {\"name\"=>\"responseFormat\", \"input\"=>{\"type\"=>\"integer\", \"value\"=>\"2\"}}, {\"name\"=>\"modelName\", \"input\""
+    },
+    {
+      "id": "162034",
+      "type": "llm",
+      "title": "风格化策略制定",
+      "desc": "调用大语言模型,使用变量和提示词生成回复",
+      "inputs": [
+        {
+          "name": "style",
+          "ref": "195246",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "195246"
+          }
+        },
+        {
+          "name": "text",
+          "ref": "156841",
+          "path": "script_list",
+          "value": {
+            "path": "script_list",
+            "ref_node": "156841"
+          }
+        },
+        {
+          "name": "student",
+          "ref": "174058",
+          "path": "outputList",
+          "value": {
+            "path": "outputList",
+            "ref_node": "174058"
+          }
+        },
+        {
+          "name": "IP",
+          "ref": "108797",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "108797"
+          }
+        },
+        {
+          "name": "example",
+          "ref": "199865",
+          "path": "outputList",
+          "value": {
+            "path": "outputList",
+            "ref_node": "199865"
+          }
+        },
+        {
+          "name": "outline",
+          "ref": "129772",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "129772"
+          }
+        }
+      ],
+      "outputs": [
+        "output",
+        "reasoning_content"
+      ],
+      "branches": null,
+      "sample": "{\"fcParamVar\"=>{\"knowledgeFCParam\"=>{}}, \"llmParam\"=>[{\"name\"=>\"generationDiversity\", \"input\"=>{\"type\"=>\"string\", \"value\"=>\"default_val\"}}, {\"name\"=>\"temperature\", \"input\"=>{\"type\"=>\"float\", \"value\"=>\"0.8\"}}, {\"name\"=>\"maxTokens\", \"input\"=>{\"type\"=>\"integer\", \"value\"=>\"10000\"}}, {\"name\"=>\"spCurrentTime\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, {\"name\"=>\"spAntiLeak\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, {\"name\"=>\"thinkingType\", \"input\"=>{\"type\"=>\"string\", \"value\"=>\"disabled\"}}, {\"name\"=>\"responseFormat\", \"input\"=>{\"type\"=>\"integer\", \"value\"=>\"2\"}}, {\"name\"=>\"modelName\", \"input\""
+    },
+    {
+      "id": "147876",
+      "type": "comment",
+      "title": "",
+      "desc": "",
+      "inputs": [
+
+      ],
+      "outputs": [
+
+      ],
+      "branches": null,
+      "sample": null
+    },
+    {
+      "id": "129792",
+      "type": "llm",
+      "title": "风格化改写",
+      "desc": "调用大语言模型,使用变量和提示词生成回复",
+      "inputs": [
+        {
+          "name": "stylizestrategy",
+          "ref": "162034",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "162034"
+          }
+        },
+        {
+          "name": "text",
+          "ref": "156841",
+          "path": "script_list",
+          "value": {
+            "path": "script_list",
+            "ref_node": "156841"
+          }
+        },
+        {
+          "name": "IP",
+          "ref": "108797",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "108797"
+          }
+        },
+        {
+          "name": "item",
+          "ref": "156841",
+          "path": "structured_segments",
+          "value": {
+            "path": "structured_segments",
+            "ref_node": "156841"
+          }
+        },
+        {
+          "name": "input_protected_words",
+          "ref": "169219",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "169219"
+          }
+        },
+        {
+          "name": "strategy",
+          "ref": "157092",
+          "path": "optimized_script",
+          "value": {
+            "path": "optimized_script",
+            "ref_node": "157092"
+          }
+        }
+      ],
+      "outputs": [
+        "outputList"
+      ],
+      "branches": null,
+      "sample": "{\"batch\"=>{\"batchEnable\"=>true, \"batchSize\"=>100, \"concurrentSize\"=>10, \"inputLists\"=>[{\"name\"=>\"item1\", \"input\"=>{\"value\"=>{\"path\"=>\"structured_segments\", \"ref_node\"=>\"156841\"}}}]}, \"fcParamVar\"=>{\"knowledgeFCParam\"=>{}}, \"llmParam\"=>[{\"name\"=>\"generationDiversity\", \"input\"=>{\"type\"=>\"string\", \"value\"=>\"balance\"}}, {\"name\"=>\"temperature\", \"input\"=>{\"type\"=>\"float\", \"value\"=>\"0.8\"}}, {\"name\"=>\"maxTokens\", \"input\"=>{\"type\"=>\"integer\", \"value\"=>\"2200\"}}, {\"name\"=>\"spCurrentTime\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, {\"name\"=>\"spAntiLeak\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, "
+    },
+    {
+      "id": "185379",
+      "type": "llm",
+      "title": "风格化讲稿质检",
+      "desc": "用于对于输出的结果进行最后的校准和整理",
+      "inputs": [
+        {
+          "name": "input",
+          "ref": "162034",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "162034"
+          }
+        },
+        {
+          "name": "input2",
+          "ref": "1957925",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "1957925"
+          }
+        },
+        {
+          "name": "IP",
+          "ref": "100001",
+          "path": "IP",
+          "value": {
+            "path": "IP",
+            "ref_node": "100001"
+          }
+        },
+        {
+          "name": "input_protected_words",
+          "ref": "169219",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "169219"
+          }
+        }
+      ],
+      "outputs": [
+        "output",
+        "reasoning_content"
+      ],
+      "branches": null,
+      "sample": "{\"fcParamVar\"=>{\"knowledgeFCParam\"=>{}}, \"llmParam\"=>[{\"name\"=>\"generationDiversity\", \"input\"=>{\"type\"=>\"string\", \"value\"=>\"default_val\"}}, {\"name\"=>\"temperature\", \"input\"=>{\"type\"=>\"float\", \"value\"=>\"0.8\"}}, {\"name\"=>\"maxTokens\", \"input\"=>{\"type\"=>\"integer\", \"value\"=>\"10000\"}}, {\"name\"=>\"spCurrentTime\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, {\"name\"=>\"spAntiLeak\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, {\"name\"=>\"thinkingType\", \"input\"=>{\"type\"=>\"string\", \"value\"=>\"disabled\"}}, {\"name\"=>\"responseFormat\", \"input\"=>{\"type\"=>\"integer\", \"value\"=>\"2\"}}, {\"name\"=>\"modelName\", \"input\""
+    },
+    {
+      "id": "1307956",
+      "type": "code",
+      "title": "数组组装",
+      "desc": "编写代码，处理输入变量来生成返回值",
+      "inputs": [
+        {
+          "name": "input",
+          "ref": "129792",
+          "path": "outputList",
+          "value": {
+            "path": "outputList",
+            "ref_node": "129792"
+          }
+        }
+      ],
+      "outputs": [
+        "output"
+      ],
+      "branches": null,
+      "sample": "async function main({ params }: Args): Promise {\n    // 从参数获取原始arrayobject数据（假设存储在params.input中）\n    const rawData = params.input || [];\n    \n    // 提取每个对象中的步骤内容（第一个属性值）并处理空格\n    const stepArray = rawData.map(item => {\n      // 获取对象的第一个值（步骤内容）并去除首尾空格\n      const firstValue = Object.values(item)[0] || \"\";\n      return firstValue.trim();\n    });\n    \n    // 输出只包含步骤文本的字符串数组\n    const ret = {\n      \"output\": stepArray\n    };\n    \n    return ret;\n  }"
+    },
+    {
+      "id": "1706859",
+      "type": "llm",
+      "title": "组装",
+      "desc": "调用大语言模型,使用变量和提示词生成回复",
+      "inputs": [
+        {
+          "name": "input01",
+          "ref": "129772",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "129772"
+          }
+        },
+        {
+          "name": "input02",
+          "ref": "1307956",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "1307956"
+          }
+        }
+      ],
+      "outputs": [
+        "output",
+        "reasoning_content"
+      ],
+      "branches": null,
+      "sample": "{\"fcParamVar\"=>{\"knowledgeFCParam\"=>{}}, \"llmParam\"=>[{\"name\"=>\"temperature\", \"input\"=>{\"type\"=>\"float\", \"value\"=>\"0.6\"}}, {\"name\"=>\"maxTokens\", \"input\"=>{\"type\"=>\"integer\", \"value\"=>\"10000\"}}, {\"name\"=>\"spCurrentTime\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, {\"name\"=>\"spAntiLeak\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, {\"name\"=>\"thinkingType\", \"input\"=>{\"type\"=>\"string\", \"value\"=>\"disabled\"}}, {\"name\"=>\"responseFormat\", \"input\"=>{\"type\"=>\"integer\", \"value\"=>\"2\"}}, {\"name\"=>\"modelName\", \"input\"=>{\"type\"=>\"string\", \"value\"=>\"DeepSeek-V3.1\"}}, {\"name\"=>\"modelType\", \"input\"=>{\"type"
+    },
+    {
+      "id": "1349236",
+      "type": "llm",
+      "title": "完整性校验",
+      "desc": "调用大语言模型,使用变量和提示词生成回复",
+      "inputs": [
+        {
+          "name": "input01",
+          "ref": "162034",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "162034"
+          }
+        },
+        {
+          "name": "input02",
+          "ref": "129772",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "129772"
+          }
+        },
+        {
+          "name": "input03",
+          "ref": "1706859",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "1706859"
+          }
+        },
+        {
+          "name": "segments",
+          "ref": "156841",
+          "path": "structured_segments",
+          "value": {
+            "path": "structured_segments",
+            "ref_node": "156841"
+          }
+        }
+      ],
+      "outputs": [
+        "output",
+        "reasoning_content"
+      ],
+      "branches": null,
+      "sample": "{\"fcParamVar\"=>{\"knowledgeFCParam\"=>{}}, \"llmParam\"=>[{\"name\"=>\"generationDiversity\", \"input\"=>{\"type\"=>\"string\", \"value\"=>\"default_val\"}}, {\"name\"=>\"temperature\", \"input\"=>{\"type\"=>\"float\", \"value\"=>\"0.6\"}}, {\"name\"=>\"topP\", \"input\"=>{\"type\"=>\"float\", \"value\"=>\"0.7\"}}, {\"name\"=>\"frequencyPenalty\", \"input\"=>{\"type\"=>\"float\", \"value\"=>\"0\"}}, {\"name\"=>\"maxTokens\", \"input\"=>{\"type\"=>\"integer\", \"value\"=>\"10000\"}}, {\"name\"=>\"spCurrentTime\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, {\"name\"=>\"spAntiLeak\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, {\"name\"=>\"thinkingType\", \"input\"=>{\"type\"=>"
+    },
+    {
+      "id": "1957925",
+      "type": "llm",
+      "title": "语言润色",
+      "desc": "调用大语言模型,使用变量和提示词生成回复",
+      "inputs": [
+        {
+          "name": "input01",
+          "ref": "1349236",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "1349236"
+          }
+        },
+        {
+          "name": "input02",
+          "ref": "173317",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "173317"
+          }
+        },
+        {
+          "name": "input04",
+          "ref": "162034",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "162034"
+          }
+        }
+      ],
+      "outputs": [
+        "output",
+        "reasoning_content"
+      ],
+      "branches": null,
+      "sample": "{\"fcParamVar\"=>{\"knowledgeFCParam\"=>{}}, \"llmParam\"=>[{\"name\"=>\"generationDiversity\", \"input\"=>{\"type\"=>\"string\", \"value\"=>\"default_val\"}}, {\"name\"=>\"temperature\", \"input\"=>{\"type\"=>\"float\", \"value\"=>\"1\"}}, {\"name\"=>\"maxTokens\", \"input\"=>{\"type\"=>\"integer\", \"value\"=>\"2200\"}}, {\"name\"=>\"spCurrentTime\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, {\"name\"=>\"spAntiLeak\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, {\"name\"=>\"thinkingType\", \"input\"=>{\"type\"=>\"string\", \"value\"=>\"disabled\"}}, {\"name\"=>\"responseFormat\", \"input\"=>{\"type\"=>\"integer\", \"value\"=>\"2\"}}, {\"name\"=>\"modelName\", \"input\"=>{"
+    },
+    {
+      "id": "199865",
+      "type": "llm",
+      "title": "实例化分析",
+      "desc": "调用大语言模型,使用变量和提示词生成回复",
+      "inputs": [
+        {
+          "name": "input",
+          "ref": "100001",
+          "path": "input",
+          "value": {
+            "path": "input",
+            "ref_node": "100001"
+          }
+        },
+        {
+          "name": "input1",
+          "ref": "195246",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "195246"
+          }
+        },
+        {
+          "name": "input2",
+          "ref": "174058",
+          "path": "outputList",
+          "value": {
+            "path": "outputList",
+            "ref_node": "174058"
+          }
+        },
+        {
+          "name": "outline",
+          "ref": "129772",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "129772"
+          }
+        }
+      ],
+      "outputs": [
+        "outputList"
+      ],
+      "branches": null,
+      "sample": "{\"batch\"=>{\"batchEnable\"=>true, \"batchSize\"=>100, \"concurrentSize\"=>10, \"inputLists\"=>[{\"name\"=>\"item1\", \"input\"=>{\"type\"=>\"list\", \"items\"=>{\"type\"=>\"string\", \"value\"=>nil}, \"value\"=>{\"path\"=>\"structured_segments\", \"ref_node\"=>\"156841\"}}}]}, \"fcParamVar\"=>{\"knowledgeFCParam\"=>{}}, \"llmParam\"=>[{\"name\"=>\"generationDiversity\", \"input\"=>{\"type\"=>\"string\", \"value\"=>\"default_val\"}}, {\"name\"=>\"temperature\", \"input\"=>{\"type\"=>\"float\", \"value\"=>\"0.8\"}}, {\"name\"=>\"maxTokens\", \"input\"=>{\"type\"=>\"integer\", \"value\"=>\"10000\"}}, {\"name\"=>\"spCurrentTime\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, {\"name"
+    },
+    {
+      "id": "151100",
+      "type": "condition",
+      "title": "学科判断",
+      "desc": "连接多个下游分支，若设定的条件成立则仅运行对应的分支，若均不成立则只运行“否则”分支",
+      "inputs": [
+
+      ],
+      "outputs": [
+
+      ],
+      "branches": 1,
+      "sample": null
+    },
+    {
+      "id": "174058",
+      "type": "select_record",
+      "title": "目标用户画像获取",
+      "desc": "从表获取数据，用户可定义查询条件、选择列等，输出符合条件的数据",
+      "inputs": [
+
+      ],
+      "outputs": [
+        "outputList",
+        "rowNum"
+      ],
+      "branches": null,
+      "sample": null
+    },
+    {
+      "id": "116096",
+      "type": "llm",
+      "title": "侦探风格策略",
+      "desc": "调用大语言模型,使用变量和提示词生成回复",
+      "inputs": [
+        {
+          "name": "student",
+          "ref": "174058",
+          "path": "outputList",
+          "value": {
+            "path": "outputList",
+            "ref_node": "174058"
+          }
+        },
+        {
+          "name": "text",
+          "ref": "100001",
+          "path": "input",
+          "value": {
+            "path": "input",
+            "ref_node": "100001"
+          }
+        },
+        {
+          "name": "example",
+          "ref": "199865",
+          "path": "outputList",
+          "value": {
+            "path": "outputList",
+            "ref_node": "199865"
+          }
+        }
+      ],
+      "outputs": [
+        "output",
+        "reasoning_content"
+      ],
+      "branches": null,
+      "sample": "{\"fcParamVar\"=>{\"knowledgeFCParam\"=>{}}, \"llmParam\"=>[{\"name\"=>\"generationDiversity\", \"input\"=>{\"type\"=>\"string\", \"value\"=>\"default_val\"}}, {\"name\"=>\"temperature\", \"input\"=>{\"type\"=>\"float\", \"value\"=>\"0.8\"}}, {\"name\"=>\"maxTokens\", \"input\"=>{\"type\"=>\"integer\", \"value\"=>\"10000\"}}, {\"name\"=>\"spCurrentTime\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, {\"name\"=>\"spAntiLeak\", \"input\"=>{\"type\"=>\"boolean\", \"value\"=>false}}, {\"name\"=>\"thinkingType\", \"input\"=>{\"type\"=>\"string\", \"value\"=>\"disabled\"}}, {\"name\"=>\"responseFormat\", \"input\"=>{\"type\"=>\"integer\", \"value\"=>\"2\"}}, {\"name\"=>\"modelName\", \"input\""
+    },
+    {
+      "id": "175167",
+      "type": "code",
+      "title": "包装策略适用性判断",
+      "desc": "编写代码，处理输入变量来生成返回值",
+      "inputs": [
+        {
+          "name": "subject",
+          "ref": "100001",
+          "path": "subject",
+          "value": {
+            "path": "subject",
+            "ref_node": "100001"
+          }
+        },
+        {
+          "name": "grade",
+          "ref": "100001",
+          "path": "Student",
+          "value": {
+            "path": "Student",
+            "ref_node": "100001"
+          }
+        },
+        {
+          "name": "style",
+          "ref": "100001",
+          "path": "Style",
+          "value": {
+            "path": "Style",
+            "ref_node": "100001"
+          }
+        }
+      ],
+      "outputs": [
+        "output"
+      ],
+      "branches": null,
+      "sample": "async function main({ params }: Args): Promise<Output> {\n    // ---------------- 参数获取 ----------------\n    // 从 params 中获取三个关键变量，并做空值保护\n    // trim() 用于去除可能存在的首尾空格，防止匹配失败\n    const subject = (params.subject || \"\").trim();\n    const grade = (params.grade || \"\").trim(); // 对应原代码的 input，建议改为 grade\n    const style = (params.style || \"\").trim();\n\n    // ---------------- 条件一：学科判断 ----------------\n    // 逻辑：语文 或 政治 -> \"否\" (false)，其他 -> \"是\" (true)\n    // 定义黑名单学科\n    const excludedSubjects = [\"语文\", \"政治\"]"
+    },
+    {
+      "id": "158885",
+      "type": "condition",
+      "title": "包装策略分流",
+      "desc": "连接多个下游分支，若设定的条件成立则仅运行对应的分支，若均不成立则只运行“否则”分支",
+      "inputs": [
+
+      ],
+      "outputs": [
+
+      ],
+      "branches": 1,
+      "sample": null
+    },
+    {
+      "id": "169219",
+      "type": "text",
+      "title": "保护词库",
+      "desc": "用于处理多个字符串类型变量的格式",
+      "inputs": [
+        {
+          "name": "String1",
+          "ref": "100001",
+          "path": "input",
+          "value": {
+            "path": "input",
+            "ref_node": "100001"
+          }
+        }
+      ],
+      "outputs": [
+        "output"
+      ],
+      "branches": null,
+      "sample": "成因、原因、因素、背景、前提、依据、基础\n分类、种类、类型、组成、结构、要素\n过程、步骤、阶段\n目的、目标、意义、作用、功能、价值、结果\n原理、规律、概念、定义\n了解、理解、掌握、分析、运用、评价、探究\n知道、说明、阐述、比较、归纳、总结"
+    },
+    {
+      "id": "100001",
+      "type": "start",
+      "title": "开始",
+      "desc": "工作流的起始节点，用于设定启动工作流需要的信息",
+      "inputs": [
+
+      ],
+      "outputs": [
+        "Fenduan",
+        "IP",
+        "Student",
+        "Style",
+        "input",
+        "nomodified",
+        "subject"
+      ],
+      "branches": null,
+      "sample": null
+    },
+    {
+      "id": "900001",
+      "type": "end",
+      "title": "结束",
+      "desc": "工作流的最终节点，用于返回工作流运行后的结果信息",
+      "inputs": [
+        {
+          "name": "output",
+          "ref": "185379",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "185379"
+          }
+        }
+      ],
+      "outputs": [
+
+      ],
+      "branches": null,
+      "sample": null
+    },
+    {
+      "id": "157092",
+      "type": "code",
+      "title": "侦探策略完整脚本",
+      "desc": "编写代码，处理输入变量来生成返回值",
+      "inputs": [
+        {
+          "name": "input",
+          "ref": "116096",
+          "path": "output",
+          "value": {
+            "path": "output",
+            "ref_node": "116096"
+          }
+        }
+      ],
+      "outputs": [
+        "optimized_script"
+      ],
+      "branches": null,
+      "sample": "async function main({ params }: Args): Promise<Output> {\n    // 获取输入的完整策略文本\n    const text = params.input || \"\";\n\n    // 定义提取逻辑\n    let scriptContent = \"\";\n\n    // 1. 定义正则表达式来定位标题\n    // 解释：\n    // (?:3|三)   -> 匹配数字 3 或汉字 三\n    // [、.．\\s]* -> 匹配顿号、点、或者空格（兼容格式差异）\n    // 优化后的完整脚本 -> 核心定位词\n    // [:：]?     -> 匹配可能存在的冒号\n    const headerPattern = /(?:3|三)[、.．\\s]*优化后的完整脚本[:：]?/i;\n\n    const match = text.match(headerPattern);\n\n    if (match) {\n        // 如果找到了标题\n        // match.index 是标题的开始位置\n        "
+    }
+  ],
+  "edges": [
+    {
+      "from": "151100",
+      "to": "156841",
+      "port": "false"
+    },
+    {
+      "from": "156841",
+      "to": "195246",
+      "port": null
+    },
+    {
+      "from": "195246",
+      "to": "188614",
+      "port": null
+    },
+    {
+      "from": "188614",
+      "to": "156219",
+      "port": "true"
+    },
+    {
+      "from": "188614",
+      "to": "177489",
+      "port": "true_1"
+    },
+    {
+      "from": "188614",
+      "to": "177489",
+      "port": "false"
+    },
+    {
+      "from": "156219",
+      "to": "189537",
+      "port": null
+    },
+    {
+      "from": "177489",
+      "to": "110518",
+      "port": null
+    },
+    {
+      "from": "189537",
+      "to": "108797",
+      "port": null
+    },
+    {
+      "from": "110518",
+      "to": "108797",
+      "port": null
+    },
+    {
+      "from": "108797",
+      "to": "173317",
+      "port": null
+    },
+    {
+      "from": "173317",
+      "to": "174058",
+      "port": null
+    },
+    {
+      "from": "174058",
+      "to": "129772",
+      "port": null
+    },
+    {
+      "from": "129772",
+      "to": "199865",
+      "port": null
+    },
+    {
+      "from": "158885",
+      "to": "162034",
+      "port": "false"
+    },
+    {
+      "from": "157092",
+      "to": "162034",
+      "port": null
+    },
+    {
+      "from": "162034",
+      "to": "169219",
+      "port": null
+    },
+    {
+      "from": "169219",
+      "to": "129792",
+      "port": null
+    },
+    {
+      "from": "129792",
+      "to": "1307956",
+      "port": null
+    },
+    {
+      "from": "1957925",
+      "to": "185379",
+      "port": null
+    },
+    {
+      "from": "185379",
+      "to": "900001",
+      "port": null
+    },
+    {
+      "from": "1307956",
+      "to": "1706859",
+      "port": null
+    },
+    {
+      "from": "1706859",
+      "to": "1349236",
+      "port": null
+    },
+    {
+      "from": "1349236",
+      "to": "1957925",
+      "port": null
+    },
+    {
+      "from": "199865",
+      "to": "175167",
+      "port": null
+    },
+    {
+      "from": "100001",
+      "to": "151100",
+      "port": null
+    },
+    {
+      "from": "151100",
+      "to": "900001",
+      "port": "true"
+    },
+    {
+      "from": "158885",
+      "to": "116096",
+      "port": "true"
+    },
+    {
+      "from": "116096",
+      "to": "157092",
+      "port": null
+    },
+    {
+      "from": "175167",
+      "to": "158885",
+      "port": null
+    }
+  ]
+}

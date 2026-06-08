@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IP 风格化讲稿工作流</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--indigo:#6366f1;--indigo-dim:#e0e7ff;--bg:#f7f9fc;--surface:#fff;--text:#0f172a;--text-2:#475569;--text-3:#94a3b8;--border:#e2e8f0}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+
+/* ── Hero ── */
+.hero{height:100vh;background:#f5f6fa;display:flex;align-items:center;padding:0 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(99,102,241,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.05) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+
+.hero-inner{width:100%;display:grid;grid-template-columns:1fr 3fr;gap:48px;align-items:center;position:relative;z-index:1}
+.hero-top{display:contents}
+.hero-text{display:flex;flex-direction:column}
+
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.25);color:#6366f1;font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;width:fit-content}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:#34d399;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero h1{font-size:36px;font-weight:800;color:#0f172a;line-height:1.25;margin-bottom:14px}
+.hero h1 em{color:#6366f1;font-style:normal}
+
+.hero-desc{font-size:13px;color:#475569;line-height:1.85;margin-bottom:24px}
+
+.hero-chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:#fff;border:1px solid #e2e8f0;color:#475569;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px}
+.chip.hi{background:#ede9fe;border-color:#c4b5fd;color:#6d28d9}
+
+/* 视频占位 — 占 3/4 列宽 */
+.video-wrap{position:relative;border-radius:16px;overflow:hidden;background:#e8edf5;border:1.5px solid #dde3ee;box-shadow:0 12px 40px rgba(99,102,241,.1)}
+.video-wrap::before{content:'';display:block;padding-top:56.25%}
+.video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.vp-icon{width:64px;height:64px;border-radius:50%;background:#e0e7ff;border:2px solid #a5b4fc;display:flex;align-items:center;justify-content:center}
+.vp-icon svg{width:24px;height:24px;fill:#6366f1;margin-left:3px}
+.vp-label{font-size:13px;color:#94a3b8;font-weight:500}
+
+/* ── Flow Section ── */
+.flow-sec{padding:100px 80px;position:relative;overflow:hidden}
+.flow-sec::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(99,102,241,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.05) 1px,transparent 1px);background-size:24px 24px}
+
+.flow-header{max-width:1200px;margin:0 auto 56px;position:relative;z-index:1}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--indigo);text-transform:uppercase;margin-bottom:10px}
+.sec-title{font-size:36px;font-weight:800;color:var(--text);margin-bottom:12px}
+.sec-sub{font-size:14px;color:var(--text-2);max-width:600px;line-height:1.8}
+
+/* 流程图画布 */
+.bp-scroll{overflow-x:auto;padding:20px 0 40px}
+.bp-canvas{display:flex;align-items:flex-start;gap:0;min-width:max-content;padding:20px 80px;position:relative;max-width:1200px;margin:0 auto}
+.bp-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* 卡片 */
+.bp-card{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.05);position:relative;z-index:1;min-width:210px}
+.bp-card-title{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--indigo);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--indigo-dim);display:flex;align-items:center;gap:6px}
+.bp-card.warn{border-color:#fde68a;background:#fffbeb}
+.bp-card.warn .bp-card-title{color:#d97706;border-bottom-color:#fcd34d}
+.bp-card.green{border-color:#bbf7d0;background:#f0fdf4}
+.bp-card.green .bp-card-title{color:#059669;border-bottom-color:#6ee7b7}
+
+/* 节点 */
+.bp-node{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--indigo);border-radius:8px;padding:9px 13px;font-size:12px;font-weight:600;color:var(--text);transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.bp-node.purple{border-left-color:#8b5cf6;background:linear-gradient(135deg,#faf5ff,#f3e8ff);border-color:#e9d5ff;color:#5b21b6}
+.bp-node.amber{border-left-color:#f59e0b;background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fcd34d;color:#92400e}
+.bp-node.green{border-left-color:#10b981;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#bbf7d0;color:#065f46}
+.bp-node.red{border-left-color:#ef4444;background:linear-gradient(135deg,#fef2f2,#fee2e2);border-color:#fecaca;color:#991b1b}
+.bp-node-sm{font-size:11px;padding:7px 10px}
+
+.bp-seq-arrow{text-align:center;color:#94a3b8;font-size:14px;line-height:1;margin:4px 0;user-select:none}
+.bp-serial{display:flex;flex-direction:column;gap:0;margin:4px 0}
+.bp-parallel-inner{display:flex;gap:8px;margin:6px 0}
+.bp-parallel-inner .bp-node{flex:1;text-align:center}
+.bp-parallel-label{font-size:9px;font-weight:700;letter-spacing:1.5px;color:#94a3b8;text-transform:uppercase;margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.bp-parallel-label::before,.bp-parallel-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.bp-subcard{background:rgba(99,102,241,.03);border:1px dashed #c7d2fe;border-radius:10px;padding:12px;margin:8px 0}
+.bp-subcard-title{font-size:9px;font-weight:700;color:var(--indigo);letter-spacing:1px;margin-bottom:8px;text-transform:uppercase}
+
+.bp-diamond-box{display:flex;align-items:center;justify-content:center;width:120px;min-height:120px;flex-shrink:0;position:relative;z-index:1}
+.bp-diamond{width:84px;height:84px;background:linear-gradient(135deg,#fff7ed,#ffedd5);border:2px solid #fb923c;border-radius:6px;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(251,146,60,.2)}
+.bp-diamond-text{transform:rotate(-45deg);font-size:10px;font-weight:700;color:#9a3412;text-align:center;line-height:1.4;white-space:nowrap}
+
+.bp-gap{width:36px;flex-shrink:0;position:relative;z-index:1}
+
+/* 分支 badge */
+.bp-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:10px;margin-bottom:8px}
+.bp-badge.indigo{background:#ede9fe;color:#6d28d9}
+.bp-badge.amber{background:#fef3c7;color:#d97706}
+.bp-badge.green{background:#dcfce7;color:#166534}
+
+/* 批处理标注 */
+.bp-batch-note{font-size:10px;color:#8b5cf6;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:6px;padding:4px 10px;text-align:center;margin:4px 0}
+
+/* 箭头连线占位（用CSS border模拟简单连接） */
+.bp-connector{display:flex;align-items:center;flex-shrink:0;position:relative;z-index:1}
+.bp-connector::before{content:'';flex:1;height:1.5px;background:#c7d2fe}
+.bp-connector::after{content:'▶';color:#94a3b8;font-size:10px}
+
+/* 分支容器 */
+.bp-fork{display:flex;flex-direction:column;gap:16px;position:relative;z-index:1}
+</style>
+</head>
+<body>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="hero-text">
+        <div class="hero-tag">IP Workflow · 风格化讲稿</div>
+        <h1>IP <em>风格化讲稿</em><br>生成工作流</h1>
+        <p class="hero-desc">不是让模型一次性"改写文案"，而是把原稿拆成结构化数据，结合体裁、目标用户、IP 人设、生活化实例、包装策略和质检规则，自动生成更适合教学场景的风格化讲稿。</p>
+        <div class="hero-chips">
+          <span class="chip hi">IP 人设驱动</span>
+          <span class="chip hi">结构化中间资产</span>
+          <span class="chip">REAP 实例原则</span>
+          <span class="chip">多层质检门禁</span>
+          <span class="chip">批处理改写</span>
+        </div>
+      </div>
+    </div>
+    <div class="video-wrap">
+      <video controls style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        <source src="video.mov" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ── Flow ── -->
+<section class="flow-sec">
+  <div class="flow-header">
+    <div class="sec-label">Workflow Architecture</div>
+    <h2 class="sec-title">工作流全貌</h2>
+    <p class="sec-sub">共 6 个核心模块：输入治理 → 策略配置 → 原文理解 → 包装分流 → 批量生产 → 质检交付。先用规则和代码约束输入，再用多轮 LLM 生成中间策略，最后通过红线保护和质检把风格化输出收束为可交付讲稿。</p>
+  </div>
+
+  <div class="bp-scroll">
+    <div class="bp-canvas">
+
+      <!-- M1 输入治理与准入 -->
+      <div class="bp-card" style="width:230px">
+        <div class="bp-card-title" style="color:#d97706;border-bottom-color:#fcd34d">模块 1 · 输入治理与准入</div>
+        <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;color:#94a3b8;text-transform:uppercase;margin-bottom:8px">INPUT CONTROL</div>
+        <div class="bp-serial">
+          <div class="bp-node" style="border-left-color:#d97706;background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fcd34d">
+            开始：输入参数
+            <div style="font-size:10px;font-weight:400;color:#92400e;margin-top:3px">input / Fenduan / IP / Student<br>Style / subject / nomodified</div>
+          </div>
+          <div class="bp-seq-arrow">↓</div>
+          <div class="bp-node amber">
+            学科判断
+            <div style="font-size:10px;font-weight:400;color:#92400e;margin-top:2px">subject = 英语 → 结束</div>
+          </div>
+          <div class="bp-seq-arrow">↓ 非英语继续</div>
+          <div class="bp-node" style="border-left-color:#d97706;background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fcd34d">
+            结构化分段与解析
+            <div style="font-size:10px;font-weight:400;color:#92400e;margin-top:2px">提取 original_script<br>core_knowledge / objectives</div>
+          </div>
+          <div class="bp-seq-arrow">↓</div>
+          <div class="bp-node bp-node-sm" style="border-left-color:#94a3b8;background:#f8fafc;color:#64748b;text-align:center">结束（英语分支出口）</div>
+        </div>
+      </div>
+
+      <div class="bp-gap"></div>
+
+      <!-- M2 策略素材配置 -->
+      <div class="bp-card" style="width:240px">
+        <div class="bp-card-title" style="color:#6366f1;border-bottom-color:#c7d2fe">模块 2 · 策略素材配置</div>
+        <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;color:#94a3b8;text-transform:uppercase;margin-bottom:8px">CONTEXT SETUP</div>
+        <div class="bp-serial">
+          <div class="bp-node purple">
+            体裁选择
+          </div>
+          <div class="bp-seq-arrow">↓</div>
+          <div class="bp-node purple">
+            IP 选择
+            <div style="font-size:10px;font-weight:400;color:#6d28d9;margin-top:2px">霓 / 喵史官 / 默认确定官</div>
+          </div>
+          <div class="bp-seq-arrow">↓</div>
+          <div class="bp-node purple">
+            IP 参数 + IP 语料
+            <div style="font-size:10px;font-weight:400;color:#6d28d9;margin-top:2px">人设、温度、互动、禁忌、表达样本</div>
+          </div>
+          <div class="bp-seq-arrow">↓</div>
+          <div class="bp-node purple">目标用户画像获取</div>
+        </div>
+      </div>
+
+      <div class="bp-gap"></div>
+
+      <!-- M3 原文理解与规划 -->
+      <div class="bp-card" style="width:260px;border-color:#ddd6fe">
+        <div class="bp-card-title" style="color:#7c3aed;border-bottom-color:#ddd6fe">模块 3 · 原文理解与规划</div>
+        <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;color:#94a3b8;text-transform:uppercase;margin-bottom:8px">ANALYSIS PLAN</div>
+        <div class="bp-serial">
+          <div class="bp-node" style="border-left-color:#7c3aed;background:linear-gradient(135deg,#faf5ff,#ede9fe);border-color:#ddd6fe">
+            原文大纲分析
+            <div style="font-size:10px;font-weight:400;color:#6d28d9;margin-top:2px">章节、红线、例子、逻辑、衔接</div>
+          </div>
+          <div class="bp-seq-arrow">↓</div>
+          <div class="bp-node" style="border-left-color:#7c3aed;background:linear-gradient(135deg,#faf5ff,#ede9fe);border-color:#ddd6fe">
+            实例化分析
+            <div style="font-size:10px;font-weight:400;color:#6d28d9;margin-top:2px">判断是否加入生活化实例</div>
+          </div>
+          <div class="bp-seq-arrow">↓</div>
+          <div class="bp-subcard" style="border-color:#ddd6fe">
+            <div class="bp-subcard-title" style="color:#7c3aed">REAP 原则约束</div>
+            <div class="bp-parallel-inner">
+              <div class="bp-node bp-node-sm" style="text-align:center;border-left-color:#7c3aed">关<br>联</div>
+              <div class="bp-node bp-node-sm" style="text-align:center;border-left-color:#7c3aed">准<br>确</div>
+              <div class="bp-node bp-node-sm" style="text-align:center;border-left-color:#7c3aed">清<br>晰</div>
+              <div class="bp-node bp-node-sm" style="text-align:center;border-left-color:#7c3aed">目<br>的</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bp-gap"></div>
+
+      <!-- M4 包装策略分流 -->
+      <div class="bp-card" style="width:270px;border-color:#bfdbfe">
+        <div class="bp-card-title" style="color:#1d4ed8;border-bottom-color:#bfdbfe">模块 4 · 包装策略分流</div>
+        <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;color:#94a3b8;text-transform:uppercase;margin-bottom:8px">ROUTING</div>
+        <div class="bp-serial">
+          <div class="bp-node" style="border-left-color:#1d4ed8;background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#bfdbfe">
+            包装策略适用性判断
+            <div style="font-size:10px;font-weight:400;color:#1e40af;margin-top:2px">参语文/政治 + 小学/初中<br>+ 概念/知识讲解 → 1</div>
+          </div>
+          <div class="bp-seq-arrow">↓ 策略分流</div>
+        </div>
+        <div class="bp-fork" style="gap:8px">
+          <div class="bp-node" style="border-left-color:#1d4ed8;background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#bfdbfe">
+            顾爷策略
+            <div style="font-size:10px;font-weight:400;color:#1e40af;margin-top:2px">口语化讲解、犀利点评、生活比喻</div>
+          </div>
+          <div class="bp-node amber">
+            侦探/探险风格策略
+            <div style="font-size:10px;font-weight:400;color:#92400e;margin-top:2px">英雄定位、任务驱动、情感优先</div>
+          </div>
+          <div class="bp-node">
+            常规风格化策略
+            <div style="font-size:10px;font-weight:400;color:#475569;margin-top:2px">保留原文逻辑，做适度 IP 化表达</div>
+          </div>
+        </div>
+        <div class="bp-seq-arrow">↓ 汇聚</div>
+        <div class="bp-node" style="border-left-color:#1d4ed8;background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#bfdbfe">输出包装结构与策略</div>
+      </div>
+
+      <div class="bp-gap"></div>
+
+      <!-- M5 批量风格化生产 -->
+      <div class="bp-card" style="width:260px;border-color:#6ee7b7">
+        <div class="bp-card-title" style="color:#059669;border-bottom-color:#6ee7b7">模块 5 · 批量风格化生产</div>
+        <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;color:#94a3b8;text-transform:uppercase;margin-bottom:8px">GENERATION</div>
+        <div class="bp-serial">
+          <div class="bp-node" style="border-left-color:#059669;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#bbf7d0">
+            风格化策略制定
+            <div style="font-size:10px;font-weight:400;color:#065f46;margin-top:2px">融合大纲、体裁、画像、IP、实例</div>
+          </div>
+          <div class="bp-seq-arrow">↓</div>
+          <div class="bp-node" style="border-left-color:#059669;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#bbf7d0">保护词库</div>
+          <div class="bp-seq-arrow">↓</div>
+          <div class="bp-subcard" style="border-color:#6ee7b7">
+            <div class="bp-subcard-title" style="color:#059669">批量改写</div>
+            <div class="bp-node bp-node-sm" style="border-left-color:#059669;text-align:center">
+              批量风格化改写
+              <div style="font-size:10px;font-weight:400;color:#065f46;margin-top:2px">batchSize 100 / concurrentSize 10</div>
+            </div>
+          </div>
+          <div class="bp-seq-arrow">↓</div>
+          <div class="bp-node" style="border-left-color:#059669;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#bbf7d0">数组组装</div>
+        </div>
+      </div>
+
+      <div class="bp-gap"></div>
+
+      <!-- M6 质检与交付 -->
+      <div class="bp-card" style="width:220px;border-color:#fca5a5;background:#fff5f5">
+        <div class="bp-card-title" style="color:#dc2626;border-bottom-color:#fca5a5">模块 6 · 质检与交付</div>
+        <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;color:#94a3b8;text-transform:uppercase;margin-bottom:8px">QUALITY</div>
+        <div class="bp-subcard" style="border-color:#fca5a5;background:rgba(239,68,68,.03)">
+          <div class="bp-subcard-title" style="color:#dc2626">三层质量门禁</div>
+          <div class="bp-serial">
+            <div class="bp-node" style="border-left-color:#dc2626;background:linear-gradient(135deg,#fef2f2,#fee2e2);border-color:#fca5a5;color:#991b1b">
+              组装完整讲稿
+            </div>
+            <div class="bp-seq-arrow">↓</div>
+            <div class="bp-node" style="border-left-color:#dc2626;background:linear-gradient(135deg,#fef2f2,#fee2e2);border-color:#fca5a5;color:#991b1b">
+              完整性校验
+            </div>
+            <div class="bp-seq-arrow">↓</div>
+            <div class="bp-node" style="border-left-color:#dc2626;background:linear-gradient(135deg,#fef2f2,#fee2e2);border-color:#fca5a5;color:#991b1b">
+              语言润色
+            </div>
+            <div class="bp-seq-arrow">↓</div>
+            <div class="bp-node" style="border-left-color:#dc2626;background:linear-gradient(135deg,#fef2f2,#fee2e2);border-color:#fca5a5;color:#991b1b">
+              最终质检输出
+            </div>
+          </div>
+        </div>
+        <div class="bp-seq-arrow">↓</div>
+        <div class="bp-node green">✓ 交付风格化讲稿</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

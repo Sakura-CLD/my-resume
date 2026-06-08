@@ -1,0 +1,186 @@
+<title>AI生产线：表演方案分析及设计流程图与讲解文档</title>
+
+<callout emoji="✅" background-color="light-green" border-color="green">
+  <p><b>核心结论：</b>这个工作流本质上是一条“艺术史讲稿到表演方案设计”的 AI 生产线。它先在不改动原文的前提下完成片段切分和策略判断，再只对需要戏剧化表达的片段进行改编，最后输出“完整表演类型设计表”和“TTS 合成脚本”。</p>
+</callout>
+
+<h1>一、这份文档的讲解思路</h1>
+<p>对外讲这个流程时，不建议逐个节点机械介绍，而要按六个模块讲：输入治理、辅助画像、片段切分、策略决策、逐片段执行、最终交付。这样听众能先理解产品目标，再理解每个节点为什么存在。</p>
+<grid>
+  <column width-ratio="0.5">
+    <h3>一句话定位</h3>
+    <p>把一整段艺术史课程讲稿，自动拆成适合拍摄和 TTS 的表演片段，并判断每段应该保留原稿还是改成对话、故事或独白。</p>
+  </column>
+  <column width-ratio="0.5">
+    <h3>核心产品价值</h3>
+    <p>在批量生产课件时，把“导演判断”“脚本改编”“TTS 交付格式”从人工经验转成可复用的工作流规则。</p>
+  </column>
+</grid>
+
+<hr/>
+
+<h1>二、流程图</h1>
+<p>流程图按“大模块容器 + 内部小节点”组织，重点展示主链路、辅助链路、改写分支和最终输出。</p>
+<whiteboard type="mermaid">flowchart TB
+  Start(["开始：输入 raw_transcript、artist、课时名称"])
+
+  subgraph M1["模块1：输入治理与辅助画像"]
+    Start --> Portrait["主人翁画像分析：生成艺术家角色卡"]
+    Start --> Birth["出生日期提取：从 artist 元数据提取生卒年"]
+    Birth --> BirthCheck{"is_true == TRUE?"}
+    BirthCheck -- "TRUE" --> Age["年龄计算：课时年份或随机时间段 -> 年龄与 time_range"]
+  end
+
+  subgraph M2["模块2：原文保真切分"]
+    Portrait --> Split["表演片段切分：按视觉、画作、时空、逻辑、情感信号切片"]
+    Split --> Parse["格式提取：解析 LLM JSON，得到 segments"]
+  end
+
+  subgraph M3["模块3：导演策略决策"]
+    Parse --> Decide["确定表演方案类型：为每段选择 A/C/D/E/F/G"]
+    Decide --> Merge["数据对齐与合并：按 id 合并切片与决策"]
+    Merge --> Context["滑窗上下文：生成 prev_context 与 next_context"]
+  end
+
+  subgraph M4["模块4：逐片段执行"]
+    Context --> Iterate["遍历：逐段处理"]
+    Iterate --> Extract["遍历内数据提取：规范 scheme、content、is_rewrite"]
+    Extract --> RewriteCheck{"是否需要改写?"}
+    RewriteCheck -- "true：A/C/E，代码也兜底 B" --> Adapt["语料改编：按表演策略生成拍摄脚本"]
+    RewriteCheck -- "false：D/F/G" --> Keep["不改编讲稿格式整理：保留原文，输出纯净 TTS 文本"]
+    Adapt --> Collect["变量聚合器：统一改写或保留结果"]
+    Keep --> Collect
+    Collect --> ItemOutput["遍历内数据整合：输出 id、type、original、optimized、tts_content"]
+  end
+
+  subgraph M5["模块5：最终聚合与交付"]
+    ItemOutput --> FinalAgg["数据聚合输出：生成设计表、年龄、time_range、TTS 脚本"]
+    Age --> FinalAgg
+    FinalAgg --> End(["结束：output、age、time_range、TTS"])
+  end
+
+  BirthCheck -- "FALSE 或解析失败：当前图中未见兜底边" --> Risk["风险点：最终聚合引用年龄结果时可能缺值"]
+  Risk -. "建议补默认值或兜底分支" .-> FinalAgg</whiteboard>
+
+<hr/>
+
+<h1>三、逐模块讲解流程图</h1>
+
+<h2>1. 输入治理与辅助画像</h2>
+<table>
+  <colgroup><col span="1" width="120"/><col span="1" width="220"/><col span="1" width="320"/></colgroup>
+  <thead><tr><th background-color="light-gray">内容</th><th background-color="light-gray">工作流证据</th><th background-color="light-gray">对外讲法</th></tr></thead>
+  <tbody>
+    <tr><td>用户输入</td><td>raw_transcript、artist、keshimingcheng</td><td>输入不仅是讲稿，还包含艺术家背景和课时名称，后两者用于角色设定和年龄时间计算。</td></tr>
+    <tr><td>人物画像</td><td>主人翁画像分析节点生成姓名、性格关键词、人生底色、语言风格、关键生平锚点</td><td>这是为了让后续主人翁故事和独白不只是换人名，而是保持角色口吻一致。</td></tr>
+    <tr><td>年龄辅助</td><td>出生日期提取、分支判断、年龄计算</td><td>通过课程时间段和生卒年计算艺术家年龄，给脚本或产出增加时间语境。</td></tr>
+  </tbody>
+</table>
+
+<h2>2. 原文保真切分</h2>
+<p>表演片段切分节点的最高约束是“content 字段必须与原始讲稿逐字匹配”。它按艺术史讲解节奏切片，包括观看、分析、语境、升华，也会根据画作出现、视觉引导、时空转换、逻辑推演和情感升华进行分段。</p>
+<callout emoji="📌" background-color="light-blue" border-color="blue">
+  <p><b>面试讲法：</b>这里不是简单按字数切段，而是用“虚拟幻灯片”思维判断观众注意力何时切换，保证每个片段都是一个完整知识闭环。</p>
+</callout>
+
+<h2>3. 导演策略决策</h2>
+<p>确定表演方案类型节点相当于“总导演”。它先识别画作赏析区，再处理非赏析区的叙事、互动和理论讲解，并输出每段的 selected_scheme、reasoning、text 和 is_rewrite_required。</p>
+<table>
+  <thead><tr><th background-color="light-gray">策略</th><th background-color="light-gray">适用场景</th><th background-color="light-gray">是否改写</th></tr></thead>
+  <tbody>
+    <tr><td>A 讲师与学伴对话</td><td>非赏析区，高认知负荷、适合问答解释的内容</td><td>是</td></tr>
+    <tr><td>B 跨时空访谈</td><td>改写模板支持讲师采访艺术家，但决策 Prompt 中未作为主策略显式展开</td><td>代码兜底为是，规则需统一</td></tr>
+    <tr><td>C 主人翁故事</td><td>艺术家经历、历史现场、人物关系或故事性片段</td><td>是</td></tr>
+    <tr><td>D 故事演绎</td><td>传记、背景、氛围旁白等叙述性文案</td><td>否</td></tr>
+    <tr><td>E 主人翁独白</td><td>强烈主观感受、第一人称内心世界</td><td>是</td></tr>
+    <tr><td>F 讲师常规讲解</td><td>短句、定义、功能性转场、纯理论分析</td><td>否</td></tr>
+    <tr><td>G 画作赏析</td><td>具体画作、构图、色彩、笔触、局部视觉分析</td><td>否</td></tr>
+  </tbody>
+</table>
+
+<h2>4. 数据对齐与上下文滑窗</h2>
+<p>数据对齐与合并节点把切分结果和策略判断按 id 对齐，并加入 prev_context_hint 与 next_context_hint。这个设计让改编节点能在单段内工作时仍然知道前后文，避免入场旁白和出场旁白割裂。</p>
+
+<h2>5. 逐片段执行：改写或保留</h2>
+<grid>
+  <column width-ratio="0.5">
+    <h3>改写分支</h3>
+    <p>当 is_rewrite 为 true 时，语料改编节点按照 A、B、C、E 的策略模板生成拍摄脚本，并保留艺术史事实、人物、年代、理论和作品名。</p>
+  </column>
+  <column width-ratio="0.5">
+    <h3>保留分支</h3>
+    <p>当 is_rewrite 为 false 时，不改编讲稿格式整理节点直接输出原文纯净文本，去掉角色前缀，适合进入 TTS。</p>
+  </column>
+</grid>
+
+<h2>6. 最终聚合与交付</h2>
+<p>数据聚合输出节点将遍历结果汇总成两类交付物：第一类是“完整表演类型设计表”，包含片段、表演类型、原稿摘要和优化后稿件；第二类是“TTS 合成脚本”，按片段输出可合成文本。同时透传年龄和 time_range。</p>
+
+<hr/>
+
+<h1>四、相似节点速查表</h1>
+<table>
+  <thead><tr><th background-color="light-gray">容易混淆的节点</th><th background-color="light-gray">本质区别</th><th background-color="light-gray">对外讲法</th></tr></thead>
+  <tbody>
+    <tr><td>表演片段切分 vs 确定表演方案类型</td><td>前者只做原文保真切片，后者才做导演策略判断</td><td>先决定“哪里切”，再决定“怎么演”。</td></tr>
+    <tr><td>格式提取 vs 数据对齐与合并</td><td>格式提取解决 LLM JSON 解析；数据对齐解决切片和决策的 id 合并</td><td>一个是格式清洗，一个是业务数据归并。</td></tr>
+    <tr><td>数据对齐与合并 vs 遍历内数据提取</td><td>前者处理整批片段；后者在迭代中处理单个片段</td><td>先把全量清单准备好，再逐条拆开执行。</td></tr>
+    <tr><td>语料改编 vs 不改编讲稿格式整理</td><td>前者生成戏剧化脚本；后者保留原稿并清理成 TTS 文本</td><td>不是所有内容都改，只有适合表演化的内容才改。</td></tr>
+    <tr><td>变量聚合器 vs 数据聚合输出</td><td>变量聚合器统一单段分支输出；数据聚合输出汇总全流程最终结果</td><td>一个解决单段结果归一，一个解决最终交付成品。</td></tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<h1>五、质量控制与风险治理</h1>
+<callout emoji="⚠️" background-color="light-yellow" border-color="yellow">
+  <p><b>关键风险：</b>文件名包含“小批量试跑-不进行修改”，但工作流内部存在条件改写逻辑。准确讲法应是“原文切分和策略判断阶段不修改原文；只有被判定为 A/C/E 的片段会进入剧本化改写”。</p>
+</callout>
+<table>
+  <thead><tr><th background-color="light-gray">机制</th><th background-color="light-gray">工作流证据</th><th background-color="light-gray">价值</th></tr></thead>
+  <tbody>
+    <tr><td>原文保真</td><td>切分和策略决策 Prompt 都要求 content/text 与原文逐字匹配</td><td>避免切分阶段引入幻觉、漏字或误改事实。</td></tr>
+    <tr><td>策略限额</td><td>A+C 全篇 Total ≤ 1，E 全篇只允许一次，连续 F 需要复查</td><td>避免表演形式过密，保护课程节奏。</td></tr>
+    <tr><td>区域隔离</td><td>沉浸式赏析区禁止插入 A/C/E 等破坏视觉沉浸的策略</td><td>保证观众观看画作时不被过多角色互动打断。</td></tr>
+    <tr><td>强制改写兜底</td><td>数据对齐代码 FORCE_REWRITE_SET 强制 A/B/C/E 为 true</td><td>减少 LLM 决策字段写错导致的漏改写。</td></tr>
+    <tr><td>解析容错</td><td>格式提取和数据对齐节点均有 JSON 提取和错误兜底逻辑</td><td>提升批量运行稳定性。</td></tr>
+    <tr><td>待优化点</td><td>B 是否改写的规则口径不完全一致；出生日期提取失败未见完整兜底边</td><td>建议统一策略枚举，并给年龄字段提供默认值。</td></tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<h1>六、我在项目中做的事情</h1>
+<ul>
+  <li>把艺术史课程讲稿的生产任务拆成切分、导演决策、上下文补齐、条件改写、TTS 输出五类子问题。</li>
+  <li>设计了“原文保真优先”的 Prompt 规则，降低艺术史事实被模型改写的风险。</li>
+  <li>把表演策略产品化为 A/C/D/E/F/G 等可路由的方案，并用 is_rewrite_required 控制是否进入改写分支。</li>
+  <li>通过滑窗上下文解决单片段改写时的衔接问题，让入场和出场旁白能承接前后内容。</li>
+  <li>通过代码节点处理 JSON 解析、id 对齐、策略强制兜底、Markdown 表格组装和 TTS 文本输出。</li>
+</ul>
+
+<hr/>
+
+<h1>七、AI 产品经理能力标签</h1>
+<table>
+  <thead><tr><th background-color="light-gray">能力</th><th background-color="light-gray">工作流证据</th><th background-color="light-gray">面试讲法</th></tr></thead>
+  <tbody>
+    <tr><td>AI 工作流架构设计</td><td>19 个节点组成从输入到交付的闭环，并包含分支、迭代和聚合</td><td>我不是只写一个 Prompt，而是把生产过程拆成可维护的流水线。</td></tr>
+    <tr><td>Prompt Chain 设计</td><td>片段切分、策略判断、人物画像、语料改编分别由不同 Prompt 承担</td><td>每个 Prompt 只承担一个清晰职责，减少互相污染。</td></tr>
+    <tr><td>上下文工程</td><td>prev_context_hint 和 next_context_hint 为单段改写补充前后文</td><td>我用结构化上下文解决分段处理带来的割裂感。</td></tr>
+    <tr><td>策略路由</td><td>通过 selected_scheme 和 is_rewrite_required 决定进入改写或保留分支</td><td>让模型先判断表达策略，再执行生成，而不是一上来就改写。</td></tr>
+    <tr><td>反幻觉治理</td><td>多处要求原文逐字匹配、艺术史事实不可篡改、硬知识点核对</td><td>在知识型内容生产中，我把保真机制放在创意生成之前。</td></tr>
+    <tr><td>产品化交付</td><td>最终输出设计表、age、time_range 和 TTS 合成脚本</td><td>工作流的终点不是模型回答，而是下游生产可以直接使用的交付格式。</td></tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<h1>八、对外讲解话术</h1>
+<blockquote>这个工作流解决的是艺术史课程批量生产中的“表演方案设计”问题。它先把整段讲稿按照观众认知节奏切成完整片段，并严格保证原文不被改动；然后像总导演一样判断每个片段适合常规讲解、画作赏析、故事演绎、主人翁独白，还是讲师与学伴对话。判断完成后，只有适合表演化的片段才进入改写分支，其余片段保持原文并整理成干净的 TTS 文本。最后系统把所有片段聚合成表演类型设计表和 TTS 合成脚本。这个设计的重点是把创意判断、知识保真和批量交付三件事拆开，让 AI 既能提升表现力，又不破坏艺术史内容的准确性。</blockquote>
+
+<h1>九、建议的下一步优化</h1>
+<checkbox done="false">统一策略 B 的规则口径：若保留跨时空访谈，应在决策 Prompt 的策略库和改写判断中显式写入。</checkbox>
+<checkbox done="false">为出生日期提取失败增加兜底分支，给 age 与 time_range 默认值，避免最终聚合引用空结果。</checkbox>
+<checkbox done="false">为每次运行增加片段完整性校验：拼接所有 content/text 后与 raw_transcript 做哈希或长度比对。</checkbox>
+<checkbox done="false">把策略选择结果沉淀为可统计字段，便于后续评估 A/C/E 改写比例和人工返修率。</checkbox>

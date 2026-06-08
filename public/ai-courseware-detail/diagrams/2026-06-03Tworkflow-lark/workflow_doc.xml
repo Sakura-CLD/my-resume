@@ -1,0 +1,215 @@
+<title>畅销书 AI 微课工作流流程图与讲解文档</title>
+
+<callout emoji="✅" background-color="light-green" border-color="green">
+  <p><b>推荐讲解主线：</b>这套流程不是两个割裂的自动化，而是一条“题材分析 → 系列微课规划 → 单集课件生产 → 剪映草稿交付”的端到端流水线。图中采用一张横向总览画板，把两个主工作流放在同一张图的上下泳道里，用“微课颗粒交接层”连接，避免拆成两张独立流程图。</p>
+</callout>
+
+<h1>一屏横向流程图</h1>
+<p>设计取舍：原始工作流合计 72 个节点。如果全部横向展开，会不可避免出现底部滚动条。因此这里参考阶段式流程图，把真实节点归入 5 个阶段，并在阶段内保留关键节点、输入输出、判断条件和工具分支。这样既能一屏扫读，也能看到具体执行流程。</p>
+
+<whiteboard type="svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .title{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:32px;font-weight:700;fill:#17202a}
+      .subtitle{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:18px;fill:#51606f}
+      .laneTitle{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:18px;font-weight:700;fill:#17202a}
+      .stageTitle{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;font-weight:700;fill:#17202a}
+      .stageText{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:13px;fill:#34495e}
+      .small{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:12px;fill:#5d6d7e}
+      .tag{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:12px;font-weight:700;fill:#ffffff}
+      .arrow{stroke:#667085;stroke-width:2.4;fill:none;marker-end:url(#arrow)}
+      .dash{stroke:#7a8794;stroke-width:2;fill:none;stroke-dasharray:8 7;marker-end:url(#arrow)}
+      .module{stroke-width:2;rx:10;ry:10}
+      .node{stroke:#d0d7de;stroke-width:1.3;rx:8;ry:8}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#667085"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="900" fill="#fbfcfd"/>
+  <text class="title" x="52" y="52">畅销书 AI 微课生产：题材分析到单课生成的一体化工作流</text>
+  <text class="subtitle" x="52" y="84">同一张画板展示两个主工作流：上方做书籍题材与系列微课规划，下方接收微课颗粒并生成单集视频课件草稿。</text>
+
+  <rect x="38" y="116" width="1524" height="310" fill="#eef6ff" stroke="#b8d9ff" stroke-width="2" rx="16"/>
+  <text class="laneTitle" x="56" y="146">工作流 1：题材分析与系列微课拆解</text>
+  <rect x="38" y="474" width="1524" height="334" fill="#f4fbf4" stroke="#bfe5bf" stroke-width="2" rx="16"/>
+  <text class="laneTitle" x="56" y="504">工作流 2：单集课件生产与素材交付</text>
+
+  <rect x="62" y="178" width="175" height="210" fill="#ffffff" stroke="#9fb7d4" class="module"/>
+  <rect x="82" y="198" width="86" height="24" fill="#2f80ed" rx="12"/><text class="tag" x="99" y="215">输入</text>
+  <text class="stageTitle" x="82" y="248">书籍与平台</text>
+  <text class="stageText" x="82" y="277"><tspan x="82">书名、作者</tspan><tspan x="82" dy="22">发布平台</tspan><tspan x="82" dy="22">视频总时长</tspan></text>
+  <text class="small" x="82" y="356">节点：开始</text>
+
+  <rect x="262" y="178" width="175" height="210" fill="#ffffff" stroke="#9fb7d4" class="module"/>
+  <rect x="282" y="198" width="106" height="24" fill="#2f80ed" rx="12"/><text class="tag" x="299" y="215">受众策略</text>
+  <text class="stageTitle" x="282" y="248">受众与场景</text>
+  <text class="stageText" x="282" y="277"><tspan x="282">身份标签</tspan><tspan x="282" dy="22">痛点与场景</tspan><tspan x="282" dy="22">爆款逻辑</tspan></text>
+  <text class="small" x="282" y="356">LLM + 平台标题库</text>
+
+  <rect x="462" y="178" width="175" height="210" fill="#ffffff" stroke="#9fb7d4" class="module"/>
+  <rect x="482" y="198" width="106" height="24" fill="#7b61ff" rx="12"/><text class="tag" x="499" y="215">动态提示</text>
+  <text class="stageTitle" x="482" y="248">分集规则生成</text>
+  <text class="stageText" x="482" y="277"><tspan x="482">按受众画像</tspan><tspan x="482" dy="22">生成分集策略</tspan><tspan x="482" dy="22">约束表达口径</tspan></text>
+  <text class="small" x="482" y="356">动态 Prompt</text>
+
+  <rect x="662" y="178" width="175" height="210" fill="#ffffff" stroke="#9fb7d4" class="module"/>
+  <rect x="682" y="198" width="106" height="24" fill="#0e9f6e" rx="12"/><text class="tag" x="699" y="215">规划</text>
+  <text class="stageTitle" x="682" y="248">信息与分级</text>
+  <text class="stageText" x="682" y="277"><tspan x="682">内容范围</tspan><tspan x="682" dy="22">集数与时长</tspan><tspan x="682" dy="22">核心情节点</tspan></text>
+  <text class="small" x="682" y="356">输出 episodes</text>
+
+  <rect x="862" y="178" width="215" height="210" fill="#fffdf6" stroke="#e7c567" class="module"/>
+  <rect x="882" y="198" width="122" height="24" fill="#c98910" rx="12"/><text class="tag" x="899" y="215">交接层</text>
+  <text class="stageTitle" x="882" y="248">微课颗粒</text>
+  <text class="stageText" x="882" y="277"><tspan x="882">遍历每一集</tspan><tspan x="882" dy="22">生成脚本与语料</tspan><tspan x="882" dy="22">保留标题、范围、情节</tspan></text>
+  <text class="small" x="882" y="356">结束输出：fenjicelue</text>
+
+  <path class="arrow" d="M237 283 H256"/>
+  <path class="arrow" d="M437 283 H456"/>
+  <path class="arrow" d="M637 283 H656"/>
+  <path class="arrow" d="M837 283 H856"/>
+
+  <path class="arrow" d="M970 388 C970 440, 115 440, 115 532"/>
+  <text class="small" x="426" y="452">微课颗粒作为第二个工作流的 full_script 输入，不再重新分析整本书</text>
+
+  <rect x="62" y="532" width="175" height="214" fill="#ffffff" stroke="#9ccf9c" class="module"/>
+  <rect x="82" y="552" width="106" height="24" fill="#0e9f6e" rx="12"/><text class="tag" x="99" y="569">单集输入</text>
+  <text class="stageTitle" x="82" y="604">脚本与 IP</text>
+  <text class="stageText" x="82" y="633"><tspan x="82">full_script</tspan><tspan x="82" dy="22">style</tspan><tspan x="82" dy="22">IP 图片与形象</tspan></text>
+  <text class="small" x="82" y="716">节点：开始</text>
+
+  <rect x="262" y="532" width="175" height="214" fill="#ffffff" stroke="#9ccf9c" class="module"/>
+  <rect x="282" y="552" width="106" height="24" fill="#0e9f6e" rx="12"/><text class="tag" x="299" y="569">风格资产</text>
+  <text class="stageTitle" x="282" y="604">风格与角色</text>
+  <text class="stageText" x="282" y="633"><tspan x="282">风格选型</tspan><tspan x="282" dy="22">知识库检索</tspan><tspan x="282" dy="22">角色自定义支线</tspan></text>
+  <text class="small" x="282" y="716">可选接入角色图</text>
+
+  <rect x="462" y="532" width="175" height="214" fill="#ffffff" stroke="#9ccf9c" class="module"/>
+  <rect x="482" y="552" width="106" height="24" fill="#e26d5a" rx="12"/><text class="tag" x="499" y="569">分镜</text>
+  <text class="stageTitle" x="482" y="604">分镜拆解</text>
+  <text class="stageText" x="482" y="633"><tspan x="482">标题内容提取</tspan><tspan x="482" dy="22">连续故事拆镜</tspan><tspan x="482" dy="22">生成镜头列表</tspan></text>
+  <text class="small" x="482" y="716">LLM：分镜导演</text>
+
+  <rect x="662" y="532" width="175" height="214" fill="#ffffff" stroke="#9ccf9c" class="module"/>
+  <rect x="682" y="552" width="106" height="24" fill="#7b61ff" rx="12"/><text class="tag" x="699" y="569">提示词</text>
+  <text class="stageTitle" x="682" y="604">素材策略</text>
+  <text class="stageText" x="682" y="633"><tspan x="682">判断 IP 状态</tspan><tspan x="682" dy="22">选择生成方式</tspan><tspan x="682" dy="22">图/视频提示词</tspan></text>
+  <text class="small" x="682" y="716">输出 prompts 数组</text>
+
+  <rect x="862" y="532" width="195" height="214" fill="#ffffff" stroke="#9ccf9c" class="module"/>
+  <rect x="882" y="552" width="106" height="24" fill="#c98910" rx="12"/><text class="tag" x="899" y="569">镜头循环</text>
+  <text class="stageTitle" x="882" y="604">TTS 与时长</text>
+  <text class="stageText" x="882" y="633"><tspan x="882">提取镜头字段</tspan><tspan x="882" dy="22">豆包 TTS</tspan><tspan x="882" dy="22">按音频计算视频时长</tspan></text>
+  <text class="small" x="882" y="716">遍历每个 shot</text>
+
+  <rect x="1082" y="532" width="195" height="214" fill="#ffffff" stroke="#9ccf9c" class="module"/>
+  <rect x="1102" y="552" width="106" height="24" fill="#e26d5a" rx="12"/><text class="tag" x="1119" y="569">素材分支</text>
+  <text class="stageTitle" x="1102" y="604">图像/视频生成</text>
+  <text class="stageText" x="1102" y="633"><tspan x="1102">是否含 IP 老师</tspan><tspan x="1102" dy="22">图生视频</tspan><tspan x="1102" dy="22">首尾帧生视频</tspan></text>
+  <text class="small" x="1102" y="716">即梦 + URL 提取</text>
+
+  <rect x="1302" y="532" width="195" height="214" fill="#ffffff" stroke="#9ccf9c" class="module"/>
+  <rect x="1322" y="552" width="106" height="24" fill="#34495e" rx="12"/><text class="tag" x="1339" y="569">交付</text>
+  <text class="stageTitle" x="1322" y="604">剪映草稿</text>
+  <text class="stageText" x="1322" y="633"><tspan x="1322">组装视频/音频/字幕</tspan><tspan x="1322" dy="22">Suno BGM</tspan><tspan x="1322" dy="22">输出草稿链接</tspan></text>
+  <text class="small" x="1322" y="716">CapCut draft_url</text>
+
+  <path class="arrow" d="M237 639 H256"/>
+  <path class="arrow" d="M437 639 H456"/>
+  <path class="arrow" d="M637 639 H656"/>
+  <path class="arrow" d="M837 639 H856"/>
+  <path class="arrow" d="M1057 639 H1076"/>
+  <path class="arrow" d="M1277 639 H1296"/>
+
+  <rect x="1078" y="772" width="275" height="42" fill="#fff7ed" stroke="#f0ad4e" rx="10"/>
+  <text class="small" x="1096" y="797">关键判断：is_ip = 1？method = Image2Video？否则走首尾帧路线</text>
+  <path class="dash" d="M1180 746 V769"/>
+
+  <rect x="264" y="760" width="272" height="44" fill="#eef2ff" stroke="#b6c2ff" rx="10"/>
+  <text class="small" x="282" y="786">角色自定义生成：根据风格改造 IP 形象，作为第二段的视觉一致性资产</text>
+  <path class="dash" d="M350 760 V748"/>
+</svg>
+</whiteboard>
+
+<hr/>
+
+<h1>流程讲解口径</h1>
+<callout emoji="💡" background-color="light-blue" border-color="blue">
+  <p><b>一句话讲法：</b>我把畅销书课件生产拆成“先决定讲什么、讲给谁、拆成几节课”，再“逐节生成分镜、音频、视频素材并装进剪映草稿”的两段式工作流；中间用结构化的微课颗粒作为交接物，保证后续生产不是凭空生成，而是沿着前面的受众策略、内容范围和情节规划继续执行。</p>
+</callout>
+
+<h2>为什么不画成两张图</h2>
+<table>
+  <colgroup><col width="160"/><col width="420"/><col width="420"/></colgroup>
+  <thead><tr><th background-color="light-gray">展示方式</th><th background-color="light-gray">问题</th><th background-color="light-gray">本次采用方式</th></tr></thead>
+  <tbody>
+    <tr><td>两张独立流程图</td><td>容易让人误以为题材分析和课件生产是两个项目，忽略“分集策略”对单集生产的约束。</td><td>用同一张画板的上下泳道呈现，保留“微课颗粒交接层”。</td></tr>
+    <tr><td>所有节点横向平铺</td><td>第二个流程有 55 个节点，全部铺开会出现横向滚动，也不适合汇报。</td><td>把节点按业务职责合并成模块，图下用表格解释节点证据。</td></tr>
+    <tr><td>只画一条简单链路</td><td>会丢掉 IP、视频生成方式、TTS 时长、BGM、剪映组装等关键机制。</td><td>在总览图中保留关键判断与可选支线。</td></tr>
+  </tbody>
+</table>
+
+<h1>模块证据拆解</h1>
+<table>
+  <colgroup><col width="180"/><col width="230"/><col width="330"/><col width="330"/></colgroup>
+  <thead><tr><th background-color="light-gray">模块</th><th background-color="light-gray">对应工作流节点</th><th background-color="light-gray">输入 / 输出</th><th background-color="light-gray">对外讲解重点</th></tr></thead>
+  <tbody>
+    <tr><td>书籍与平台输入</td><td>开始</td><td>书名、作者、发布平台、视频时长。</td><td>把业务目标参数化，让后续规划围绕平台和时长约束展开。</td></tr>
+    <tr><td>受众与场景分析</td><td>受众与场景分析、爆款标题知识库</td><td>输出身份标签、年龄分析、痛点、观看场景、爆款逻辑、内容策略。</td><td>先做“讲给谁看”的判断，而不是直接生成脚本。</td></tr>
+    <tr><td>分集策略动态提示词</td><td>分集策略动态提示词生成</td><td>基于受众画像和平台知识，生成后续分集规划的动态规则。</td><td>体现 Prompt Chain 与上下文工程：前置分析会改变后续生成方式。</td></tr>
+    <tr><td>信息与分级规划</td><td>获取信息及分级策略分析</td><td>输出 plan_overview 与 episodes：集数、标题、内容范围、规划逻辑、核心情节点。</td><td>把一本书拆成可生产的系列微课颗粒。</td></tr>
+    <tr><td>微课颗粒交接层</td><td>遍历、数据提取、分集剧本及语料设计、结束 fenjicelue</td><td>每一集进一步生成口播脚本、视觉描述、讲解动作、时间范围。</td><td>这是两个工作流之间的关键接口，保证第二段拿到的是结构化单课素材。</td></tr>
+    <tr><td>风格与角色资产</td><td>风格选型、传统知识检索、风格获得；角色自定义生成支线</td><td>输出正向/负向风格提示词、视觉指南，必要时改造 IP 老师形象。</td><td>让批量视频在风格和 IP 形象上保持一致。</td></tr>
+    <tr><td>分镜与素材策略</td><td>分镜拆解、标题内容提取、素材生成策略与提示词构建</td><td>输出 prompts 数组：shot_id、text_content、is_ip、method、image_prompt、首尾帧 prompt、video_prompt。</td><td>把单集脚本转成可执行的镜头生产任务。</td></tr>
+    <tr><td>镜头循环与交付</td><td>结构化信息提取、豆包 TTS、时长计算、条件分支、即梦工具、变量聚合、CapCut 组装、Suno BGM</td><td>输出每个镜头的视频 URL、音频 URL、字幕、时长，最终生成剪映草稿链接。</td><td>体现自动化生产闭环：音频时长反推视频参数，分支生成素材，最终进入剪映。</td></tr>
+  </tbody>
+</table>
+
+<h1>关键分支说明</h1>
+<grid>
+  <column width-ratio="0.33">
+    <callout emoji="📌" background-color="light-yellow" border-color="yellow">
+      <p><b>IP 判断</b></p>
+      <p>节点“画面是否包含 IP 老师”用 is_ip 判断画面里是否需要保留讲师形象。包含 IP 时，会走带角色图像约束的素材生成路径。</p>
+    </callout>
+  </column>
+  <column width-ratio="0.33">
+    <callout emoji="📌" background-color="light-blue" border-color="blue">
+      <p><b>生成方式判断</b></p>
+      <p>节点“视频生成方式”用 method 判断 Image2Video 或首尾帧生视频，决定是先出图再图生视频，还是生成首尾帧后驱动视频。</p>
+    </callout>
+  </column>
+  <column width-ratio="0.34">
+    <callout emoji="📌" background-color="light-green" border-color="green">
+      <p><b>时长闭环</b></p>
+      <p>豆包 TTS 先生成口播音频，再由“时长计算”提取真实音频时长，作为视频生成与剪映时间线组装的依据。</p>
+    </callout>
+  </column>
+</grid>
+
+<h1>项目亮点与能力标签</h1>
+<table>
+  <colgroup><col width="220"/><col width="420"/><col width="330"/></colgroup>
+  <thead><tr><th background-color="light-gray">AI 产品经理能力</th><th background-color="light-gray">工作流证据</th><th background-color="light-gray">面试讲法</th></tr></thead>
+  <tbody>
+    <tr><td>AI 工作流架构设计</td><td>把题材分析工作流和单课生产工作流用 fenjicelue 结构化衔接。</td><td>我关注的不是单次生成，而是把内容理解、规划、生产和交付串成流水线。</td></tr>
+    <tr><td>Prompt Chain 设计</td><td>受众分析 → 标题知识库 → 动态提示词 → 分级策略 → 分集剧本。</td><td>前一个节点的判断会改变后续生成约束，减少泛化输出。</td></tr>
+    <tr><td>结构化输出设计</td><td>episodes、prompts、video_infos、audio_infos、caption_infos 等 schema。</td><td>我把模型输出变成后续工具可消费的数据，而不是只生成自然语言。</td></tr>
+    <tr><td>策略路由</td><td>is_ip 与 method 两层判断，路由到图生视频或首尾帧生视频。</td><td>不同镜头不走同一种生成策略，按画面需求选择更合适的路径。</td></tr>
+    <tr><td>内容保真与一致性</td><td>书籍内容范围、核心情节点、风格知识库、角色自定义支线。</td><td>先限定讲什么和怎么讲，再进入素材生产，降低内容跑偏和风格漂移。</td></tr>
+    <tr><td>自动化交付</td><td>CapCut 创建草稿、批量添加视频/音频/字幕、Suno BGM。</td><td>最终输出不是一堆散素材，而是可继续编辑的剪映草稿链接。</td></tr>
+  </tbody>
+</table>
+
+<h1>可直接复述的项目讲解</h1>
+<blockquote>这个项目的核心是把畅销书内容生产拆成两段：第一段先做题材和受众分析，结合平台、时长和爆款标题知识库，把一本书拆成多个结构化的微课颗粒；第二段针对每一个微课颗粒生成具体课件，先做风格和 IP 形象约束，再把脚本拆成分镜，按每个镜头判断是否需要 IP 老师、用图生视频还是首尾帧生视频，同时用 TTS 的真实时长反推视频时长，最后把视频、音频、字幕和 BGM 自动装进剪映草稿。这样它不是一个简单的脚本生成器，而是从内容规划到素材生产再到可编辑草稿的完整 AI 工作流。</blockquote>
+
+<h1>后续可优化点</h1>
+<ul>
+  <li>可以在微课颗粒交接层增加“人工确认点”，让用户在进入批量生产前确认集数、标题和内容范围。</li>
+  <li>可以增加质检节点，对分镜 prompt、IP 一致性、字幕时长和草稿缺失素材做自动检查。</li>
+  <li>可以把角色自定义生成作为第二段的前置固定模块，而不是可选支线，进一步稳定 IP 老师形象。</li>
+</ul>

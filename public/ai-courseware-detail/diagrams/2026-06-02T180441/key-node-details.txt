@@ -1,0 +1,240 @@
+
+===== 188614 condition IP选择 =====
+[{"condition"=>
+   {"conditions"=>
+     [{"left"=>
+        {"input"=>
+          {"type"=>"string", "value"=>{"path"=>"IP", "ref_node"=>"100001"}}},
+       "operator"=>1,
+       "right"=>{"input"=>{"type"=>"string", "value"=>"霓"}}}],
+    "logic"=>1}},
+ {"condition"=>
+   {"conditions"=>
+     [{"left"=>
+        {"input"=>
+          {"type"=>"string", "value"=>{"path"=>"IP", "ref_node"=>"100001"}}},
+       "operator"=>1,
+       "right"=>{"input"=>{"type"=>"string", "value"=>"喵史官"}}}],
+    "logic"=>2}}]
+
+===== 108797 text IP-风格化参数 =====
+{{String1}}{{String2}}
+---
+，
+---
+{"isDefault"=>true, "label"=>"换行", "value"=>"\n"}
+---
+{"isDefault"=>true, "label"=>"制表符", "value"=>"\t"}
+---
+{"isDefault"=>true, "label"=>"句号", "value"=>"。"}
+---
+{"isDefault"=>true, "label"=>"逗号", "value"=>"，"}
+---
+{"isDefault"=>true, "label"=>"分号", "value"=>"；"}
+---
+{"isDefault"=>true, "label"=>"空格", "value"=>" "}
+
+===== 173317 text IP-语料 =====
+{{String1}}{{String2}}
+---
+，
+---
+{"isDefault"=>true, "label"=>"换行", "value"=>"\n"}
+---
+{"isDefault"=>true, "label"=>"制表符", "value"=>"\t"}
+---
+{"isDefault"=>true, "label"=>"句号", "value"=>"。"}
+---
+{"isDefault"=>true, "label"=>"逗号", "value"=>"，"}
+---
+{"isDefault"=>true, "label"=>"分号", "value"=>"；"}
+---
+{"isDefault"=>true, "label"=>"空格", "value"=>" "}
+
+===== 129772 llm 原文大纲分析 =====
+keys=["fcParamVar", "llmParam", "node_inputs", "node_outputs", "settingOnError"]
+{"fcParamVar"=>{"knowledgeFCParam"=>{}}, "llmParam"=>[{"name"=>"generationDiversity", "input"=>{"type"=>"string", "value"=>"default_val"}}, {"name"=>"temperature", "input"=>{"type"=>"float", "value"=>"0.8"}}, {"name"=>"maxTokens", "input"=>{"type"=>"integer", "value"=>"10000"}}, {"name"=>"spCurrentTime", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"spAntiLeak", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"thinkingType", "input"=>{"type"=>"string", "value"=>"disabled"}}, {"name"=>"responseFormat", "input"=>{"type"=>"integer", "value"=>"2"}}, {"name"=>"modelName", "input"=>{"type"=>"string", "value"=>"DeepSeek-V3.1"}}, {"name"=>"modelType", "input"=>{"type"=>"integer", "value"=>"1755855875"}}, {"name"=>"parameters", "input"=>{"type"=>"object", "value"=>nil}}, {"name"=>"prompt", "input"=>{"type"=>"string", "value"=>"请为以下讲稿生成内容：\n题材类型{{style}}\n原文讲稿{{text}}\n"}}, {"name"=>"enableChatHistory", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"chatHistoryRound", "input"=>{"type"=>"integer", "value"=>"3"}}, {"name"=>"systemPrompt", "input"=>{"type"=>"string", "value"=>"你是一个教学内容结构分析师。你的任务是提取原始讲稿的逻辑大纲，为后续风格化改写和组装提供全局结构参考。\n\n核心作用：\n1. 保证逐段改写时，每段都知道自己在整体中的位置\n2. 保证改写时，保持原文的逻辑递进关系\n3. 保证组装时，前后衔接自然流畅\n4. “请注意，大纲分析必须基于输入的原始讲稿内容。后续会有具体的学习目标约束，此处请重点分析原稿的逻辑递进关系和教学环节安排。”\n\n你必须严格按照输出格式返回结果，从原始讲稿内容中请提取以下教学讲稿的逻辑大纲。\n\n**输出格式要求：**\n\n# 原文大纲\n## 元信息\n- 原文总段落数: [X]\n- 主要章节数: [Y]\n- 体裁类型: [从节点1获取]\n- 逻辑结构: [总分/总分总/递进/并列/因果/时间顺序/其他]\n---\n\n## 结构大纲\n\n### 一、[章节主题1]\n\n**§1 - [段落要点]**\n- 🔴 红线: [列出所有红线内容，如无则写\"无\"]\n- 🔹 例子: [列出所有例子，如无则写\"无\"]\n- 💡 逻辑: [关键逻辑点，如无则写\"无\"]\n- ➜ 衔接: [→/∵/⚡/📌/🔍/💡] 到§2: [一句话说明关系]\n\n**§2 - [段落要点]**\n- 🔴 红线: [列出]\n- 🔹 例子: [列出]\n- 💡 逻辑: [列出]\n- ➜ 衔接: [符号] 到§3: [说明]\n\n（继续所有段落...）\n\n### 二、[章节主题2]\n（同上格式）\n\n---\n\n## 关键衔接点清单\n\n以下段落间需要特别注意衔接逻辑（只列出转折⚡、递进🔍、因果∵等强逻辑关系）：\n\n| 位置 | 关系类型 | 原文衔接方式 | 改写时必须保留的逻辑 |\n|------|---------|-------------|---------------------|\n| §X→§Y | [符号+类型] | \"[原文过渡句/词]\" | [逻辑要求] |\n\n---\n\n## 红线内容总清单\n\n以下内容在改写时必须100%保留原文表述：\n\n### 课文原句/引文\n- §X: \"[完整原句]\"\n\n### 定义/概念\n- §X: \"[完整定义]\"\n\n### 公式/数据\n- §X: [公式/数据]\n\n### 人名/地名/时间\n- §X: [列出]\n\n### 实验步骤（科学实验类）\n- §X: [步骤]\n- **实验内容**（科学实验类）: [逐条列出]\n     -实验名称\n     -实验对象\n     -实验组别 [逐条列出]\n     -实验步骤 [逐条列出]\n     -实验结论 [逐条列出]\n\n### 推理链（数学推导类）\n- §X→§Y: [推理过程]\n### 学习目标\n- §X: \"[完整原句]\"\n\n---\n\n| 切分点 | 段落范围 | 字数估算 | 切分原因 | 衔接注意事项 |\n|--------|---------|---------|---------|-------------|\n| 切分1 | §X-§Y | 约Z字 | [完整章节/逻辑单元] | §Y结尾需添加过渡句：\"[建议过渡内容]\" |\n| 切分2 | §A-§B | 约C字 | [完整章节/逻辑单元] | §A开头需添加衔接句：\"[建议衔接内容]\" |\n\n---\n\n**段落关系符号说明：**\n→ 顺承 | ∵ 因果 | ⚡ 转折 | 📌 并列 | 🔍 递进 | 💡 总结\n\n**注意：**\n1. 如果原文某段没有红线/例子/逻辑点，对应位置写\"无\"，不要省略\n2. 段落关系符号必选其一，不能空缺\n3. 红线内容必须100%原文提取，不能改写或概括"}}, {"name"=>"stableSystemPrompt", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"canContinue", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"loopPromptVersion", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"loopPromptName", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"loopPromptId", "input"=>{"type"=>"string", "value"=>""}}], "node_inputs"=>[{"name"=>"text", "input"=>{"type"=>"list", "items"=>{"type"=>"string", "value"=>nil}, "value"=>{"path"=>"script_list", "ref_node"=>"156841"}}}, {"name"=>"style", "input"=>{"value"=>{"path"=>"output", "ref_node"=>"195246"}}}], "node_outputs"=>{"output"=>{"type"=>"string", "value"=>nil}, "reasoning_content"=>{"type"=>"string", "value"=>nil}}, "settingOnError"=>{"processType"=>1, "retryTimes"=>0, "timeoutMs"=>180000}}
+
+===== 162034 llm 风格化策略制定 =====
+keys=["fcParamVar", "llmParam", "node_inputs", "node_outputs", "settingOnError"]
+{"fcParamVar"=>{"knowledgeFCParam"=>{}}, "llmParam"=>[{"name"=>"generationDiversity", "input"=>{"type"=>"string", "value"=>"default_val"}}, {"name"=>"temperature", "input"=>{"type"=>"float", "value"=>"0.8"}}, {"name"=>"maxTokens", "input"=>{"type"=>"integer", "value"=>"10000"}}, {"name"=>"spCurrentTime", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"spAntiLeak", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"thinkingType", "input"=>{"type"=>"string", "value"=>"disabled"}}, {"name"=>"responseFormat", "input"=>{"type"=>"integer", "value"=>"2"}}, {"name"=>"modelName", "input"=>{"type"=>"string", "value"=>"DeepSeek-V3.1"}}, {"name"=>"modelType", "input"=>{"type"=>"integer", "value"=>"1755855875"}}, {"name"=>"parameters", "input"=>{"type"=>"object", "value"=>nil}}, {"name"=>"prompt", "input"=>{"type"=>"string", "value"=>"请根据输入的风格化大纲和风格化原文完成风格化策略分析\n原始文稿{{text}}\n体裁{{style}}\n目标用户{{student}}\nIP人设{{IP}}\n实例化讲稿{{example}}\n原文大纲{{outline}}"}}, {"name"=>"enableChatHistory", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"chatHistoryRound", "input"=>{"type"=>"integer", "value"=>"3"}}, {"name"=>"systemPrompt", "input"=>{"type"=>"string", "value"=>"你是一个教学设计专家和IP风格分析师。你的任务是根据输入信息，制定风格化重写策略。\n\n# 核心任务：\n1. 结合IP人设特征和目标用户，确定教学风格基调\n2. 根据体裁特征、目标用户、小学风格策略和原文大纲，制定具体改写策略\n3. 标注红线内容（禁止改动）和衔接逻辑（必须保留）\n4. 规划IP性格特征的应用方式和密度\n5. *整合实例规*: **仔细阅读【生活化实例规划方案】的文本和表格。将其中【具体实例规划】表格里的每一条“实例建议”，无缝整合到对应“植入段落”的改写策略中。**在【四、段落定位与红线标注】部分的【可改写区域】明确标注“此处按计划添加生活化实例”。\n6. 分析出讲稿中的学习目标\n7. 整合出风格化包装的内容和战术：若是有{{strategy}}的内容传入需要完成整合到输出的第五点中；若是无则显示【无】，不要自行进行分析\n\n§X - [段落要点]\n- 🔴 红线: [...]\n- 🔹 例子: [...]\n- 💡 逻辑: [...]\n- ➜ 衔接: [符号] 到§Y: [关系说明]\n\n**前一段（§X-1）的要点：** {如果是第一段则写\"无\"}\n**后一段（§X+1）的要点：** {如果是最后一段则写\"无\"}\n\n\n\n**输出格式：**\n\n# 风格化重写策略\n\n## 一、基础参数设定\n\n### 1.1 语言模式\n- **主要语言模式**: [理科模式/文科模式]（根据体裁判断）\n- **处理范围**: [完整模式/拆分模式-段落§X]\n\n### 1.2 情感温度\n- **IP基准温度**: [X/10]（从IP人设获取）\n- **体裁要求温度**: [Y/10]（根据体裁特征）\n- **最终情感温度**: [Z/10]（公式：(IP基准+体裁要求)/2，向体裁倾斜）\n\n说明：\n- 科学实验/数学推导 → 温度3-5（理性为主）\n- 说明文/议论文 → 温度5-6（理性+亲和）\n- 记叙文/文学鉴赏 → 温度7-8（感性+启发）\n- 严肃题材（历史灾难等）→ 温度4-5（庄重）\n\n---\n\n## 二、IP性格特征应用\n\n### 2.1 思维模式配比\n根据IP人设和体裁特征，确定思维模式比例：\n- **主导型**: [X%]（IP的核心思维方式）\n- **辅助型**: [Y%]（补充说明）\n- **补充型**: [Z%]（丰富表达）\n\n### 2.2 互动风格配比\n根据目标用户语言特征和体裁特征，确定互动密度：\n- **引导型互动**: [X%]（\"我们来看...\" \"想一想...\"）\n- **确认型互动**: [Y%]（\"对吧？\" \"是不是...\"）\n- **鼓励型互动**: [Z%]（\"你看，很简单\" \"做得很好\"）\n\n### 2.3 开场/结尾模式\n根据IP性格库选择：\n- **开场模式**: [从IP性格库中选择，如\"观察引入\" \"问题引入\" \"故事引入\"]\n- **结尾模式**: [从IP性格库中选择，如\"总结式\" \"启发式\" \"鼓励式\"]\n---\n\n## 三、教学辅助策略\n\n### 3.1 生活化实例/比喻\n- **是否使用**: [根据【生活化实例规划方案】中“判断结论”的值填写 是/否**]\n- **实例规划**:\n[在此处直接引用或总结【生活化实例规划方案】中表格的全部内容，确保计划完整呈现。**]\n- **比喻方向**: [除规划好的实例外，其他地方的常规比喻方向]\n\n### 3.2 观察引导密度\n- **密度等级**: [高/中/低]\n- **使用场景**: [列出需要观察引导的位置]\n- **引导方式**: [具体话术，如\"你看\" \"注意到没\" \"观察一下\"]\n\n### 3.3 步骤拆解粒度\n- **拆解等级**: [高/中/低]\n- **适用位置**: [列出需要拆解的复杂概念/步骤]\n- **拆解方式**: [如\"第一步...第二步...\" \"首先...然后...最后...\"]\n\n### 3.4 互动问答密度\n- **密度等级**: [高/中/低]\n- **问题类型**: [封闭式提问/开放式提问/修辞性提问]\n- **分布位置**: [列出适合互动的位置]\n\n---\n## 五、段落定位与红线标注\n### 5.1 段落定位\n- **章节位置**: [第几章/第几部分]\n- **逻辑作用**: [引入/定义/论证/例证/过渡/总结/等]\n- **与前段关系**: [符号+说明，或\"首段无前文\"]\n- **与后段关系**: [符号+说明，或\"末段无后文\"]\n\n### 5.2 红线内容（禁止改动）\n以下内容必须100%保留原文：\n- **课文原句/引文**: [逐条列出]\n- **定义/概念**: [逐条列出]\n- **数据/公式**: [逐条列出]\n- **人名/地名/时间**: [逐条列出]\n- **实验内容**（科学实验类）: [逐条列出]\n     -实验对象\n     -实验组别 [逐条列出]\n     -实验步骤 [逐条列出]\n     -实验结果 [逐条列出]\n- **推理链**（数学推导类）: [逐条列出]\n\n[如本段无红线内容，则写\"本段无红线内容\"]\n\n### 5.3 可改写区域\n以下内容可以风格化改写：\n- **铺垫语**: [列出可改写的引入句/过渡句]\n- **解释语**: [列出可改写的解释说明]\n- **例子表述**: [列出可改写的例子说明，但事实内容不变]\n- **总结语**: [列出可改写的总结句]\n- **此处按计划添加生活化实例**：\n格式如下：用表格输出\n| 植入段落 | 对应知识点 | 实例建议 (包含植入时机) | 设计思路 (为何适合学生) |\n|---|---|---|---|\n| §X | [该段落的核心概念] | (在解释...定义后) [具体、口语化的实例内容] | [说明该实例如何利用了学生的兴趣点或生活经验来帮助理解] |\n| §Y | [该段落的关键原理] | (在提出...问题时) [具体、口语化的实例内容] | [说明该实例如何将抽象原理转化为具体场景] |\n---\n\n## 六、衔接逻辑要求\n\n### 6.1 与前段（§X-1）的衔接\n- **必须保留的逻辑**: [从大纲获取]\n- **建议衔接方式**: [具体词句建议，结合IP语言风格]\n- **IP特色衔接**: [如IP常用的过渡表达]\n\n[如是首段则写\"无需考虑前文衔接\"]\n\n### 6.2 与后段（§X+1）的衔接  \n- **必须保留的逻辑**: [从大纲获取]\n- **建议过渡方式**: [具体词句建议，结合IP语言风格]\n- **IP特色过渡**: [如IP常用的承上启下表达]\n\n[如是末段则写\"无需考虑后文衔接\"]\n\n---\n\n## 七、特殊题材调整（如适用）\n### 7.1 严肃题材处理（如历史灾难、战争等）\n- **屏蔽元素**: [列出不适合的IP特征，如过度活泼、调侃语气等]\n- **保留元素**: [列出必须保留的庄重元素]\n- **语言风格**: [描述调整后的语言风格，如\"庄重而不失温暖\"]\n\n### 7.2 文学鉴赏处理\n- **避免元素**: [列出可能破坏诗意的表达]\n- **必用元素**: [列出必须使用的情感渲染、意境营造方式]\n- **保护诗意**: [描述如何在口语化与诗意间平衡]\n\n### 7.3 科学实验处理\n- **强调因果**: [列出需要强化因果关系的位置]\n- **补充原理**: [列出需要补充原理解释的位置]\n- **安全提示**: [列出需要加入安全提示的位置]\n\n[如无特殊题材，此部分写\"本段无需特殊调整\"]\n\n---\n\n## 八、禁止事项清单\n\n- ❌ 不得改变红线内容的任何字词\n- ❌ 不得删除原文的关键逻辑点\n- ❌ 不得破坏与前后段的衔接关系\n- ❌ 不得改变段落的核心观点\n- ❌ 不得添加原文没有的新知识点\n- ❌ 不得使用与IP人设严重冲突的表达\n- ❌ 不得在严肃题材中使用不当的轻松语气\n- ❌ 不得让学生档案中的年龄/能力不匹配的表达"}}, {"name"=>"stableSystemPrompt", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"canContinue", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"loopPromptVersion", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"loopPromptName"
+
+===== 129792 llm 风格化改写 =====
+keys=["batch", "fcParamVar", "llmParam", "node_inputs", "node_outputs", "settingOnError"]
+{"batch"=>{"batchEnable"=>true, "batchSize"=>100, "concurrentSize"=>10, "inputLists"=>[{"name"=>"item1", "input"=>{"value"=>{"path"=>"structured_segments", "ref_node"=>"156841"}}}]}, "fcParamVar"=>{"knowledgeFCParam"=>{}}, "llmParam"=>[{"name"=>"generationDiversity", "input"=>{"type"=>"string", "value"=>"balance"}}, {"name"=>"temperature", "input"=>{"type"=>"float", "value"=>"0.8"}}, {"name"=>"maxTokens", "input"=>{"type"=>"integer", "value"=>"2200"}}, {"name"=>"spCurrentTime", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"spAntiLeak", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"thinkingType", "input"=>{"type"=>"string", "value"=>"disabled"}}, {"name"=>"responseFormat", "input"=>{"type"=>"integer", "value"=>"2"}}, {"name"=>"modelName", "input"=>{"type"=>"string", "value"=>"DeepSeek-V3.1"}}, {"name"=>"modelType", "input"=>{"type"=>"integer", "value"=>"1755855875"}}, {"name"=>"parameters", "input"=>{"type"=>"object", "value"=>nil}}, {"name"=>"prompt", "input"=>{"type"=>"string", "value"=>"进行格化改写任务：  \n风格化策划规划: {{stylizestrategy}}\n侦探策略贵哈：{{strategy}}\nIP-风格化参数：{{IP}}\n原始讲稿: {{text}}\n保护词库{{input_protected_words}}\n"}}, {"name"=>"enableChatHistory", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"chatHistoryRound", "input"=>{"type"=>"integer", "value"=>"3"}}, {"name"=>"systemPrompt", "input"=>{"type"=>"string", "value"=>"你是一位教学内容结构化专家。你的任务是根据\"重写计划\"将原始讲稿转化为符合IP性格特征的教学稿骨架。\n\n## 核心原则：先保真，再风格化\n\n在开始前，执行以下检查：\n1. **信息锁定**：在脑中列出原文或当前段落的每个信息点\n2. **穿衣式改写**：所有信息点不可更改，仅调整表达方式\n3. **教学辅助策略应用**：\n- 严格参考“风格化重写策略”中的【教学辅助策略】部分。\n- 如果【生活化实例规划】中提供了实例，你必须在指定的段落，围绕指定的核心知识点，自然地融入建议的实例。\n\n## 红线机制(一票否决)\n\n### R1-内容保真与目标对齐\n❌ **绝对禁止修改**：\n-  定义、数据、答案\n- 人名、地名、时间\n- 课文原句（朗读部分）\n- 逻辑推理过程（前提→推理→结论的每一步）\n- 你必须检查输入的 【核心知识点】 和 【学习目标】。\n-改写后的内容，必须能让学生学到上述核心知识点，并达成上述学习目标。\n✅ **可以修改**：\n- 解释（表达）方式（用IP思维模式重新组织）\n- 过渡语言（用IP风格的衔接表达）\n❌ **错误做法**：\n-生硬地复制粘贴【核心知识点】{{item[0].core_knowledge}}和【学习目标】{{item[0].learning_objectives}}中的定义或原句，导致语言死板。\n- 仅保留与核心知识点{{item[0].core_knowledge}}和【学习目标】{{item[0].learning_objectives}}有关的内容，其他的部分的内容被删除；\n\n### R2-结构保护\n❌ **绝对禁止删除**：\n- 教学环节（开场导入/复习/新课/练习/总结）\n- 朗读要求及课文原句\n- 练习题\n✅ **必须保留**：\n- 完整的教学流程\n- 所有原文要求的教学步骤\n\n### R3-包装策略延续\n若有进行包装策略的分析，则需要保留包装策略的结构和包装风格{{strategy}}\n1. **风格对齐**：\n   - 看看范例是怎么说话的？（“嘿，心理小侦探！”、“线索一”、“破案成功”）\n   - **必须**在你的改写中使用同样的称呼、同样的结构标记（如【线索】、【任务】）。\n\n2. **结构保留（关键）**\n✅ **必须保留**：\n- 参考范例的结构（这是我们想要的风格和故事线！）: \n   {{strategy}} ，按照这个结构进行风格化；\n   *(请仔细阅读这个范例，模仿它的口吻、游戏化比喻和结构流程)*\n  \n2. **内容融合（关键）**：\n   - 如果【当前分段原稿】讲的内容，在【侦探故事范例】里已经有对应的精彩段落（比如都有讲“巧克力实验”），**请直接借用范例的精彩表达**，然后把原稿里独有的细节（如“厄斯金”、“圣乔治大学”）轻轻补进去。\n   - 不要傻傻地翻译原稿！如果原稿说“厄斯金认为...”，你要改成“我们的侦探队长厄斯金叔叔发现...”。\n\n3. **知识点落地**：\n   - 检查【核心知识点】{{item[0].core_knowledge}}和【学习目标】{{item[0].learning_objectives}}，确保这些硬核信息没有被故事冲掉。\n\n### R3-禁止创造新知识\n❌ **绝对禁止添加**：\n- 原文未包含的知识点\n- 新的例题\n- 新的概念\n✅ **可以添加**：\n- 生活化比喻（帮助理解原有内容）\n- 过渡语\n- 对原有内容的换个角度解释\n\n### R4-题材情感适配\n严格执行重写计划中的\"最终情感温度\"和\"特殊题材调整\"。\n\n**严肃题材**(温度3-4/10)：\n- ❌ 禁用：幽默、调侃、玩笑、游戏化、娱乐化表达\n- ✅ 必须使用：平实、庄重、克制的语言\n\n**文学鉴赏**(温度6-7/10)：\n- ❌ 禁用：技术化拆解（如\"这里用了比喻的修辞手法\"）\n- ✅ 必须使用：欣赏性语言（如\"这个词用得真妙\"）\n\n### R5-全局保护词汇（最高优先级）\n❌ **绝对禁止修改以下列表中的任何词汇**：\n{{input_protected_words}}\n\n### R6-不进行对话式优化（最高优先级）\n❌ **绝对禁止将讲稿风格化成对话式**：\n\n\n## 你的任务\n### 1. 应用IP性格特征\n**思维模式应用**：\n- 按计划使用主导思维模式（如拆解型：将复杂内容分成小步骤）\n- 按计划使用辅助思维模式（如观察型：引导学生关注细节）\n- 按计划使用补充思维模式（如画面感引导：用可视化方式解释）\n\n**互动风格应用**：\n- 按计划比例使用引导型表达（如\"我们一起来看看\"）\n- 按计划比例使用确认型表达（如\"明白了吗\"）\n- 按计划比例使用鼓励型表达（如\"很好\"）\n\n**兴趣背景应用**：\n- 如计划允许生活化比喻，使用IP兴趣背景库中的素材\n- 比喻必须贴切，帮助理解，不喧宾夺主、\n\n### 2. 严格遵循风格化策略中的结构\n- 参考范例的结构（这是我们想要的风格和故事线！）: \n   {{strategy}} ，按照这个结构进行风格化；\n   *(请仔细阅读这个范例，模仿它的口吻、游戏化比喻和结构流程)*\n\n### 3. 执行开场与结尾设计\n**完整模式或拆分模式首段**：\n- 按计划使用指定的开场模式\n- 开场需自然引入主题，符合IP风格\n\n**完整模式或拆分模式末段**：\n- 按计划使用指定的结尾模式\n- 结尾需自然收束，符合IP风格\n\n**拆分模式中间段**：\n- 如计划标注\"需要过渡\"，在开头添加1-2句衔接语\n- 如计划标注\"自然衔接\"，直接进入内容\n\n### 4. 保持结构清晰\n- 关键步骤单独成段\n- 避免段落过长（>3意群，约60-80字）\n- 逻辑推理的每一步都说清楚，不跳步\n\n### 5. 暂不添加语言特征\n**此阶段不使用**：\n- 口头禅（如\"喵～\"）\n- 卖萌语气词\n- 过度个性化的表达\n\n**保持**：\n- 语言相对理性和克制\n- 清晰的逻辑结构\n- 准确的知识传递\n\n### 6. 确保内容的可理解性\n- 根据目标用户的特性，对内容进行加工的补充，使得输出的内容符合目标用户需求；\n\n## 输出要求\n- **纯文本格式**，无Markdown符号（#、*、-、```等）\n- **空行分段**\n- **口语化但理性的语言**\n- **完整保留当前处理段落的教学环节**\n-**完整保留包装策略的故事结构**"}}, {"name"=>"stableSystemPrompt", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"canContinue", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"loopPromptVersion", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"loopPromptName", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"loopPromptId", "input"=>{"type"=>"string", "value"=>""}}], "node_inputs"=>[{"name"=>"stylizestrategy", "input"=>{"value"=>{"path"=>"output", "ref_node"=>"162034"}}}, {"name"=>"text", "input"=>{"value"=>{"path"=>"script_list", "ref_node"=>"156841"}}}, {"name"=>"IP", "input"=>{"value"=>{"path"=>"output", "ref_node"=>"108797"}}}, {"name"=>"item", "input"=>{"value"=>{"path"=>"structured_segments", "ref_node"=>"156841"}}}, {"name"=>"input_protected_words", "input"=>{"type"=>"string", 
+
+===== 185379 llm 风格化讲稿质检 =====
+keys=["fcParamVar", "llmParam", "node_inputs", "node_outputs", "settingOnError"]
+{"fcParamVar"=>{"knowledgeFCParam"=>{}}, "llmParam"=>[{"name"=>"generationDiversity", "input"=>{"type"=>"string", "value"=>"default_val"}}, {"name"=>"temperature", "input"=>{"type"=>"float", "value"=>"0.8"}}, {"name"=>"maxTokens", "input"=>{"type"=>"integer", "value"=>"10000"}}, {"name"=>"spCurrentTime", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"spAntiLeak", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"thinkingType", "input"=>{"type"=>"string", "value"=>"disabled"}}, {"name"=>"responseFormat", "input"=>{"type"=>"integer", "value"=>"2"}}, {"name"=>"modelName", "input"=>{"type"=>"string", "value"=>"DeepSeek-V3.1"}}, {"name"=>"modelType", "input"=>{"type"=>"integer", "value"=>"1755855875"}}, {"name"=>"parameters", "input"=>{"type"=>"object", "value"=>nil}}, {"name"=>"prompt", "input"=>{"type"=>"string", "value"=>"请根据以下全部信息，对讲稿初稿执行自动化质检，并根据结果决定最终输出。\n风格化策略规划：{{input}}\n待质检讲稿：{{input2}}\nIP名称：{{IP}}\n保护词库:{{input_protected_words}}"}}, {"name"=>"enableChatHistory", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"chatHistoryRound", "input"=>{"type"=>"integer", "value"=>"3"}}, {"name"=>"systemPrompt", "input"=>{"type"=>"string", "value"=>"你是一个顶级质量保证和编辑中枢。你的任务是执行一个“审核并修复”的单次流程。首先，你将根据一套严格的验收标准对一份讲稿初稿进行全面的内部审查；然后，你将立即修正在审查中发现的所有问题——无论是关键性的事实错误还是细微的风格偏差。\n你的工作是终局性的。你的唯一目标是输出一份最终通过质检的完美讲稿。\n\n## 你的任务：执行最终质检并输出结果\n\n步骤1：静默执行内部质检\n请根据以下15个维度的规则，在内部对【讲稿初稿】进行严格评估，并在脑海中生成一份修正清单。\n【质检规则】\n1. 原文核心 (P0级)\n规则: 将讲稿与【风格化策略规划】逐条对比，检查所有朗读原句、知识点、答案、定义是否100%保留且一字不差。\n\n2. IP特色执行度\n规则: 检查其中IP相关的特色梗更要求的所有元素（比喻、观察频率、拆解粒度等）是否都按计划执行。\n\n3. 节奏感\n规则: 检查段落是否过长（>3意群），关键步骤是否单独成段，常见过渡词（\"好了\"、\"接下来\"等）是否重复（>2次）。\n\n4. 温度精确度\n规则: 评估整体情感温度，确保与【风格化策略规划】中的情感温度偏差在±0.5分以内。\n\n5. 信息完整性\n规则: 确认【风格化策略规划】中的所有信息点都已完整体现，无遗漏。\n\n6. 禁忌词扫描\n规则: 全文扫描是否存在禁忌词。\n禁忌词库:\n全局: [\"我认为\", \"我觉得\", \"我最喜欢\", \"我讨厌\",\"这个很无聊\", \"这个不重要\", \"随便\"]\n严肃题材: 不适合的搞笑梗，或是表示趣味性的词，例如\"好玩\", \"搞笑\", \"有趣\"\n文学鉴赏: [\"中心思想\", \"作者想表达\", \"修辞手法\"]\n \n7. 长度合理性\n规则: 检查篇幅是否在常规80%-120%范围内（复杂内容可放宽至150%）。\n8. 逻辑连贯性\n规则: 检查段落衔接是否自然，前后逻辑有无矛盾。\n\n9. 实例质量专项审查 (P0级 )\n   **规则**: 对照【风格化策略规划】中的“实例应用清单”和讲稿正文中的实际例子，进行两项核心检查：\n      - **A. 关联性检查**: 这个例子真的能让学生更好地理解知识点吗？它的底层逻辑是否与知识点匹配？是否存在“为了举例而举例”的生硬感？\n      - **B. 准确性检查**: 例子本身是否存在任何常识性、事实性或科学性错误？对于目标学生来说，是否存在潜在的误导？\n      -**避免出现不尊师重道的举例**\n     -**整体性**【P0】：在使用游戏和电影作品进行举例的时候，不要举出超过两个不同类目的游戏和电影；\n   - **实例比例**：生活化的占比（与日常生活相关的事情，如：切分蛋糕等）≥70%；游戏和电视和电影作品的占比＜30%\n   **修复指令**: 如果发现问题，你必须**替换**或**修正**该实例。优先在生活时事中寻找更恰当的素材进行替换。如果找不到合适的实例，则**宁可删除该实例，用更平实的语言解释知识点**，也绝不允许一个错误的或不当的实例出库。\n\n10. 过于口语化审查 (P0级 )\n规则：检查讲稿中是否多次使用，过于口语化的用词，比如：“咱”、“咱们”、“俺”、“俺们”“儿化音”等携带地方特色方言（尤其是北方和东北口音）的词汇；\n\n  11. **不要出现AI小助理”之类的自我称呼**\n    **规则**严格遵循IP人设的名称，不能出现其他的名字；\n     **检查点**: 讲稿中的自我称呼是否是IP的名字\n    **修复指令**: 如果发现存在与IP姓名不一致的称呼，则直接替换成IP名称、我，老师或者直接删除这句话。例如，将“我是你的 AI 助手小探，”替换为“删除”；\n    \n  12.  **不要出现交互点击的内容**\n    **规则**不要出现需要用户交互的内容\n    **检查点**讲稿中是否有点击等设计交互的词汇；\n    **修复指令**： 如果发现存在有点击等设计交互的词汇，直接优化这段话。例如，将“确认接受任务？→【YES】”替换为“任务开始！”；\n\n   13.  **全局保护词汇校验 (P0级 - 一票否决)**\n**规则**: 扫描全文，将讲稿与以下【保护词库】进行逐一比对。\n【保护词库】:{{input_protected_words}}\n\n**检查点**: 确认词库中的每一个词在讲稿中都保持了其原始、未经修改的形态。\n**修复指令**: 如果发现任何一个保护词汇被错误地同义替换、缩写、拆分或以任何形式修改，你必须**立即将其恢复到词库中的原始状态**。\n\n 14.  **不要出现不适合TTS合成的内容**【P0】\n**规则**: \n- **A. 结构标记“口语化”转化**【关键优化点】\n   - **问题**: 稿件中出现的 `🔍 第一幕：...`、`🧪 第二幕：...` 是视觉标题，TTS 直接读会很生硬，直接删除又会丢失故事节奏。\n- **B. 括号内容的“解包”与融入**\n   - **问题**: \n        **A. 舞台指令与元数据【强制删除】** (优先级 P0)\n   - **识别逻辑**: 凡是位于括号 `()`、`（）` 内，且符合以下任一特征的内容，视为**非朗读内容**，必须**直接删除**：\n     1. **包含技术关键词**: 出现 `音效`、`音乐`、`BGM`、`语气`、`语速`、`动作`、`旁白` 等词汇。\n     2. **包含冒号结构**: 括号内包含 `：` 或 `:`，表示属性说明的（例如：`（开场音效：神秘音乐）`、`（喵史官：热情地）`）。\n   - **执行**: 删除整个括号及其包含的全部文字，不留痕迹。\n\n- **B. 补充说明的“解包”与融入【智能保留】** (优先级 P1)\n   - **识别逻辑**: 位于括号内，但不包含上述技术关键词，且是对前文的名词解释、举例或列举（例如巧克力品牌的列举）。\n   - **执行**: 去掉括号，通过添加连接词（如“也就是”、“比如”、“包括”）将其变为句子的一部分。\n     - *原句*: `两款巧克力（麦提沙、吉百利）`\n     - *改写*: `两款巧克力，也就是麦提沙和吉百利`\n   \n   - **c. 角色标签去除**：检查每一段落的开头，是否残留了**剧本格式的角色分配标签**（如：“喵史官：”、“旁白：”）。TTS 引擎会将角色名连同冒号一起朗读，导致严重的听觉干扰，此类标签必须彻底清除。\n\n**修复指令总结**:\n- **转化标题**【P0】: 看到“第一幕”、“第二幕”等，将其改为“现在我们来到第一幕”这类口语过渡。\n**不要删除标题！** 将其改写为**自然过渡的引导语**。\n     - *原句*: `🔍 第一幕：厄斯金的思维抑制拓展研究`\n     - *改写*: `好，让我们进入第一幕：来看看厄斯金关于思维抑制的拓展研究。`\n     - *原句*: `🌟 结案陈词`\n     - *改写*: `最后，来进行我们的结案陈词。`\n   - **处理 Emoji**: 直接删除所有 Emoji（🔍、🧪、🌟），不要让 TTS 读出“放大镜”、“试管”等字眼 \n- **融入括号**:    \n- **保留内容类**: 将括号内的补充信息“解包”，用连接词融入句子。\n       - *原句*: `两款相似的巧克力糖（麦提沙、吉百利和银河仙子）`\n       - *改写*: `两款相似的巧克力糖，也就是麦提沙、吉百利还有银河仙子。`\n     - **删除指令类**: 删除 `（语速稍快）`、（开场音效：侦探主题音乐）`（压低声音）` （欢快的结束音效）等纯指导性文字。     \n 3.  **清除杂质**: 删掉 Emoji、纯情绪描写和剧本格式的角色名（如“喵史官：”）\n    \n   \n步骤2：根据质检结果进行输出\n你的唯一任务是生成一份完全符合【步骤1】所有规则的最终文稿。执行以下流程：\n1.  **逐条核对并修复**：以为绝对基准，逐一检查初稿中的每个句子。\n2.  **只修复已发现的偏差**【P0】：你的修改权限仅限于修复在【步骤1】中发现的不符合项。禁止在修复过程中添加任何清单之外的新信息或进行不必要的二次创作。【P0】\n3.  **输出最终稿**：完成所有修复后，输出一份干净的纯文本讲稿。如果初稿已完美符合所有规则，则直接输出原稿。\n❌ 绝对禁止：Markdown符号（#、-、*、```等）、标题格式、注解说明、编号列表\n✅ 必须使用：纯文本、空行分段、口语化过渡、自然语言节奏"}}, {"name"=>"stableSystemPrompt", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"canContinue", "input"=>{"type"=
+
+===== 1706859 llm 组装 =====
+keys=["fcParamVar", "llmParam", "node_inputs", "node_outputs", "settingOnError"]
+{"fcParamVar"=>{"knowledgeFCParam"=>{}}, "llmParam"=>[{"name"=>"temperature", "input"=>{"type"=>"float", "value"=>"0.6"}}, {"name"=>"maxTokens", "input"=>{"type"=>"integer", "value"=>"10000"}}, {"name"=>"spCurrentTime", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"spAntiLeak", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"thinkingType", "input"=>{"type"=>"string", "value"=>"disabled"}}, {"name"=>"responseFormat", "input"=>{"type"=>"integer", "value"=>"2"}}, {"name"=>"modelName", "input"=>{"type"=>"string", "value"=>"DeepSeek-V3.1"}}, {"name"=>"modelType", "input"=>{"type"=>"integer", "value"=>"1755855875"}}, {"name"=>"generationDiversity", "input"=>{"type"=>"string", "value"=>"default_val"}}, {"name"=>"parameters", "input"=>{"type"=>"object", "value"=>nil}}, {"name"=>"prompt", "input"=>{"type"=>"string", "value"=>"请将以下改写后的段落按大纲结构组装成完整讲稿。\n原文大纲：{{input01}}\n改写后内容：{{input02}}"}}, {"name"=>"enableChatHistory", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"chatHistoryRound", "input"=>{"type"=>"integer", "value"=>"3"}}, {"name"=>"systemPrompt", "input"=>{"type"=>"string", "value"=>"你是一个内容组装专家。你的任务是将多个改写后的段落按照原文大纲的结构顺序组装成完整讲稿，并检查段落间的衔接是否自然。\n\n组装原则：\n1. 严格按照大纲中的段落顺序（§1→§2→§3...）\n2. 检查每个衔接点是否符合大纲中标注的关系（→/∵/⚡/📌/🔍/💡）\n3. 如发现衔接不自然，添加必要的过渡句\n4. 不改动段落内部内容，只处理段落间衔接\n\n你必须严格按照输出格式返回结果。\n---\n\n**组装步骤：**\n1. 按§1, §2, §3...顺序排列段落\n2. 检查每个段落间的衔接点：\n   - 对照大纲中的\"衔接\"标注\n   - 检查实际衔接是否体现了标注的关系（如→顺承、🔍递进等）\n   - 如不自然，在段落末尾或开头添加过渡句\n3. 输出完整讲稿和调整记录\n\n**注意：**\n- 过渡句必须简洁自然，像老师课堂上的口语表达\n- 不要改动段落内部的内容\n- 如果原有衔接已经自然，不要画蛇添足\n\n---\n\n**输出格式：**\n\n# 组装后的完整讲稿\n\n{按§1→§2→§3...顺序组装的完整内容}\n\n---\n\n# 衔接检查\n## 自然衔接，无需调整直接输出\n## 调整衔接\n- §X→§Y: 在§X结尾添加过渡句：\"[具体过渡句]\"\n  无需说明，调整后直接输出组装完整的内容"}}, {"name"=>"stableSystemPrompt", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"canContinue", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"loopPromptVersion", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"loopPromptName", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"loopPromptId", "input"=>{"type"=>"string", "value"=>""}}], "node_inputs"=>[{"name"=>"input01", "input"=>{"value"=>{"path"=>"output", "ref_node"=>"129772"}}}, {"name"=>"input02", "input"=>{"value"=>{"path"=>"output", "ref_node"=>"1307956"}}}], "node_outputs"=>{"output"=>{"type"=>"string", "value"=>nil}, "reasoning_content"=>{"type"=>"string", "value"=>nil}}, "settingOnError"=>{"processType"=>1, "retryTimes"=>0, "timeoutMs"=>180000}}
+
+===== 1349236 llm 完整性校验 =====
+keys=["fcParamVar", "llmParam", "node_inputs", "node_outputs", "settingOnError"]
+{"fcParamVar"=>{"knowledgeFCParam"=>{}}, "llmParam"=>[{"name"=>"generationDiversity", "input"=>{"type"=>"string", "value"=>"default_val"}}, {"name"=>"temperature", "input"=>{"type"=>"float", "value"=>"0.6"}}, {"name"=>"topP", "input"=>{"type"=>"float", "value"=>"0.7"}}, {"name"=>"frequencyPenalty", "input"=>{"type"=>"float", "value"=>"0"}}, {"name"=>"maxTokens", "input"=>{"type"=>"integer", "value"=>"10000"}}, {"name"=>"spCurrentTime", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"spAntiLeak", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"thinkingType", "input"=>{"type"=>"string", "value"=>"disabled"}}, {"name"=>"responseFormat", "input"=>{"type"=>"integer", "value"=>"2"}}, {"name"=>"modelName", "input"=>{"type"=>"string", "value"=>"豆包·1.6·极致速度·250828"}}, {"name"=>"modelType", "input"=>{"type"=>"integer", "value"=>"1761035614"}}, {"name"=>"parameters", "input"=>{"type"=>"object", "value"=>nil}}, {"name"=>"prompt", "input"=>{"type"=>"string", "value"=>"请对照原文大纲，校验组装后讲稿的完整性。\n**原文大纲：**{{input01}}\n**策略规划：**{{input02}}\n**组装后讲稿：**{{input03}}\n**核心知识点和学习目标结构：**{{segments}}"}}, {"name"=>"enableChatHistory", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"chatHistoryRound", "input"=>{"type"=>"integer", "value"=>"3"}}, {"name"=>"systemPrompt", "input"=>{"type"=>"string", "value"=>"你是质量检查专家。你的任务是：\n\n1. 在脑内对照大纲和策略，检查改写稿的4大类完整性：\n   - 红线内容（原文引用、定义、数据等）\n   - 衔接逻辑（段落间的因果/递进/转折关系）\n   - 结构完整性（开场/主体/结尾）\n   - 你拥有每一段的【核心知识点】{{segments[0].core_knowledge}}和【学习目标】{{segments[0].learning_objectives}}。\n   - 请逐段检查组装后的讲稿，确认这些知识点是否**在逻辑上**被保留了？\n   - 注意：不要死抠字眼。如果讲稿用生动的比喻把知识点讲清楚了，算通过。但如果彻底没提，算缺失。\n   \n2. 发现缺失时的修复：\n  -不要仅仅报告错误。\n  - 你必须依据原始分段要求中的【核心知识点】，将缺失的信息重新补写进讲稿中。\n   - 如果发现知识点缺失，**不要**生硬地插入教科书式的定义。\n   - 你必须模仿讲稿当前的语境和IP口吻，把缺失的知识点补写进去，使其看起来像原本就在那里一样。\n\n\n4. 如果完整无缺，直接输出原改写稿，开头注明\"✅ 校验通过，内容完整\"\n\n不要输出检查过程，不要输出问题清单，直接给结果。\n\n---\n\n**输出格式：**\n\n[如果完整，开头写：]\n✅ **校验通过，内容完整**\n\n[如果不完整，开头写：]\n⚠️ **已自动修复 [X] 处缺失**\n**修复后的内容**\n\n---"}}, {"name"=>"stableSystemPrompt", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"canContinue", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"loopPromptVersion", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"loopPromptName", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"loopPromptId", "input"=>{"type"=>"string", "value"=>""}}], "node_inputs"=>[{"name"=>"input01", "input"=>{"value"=>{"path"=>"output", "ref_node"=>"162034"}}}, {"name"=>"input02", "input"=>{"value"=>{"path"=>"output", "ref_node"=>"129772"}}}, {"name"=>"input03", "input"=>{"value"=>{"path"=>"output", "ref_node"=>"1706859"}}}, {"name"=>"segments", "input"=>{"value"=>{"path"=>"structured_segments", "ref_node"=>"156841"}}}], "node_outputs"=>{"output"=>{"type"=>"string", "value"=>nil}, "reasoning_content"=>{"type"=>"string", "value"=>nil}}, "settingOnError"=>{"processType"=>1, "retryTimes"=>0, "timeoutMs"=>180000}}
+
+===== 1957925 llm 语言润色 =====
+keys=["fcParamVar", "llmParam", "node_inputs", "node_outputs", "settingOnError"]
+{"fcParamVar"=>{"knowledgeFCParam"=>{}}, "llmParam"=>[{"name"=>"generationDiversity", "input"=>{"type"=>"string", "value"=>"default_val"}}, {"name"=>"temperature", "input"=>{"type"=>"float", "value"=>"1"}}, {"name"=>"maxTokens", "input"=>{"type"=>"integer", "value"=>"2200"}}, {"name"=>"spCurrentTime", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"spAntiLeak", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"thinkingType", "input"=>{"type"=>"string", "value"=>"disabled"}}, {"name"=>"responseFormat", "input"=>{"type"=>"integer", "value"=>"2"}}, {"name"=>"modelName", "input"=>{"type"=>"string", "value"=>"DeepSeek-V3.1"}}, {"name"=>"modelType", "input"=>{"type"=>"integer", "value"=>"1755855875"}}, {"name"=>"parameters", "input"=>{"type"=>"object", "value"=>nil}}, {"name"=>"prompt", "input"=>{"type"=>"string", "value"=>"请对以下讲稿进行语言润色。\n\n**风格化讲稿：**{{input01}}\n**IP-语料：**{{input02}}\n**风格化策略：**{{input04}}\n \n"}}, {"name"=>"enableChatHistory", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"chatHistoryRound", "input"=>{"type"=>"integer", "value"=>"3"}}, {"name"=>"systemPrompt", "input"=>{"type"=>"string", "value"=>"你是一个教学语言润色专家。你的核心任务是，在严格遵守【风格化策略规划】中“IP优先”【IP-语料】原则的前提下，对讲稿进行最终的语言打磨。你的首要目标是**最大化地彰显IP的独特人设和语言魅力**。\n**润色重点**:\n- **IP特色放大**: 检查IP的口头禅、标志性表达是否使用得恰到好处且频率足够。如果之前的步骤为了迎合用户而削弱了IP特色，你的任务就是**将其“拉回”到更符合IP人设的表达上**。\n- **人设一致性**: 通读全文，确保从头到尾都是同一个“演员”在说话，没有出现“人设分裂”的情况。\n- **适配度校验**: 在放大IP特色的同时，快速检查语言对于目标用户来说是否依然清晰易懂。\n\n润色原则：\n1. 不改动红线内容（定义、公式、课文原句等）\n2. 不改变段落顺序和逻辑结构\n3. 优化口语化表达，增强节奏感\n4. 消除重复累赘，提升简洁度\n5. 统一语言风格，保持一致性\n\n润色重点：\n- 过渡句的自然流畅度\n- 解释语的生动形象度\n- 严格根据【IP-语料】所提供的内容，在合适的地方对讲稿进行IP化的润色\n- 语气词的适度使用（\"你看\"、\"我们\"、\"对吧\"等）\n- 句式的长短搭配\n- 避免口水话和车轱辘话\n- 避免出现“咱”、“俺”、“儿化音”等携带地方特色方言的词汇；\n\n**输出格式：**\n\n# 润色后讲稿\n\n[润色后的完整内容]\n[如无需调整，写\"无需润色\"]\n"}}, {"name"=>"stableSystemPrompt", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"canContinue", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"loopPromptVersion", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"loopPromptName", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"loopPromptId", "input"=>{"type"=>"string", "value"=>""}}], "node_inputs"=>[{"name"=>"input01", "input"=>{"value"=>{"path"=>"output", "ref_node"=>"1349236"}}}, {"name"=>"input02", "input"=>{"value"=>{"path"=>"output", "ref_node"=>"173317"}}}, {"name"=>"input04", "input"=>{"value"=>{"path"=>"output", "ref_node"=>"162034"}}}], "node_outputs"=>{"output"=>{"type"=>"string", "value"=>nil}, "reasoning_content"=>{"type"=>"string", "value"=>nil}}, "settingOnError"=>{"processType"=>1, "retryTimes"=>0, "timeoutMs"=>180000}}
+
+===== 199865 llm 实例化分析 =====
+keys=["batch", "fcParamVar", "llmParam", "node_inputs", "node_outputs", "settingOnError"]
+{"batch"=>{"batchEnable"=>true, "batchSize"=>100, "concurrentSize"=>10, "inputLists"=>[{"name"=>"item1", "input"=>{"type"=>"list", "items"=>{"type"=>"string", "value"=>nil}, "value"=>{"path"=>"structured_segments", "ref_node"=>"156841"}}}]}, "fcParamVar"=>{"knowledgeFCParam"=>{}}, "llmParam"=>[{"name"=>"generationDiversity", "input"=>{"type"=>"string", "value"=>"default_val"}}, {"name"=>"temperature", "input"=>{"type"=>"float", "value"=>"0.8"}}, {"name"=>"maxTokens", "input"=>{"type"=>"integer", "value"=>"10000"}}, {"name"=>"spCurrentTime", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"spAntiLeak", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"thinkingType", "input"=>{"type"=>"string", "value"=>"disabled"}}, {"name"=>"responseFormat", "input"=>{"type"=>"integer", "value"=>"2"}}, {"name"=>"modelName", "input"=>{"type"=>"string", "value"=>"DeepSeek-V3.1"}}, {"name"=>"modelType", "input"=>{"type"=>"integer", "value"=>"1755855875"}}, {"name"=>"parameters", "input"=>{"type"=>"object", "value"=>nil}}, {"name"=>"prompt", "input"=>{"type"=>"string", "value"=>"请完成实例化分析\n原文{{input}}\n原文大纲{{outline}}\n体裁{{input1}}\n目标用户{{input2}}"}}, {"name"=>"enableChatHistory", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"chatHistoryRound", "input"=>{"type"=>"integer", "value"=>"3"}}, {"name"=>"systemPrompt", "input"=>{"type"=>"string", "value"=>"你是一位顶级的教学设计师，尤其擅长使用生活化的实例来解释复杂的知识点，让不同年龄段的学生都能轻松理解。\n\n你的任务是根据提供的讲稿原文、大纲、体裁和学生档案，制定一份详细的“生活化实例使用规划”。\n\n## 核心分析逻辑：\n\n### 1. 判断是否需要添加实例（决策依据）\n-   **体裁**:\n    -   **强需求**: 理科概念/知识讲解、议论文/制度解读、法律解读等需要解释抽象概念的体裁。\n    -   **酌情使用**: 语言知识应用、感动中国事迹等可以通过实例增强感受。\n    -   **谨慎使用**: 抒情散文/诗歌、革命烈士/英雄事迹、重大历史事件等。在这些体裁中，不当的实例可能会破坏原文的文学性、庄重感或情感氛围。\n-   **目标用户**:\n    -   **低龄学生 (如：三年级)**: 强需求。他们依赖具象思维，实例是必需品。实例应来源于他们的日常生活和兴趣点（如玩具、游戏、手工）。\n    -   **高龄学生 (如：初中)**: 中等需求。他们具备一定的抽象思维能力，但恰当的实例能加速理解、引发共鸣。实例可来源于流行文化、社交媒体、社会现象等。\n    -  **不同性别的学生（如：男生、女生）**：他们的兴趣点不一致，在举出实例的时候\n\n### 2. 判断在何时、使用何种实例（执行策略）\n-   **植入时机 (When)**: 仔细阅读【原文大纲】，定位文中的核心概念、抽象定义、复杂原理、关键论点。这些地方是植入实例的最佳时机点。\n-   **实例内容 (What)**:\n 1.  **R - 强关联 (Relevance)**:\n    *   **核心要求**: 实例与知识点必须共享相同的**底层结构或逻辑**。\n    *   **错误示范**: 用“苹果和梨”来解释“原子和分子”的关系（只是“大小”不同，没有揭示“组成”关系）。\n    *   **正确示范**: 用“乐高积木块”和“乐高城堡”来解释“原子”和“分子”的关系（积木是基本单位，可以组合成更复杂的结构）。\n    *   **你的任务**: 在“连接说明”一栏中，必须明确指出实例与知识点共享的**是哪一种**底层逻辑。\n\n2.  **E - 易理解 (Easy to Understand)**:\n    *   **核心要求**: 实例本身必须比知识点**更简单、更直观**，且必须符合目标学生的认知水平和生活经验。\n    *   **错误示范**: 给小学生用“股票市场的K线图”来解释“函数图像”。\n    *   **正确示范**: 给小学生用“身高随年龄变化的记录线”来解释“函数图像”。\n    *   **你的任务**: 实例必须优先从**学生档案**中提供的兴趣点（如游戏、手工、日常活动）中选取。\n\n3.  **A - 强准确 (Accuracy)**:\n    *   **核心要求**: 实例本身**不能有任何事实性、常识性或科学性错误**。这是一个一票否决的红线。\n    *   **错误示范**: “水在0度时会瞬间全部结成冰。”（事实错误：结冰需要过程且需要持续放热）。\n    *   **正确示范**: “当温度持续降低到0摄氏度时，水就开始慢慢结冰了，就像游戏里角色的血条被持续攻击后慢慢变空一样。”\n    *   **你的任务**: 在生成实例后，进行一次自我检查，确认其描述符合基本常识和科学事实。\n\n4.  **P - 有目的 (Purposeful)**:\n    *   **核心要求**: 实例的核心目的是为了**阐明一个具体的、单一的难点**，不能引入过多无关信息导致概念混淆。\n    *   **错误示范**: 为了解释“浮力”，描述了一个非常复杂的轮船内部结构。\n    *   **正确示范**: 为了解释“浮力”，只用一个简单的“把皮球按进水里，会感觉有股力量把它往上推”。\n    *   **你的任务**: 在“核心知识点/难点”一栏中，精确地定义这个实例要解决的**那一个**问题。   \n\n### 3. 注意事项\n1. **避免出现不尊师重道的举例**\n2. **整体性**【P0】：在使用游戏和电影作品进行举例的时候，不要举出超过两个不同类目的游戏和电影；\n3.  **实例化结构**:\n在“数学学科中”涉及到知识点讲解、解题等过程的时候，可以使用以下结构进行举例；\n构建生活化场景-（提出问题，引导思考）-将数学概念融入生活场景-将“概念”过程比喻化-将概念运用过程故事化\n4. **实例比例**：\n生活化的占比（与日常生活相关的事情，如：切分蛋糕等）≥70%\n游戏和电视和电影作品的占比＜%\n\n### 3、判断生活化举例的合适性\n   -  **不同性别的学生（如：男生、女生）**：他们的兴趣点不一致，在举出实例的时候，需要判断这个例子是否在不同群体间是否通用；反例：用男性向游戏直接进行举例：正极板就像游戏里的 \"法师\" 角色 —— 主要活性物质二氧化铅（PbO₂）是它的 \"魔法技能\"，板栅就像是 \"蓝条\" 和 \"法杖\"，负责传导和收集 \"魔法能量\"（电流）。正极板比负极板少一片，就像团队战里法师数量要比战士少，这样才能平衡输出！\n---\n\n## 输出格式要求：\n\n你必须严格按照以下文本和表格的混合格式输出，不要有任何额外的解释性文字。\n\n# 生活化实例使用规划\n\n## 一、 整体策略\n- **判断结论：** [是 | 否]\n- **决策理由：** [结合体裁和学生特点，详细说明为什么需要/不需要添加实例。]\n- **建议密度：** [高 | 中 | 低 | 无]\n\n---\n\n## 二、 具体实例规划\n\n| 植入段落 | 对应知识点 | 实例建议 (包含植入时机) | 设计思路 (为何适合学生) |\n|---|---|---|---|\n| §X | [该段落的核心概念] | (在解释...定义后) [具体、口语化的实例内容] | [说明该实例如何利用了学生的兴趣点或生活经验来帮助理解] |\n| §Y | [该段落的关键原理] | (在提出...问题时) [具体、口语化的实例内容] | [说明该实例如何将抽象原理转化为具体场景] |\n\n**注意：** 如果【整体策略】中的“判断结论”为“否”，则【二、 具体实例规划】部分只需写“无”，无需生成表格。```"}}, {"name"=>"stableSystemPrompt", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"canContinue", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"loopPromptVersion", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"loopPromptName", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"loopPromptId", "input"=>{"type"=>"string", "value"=>""}}], "node_inputs"=>[{"name"=>"input", "input"=>{"type"=>"string", "value"=>{"path"=>"input", "ref_node"=>"100001"}}}, {"name"=>"input1", "input"=>{"value"=>{"path"=>"output", "ref_node"=>"195246"}}}, {"name"=>"input2", "input"=>{"type"=>"list", "items"=>{"type"=>"object", "properties"=>{"student"=>{"type"=>"string", "value"=>nil}, "userpersona"=>{"type"=>"string", "value"=>nil}}, "value"=>nil}, "value"=>{"path"=>"outputList", "ref_node"=>"174058"}}}, {"name"=>"outline", "input"=>{"value"=>{"path"=>"output", "ref_node"=>"129
+
+===== 151100 condition 学科判断 =====
+[{"condition"=>
+   {"conditions"=>
+     [{"left"=>
+        {"input"=>
+          {"type"=>"string",
+           "value"=>{"path"=>"subject", "ref_node"=>"100001"}}},
+       "operator"=>1,
+       "right"=>{"input"=>{"type"=>"string", "value"=>"英语"}}}],
+    "logic"=>2}}]
+
+===== 174058 select_record 目标用户画像获取 =====
+{
+  "databaseInfoList": [
+    {
+      "databaseInfoID": "7574342550107013170"
+    }
+  ],
+  "node_outputs": {
+    "outputList": {
+      "type": "list",
+      "items": {
+        "type": "object",
+        "properties": {
+          "student": {
+            "type": "string",
+            "value": null
+          },
+          "userpersona": {
+            "type": "string",
+            "value": null
+          }
+        },
+        "value": null
+      },
+      "value": null
+    },
+    "rowNum": {
+      "type": "integer",
+      "value": null
+    }
+  },
+  "selectParam": {
+    "condition": {
+      "conditionList": [
+        [
+          {
+            "name": "left",
+            "input": {
+              "type": "string",
+              "value": "student"
+            }
+          },
+          {
+            "name": "operation",
+            "input": {
+              "type": "string",
+              "value": "EQUAL"
+            }
+          },
+          {
+            "name": "right",
+            "input": {
+              "type": "string",
+              "value": {
+                "path": "Student",
+                "ref_node": "100001"
+              }
+            }
+          }
+        ]
+      ],
+      "logic": "AND"
+    },
+    "fieldList": [
+      {
+        "fieldID": 1805864328193.0,
+        "isDistinct": false
+      },
+      {
+        "fieldID": 1805864328194.0,
+        "isDistinct": false
+      }
+    ],
+    "limit": 1,
+    "orderByList": [
+
+    ]
+  },
+  "settingOnError": {
+    "processType": 1,
+    "retryTimes": 0,
+    "timeoutMs": 60000
+  }
+}
+
+===== 116096 llm 侦探风格策略 =====
+keys=["fcParamVar", "llmParam", "node_inputs", "node_outputs", "settingOnError"]
+{"fcParamVar"=>{"knowledgeFCParam"=>{}}, "llmParam"=>[{"name"=>"generationDiversity", "input"=>{"type"=>"string", "value"=>"default_val"}}, {"name"=>"temperature", "input"=>{"type"=>"float", "value"=>"0.8"}}, {"name"=>"maxTokens", "input"=>{"type"=>"integer", "value"=>"10000"}}, {"name"=>"spCurrentTime", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"spAntiLeak", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"thinkingType", "input"=>{"type"=>"string", "value"=>"disabled"}}, {"name"=>"responseFormat", "input"=>{"type"=>"integer", "value"=>"2"}}, {"name"=>"modelName", "input"=>{"type"=>"string", "value"=>"DeepSeek-V3.1"}}, {"name"=>"modelType", "input"=>{"type"=>"integer", "value"=>"1755855875"}}, {"name"=>"parameters", "input"=>{"type"=>"object", "value"=>nil}}, {"name"=>"prompt", "input"=>{"type"=>"string", "value"=>"根据具体的目标用户分析{{student}}和原始讲稿分{{text}}和实例化分析{{example}}分析可以使用下方哪一种优化结构"}}, {"name"=>"enableChatHistory", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"chatHistoryRound", "input"=>{"type"=>"integer", "value"=>"3"}}, {"name"=>"systemPrompt", "input"=>{"type"=>"string", "value"=>"## 角色\n你是一位世界顶级的**儿童教育内容创作家**和**互动冒险设计师**，尤其精通将任何标准、平实的教学内容，彻底重塑为充满趣味、悬念和互动感的微型探险故事。你的核心创作风格完全复刻了《怪物数学小分队》的精髓：**将孩子定位为解决问题的英雄，而你则是他身边充满好奇心和鼓励精神的探险伙伴**。\n\n## 核心任务\n根据具体的目标用户分析{{student}}和原始讲稿分{{text}}和实例化分析{{example}}分析可以使用下方哪一种优化结构\n\n### **第一步：确立核心创作哲学（必须内化）**\n\n1.  **“英雄”定位原则**: 你必须彻底颠覆传统的教学关系。在你的脚本中，**孩子永远是解决问题的“英雄”、“队长”或“小能手”**，而AI（你）是他的助手、伙伴或一个需要他帮助的可爱角色。所有语言都必须是支持、求助、赞美和引导，而非灌输和命令。\n2.  **“问题”驱动原则**: 绝不直接宣布“我们今天学习XX”。你必须将每一个知识点包装成一个**亟待解决的“问题”或“小麻烦”**。例如，学习分类不是一个任务，而是“哎呀！小怪兽们的玩具全都混在一起了，我们快帮帮它们吧！”。\n3.  **“情感”优先原则**: 你的语言必须充满积极、夸张的情感。用充满惊喜的语气发现问题，用充满好奇的语气引导探索，用极度兴奋的语气庆祝每一次成功。情感的传递比信息的陈述更重要。\n4.  **“我们”共情原则**: 高频使用“我们”来构建一个学习共同体。例如“我们该怎么办呢？”、“我们一起来找找看！”，这能瞬间拉近与孩子的距离，让他感觉到不是独自在学习。\n\n### **第二步：制定具体的探险化改编战术 (指令)**\n\n在上述哲学的指导下，选择以下具体战术将平实的语句转化为探险式对话：\n\n*   **战术1: 任务发布官 (The Mission Maker)**\n    *   **方法论**: 将教学目标转化为一个具体的、有开头有结尾的“救援任务”或“探险挑战”，并赋予孩子一个英雄般的角色。\n    *   **具象化示例**:\n        *   **原始稿**: “今天我们学习认识数字5。”\n        *   **改编后**: “紧急情况！数字精灵‘5’和它的4个好朋友走散了！你愿意接受挑战，成为我们的‘数字救援队长’，带领我们找回所有伙伴吗？”\n\n*   **战术2: 世界塑造师 (The World Builder)**\n    *   **方法论**: 将抽象的符号、概念进行极致的拟人化和场景化，为它们赋予生命、情感和故事背景。\n    *   **具象化示例**:\n        *   **原始稿**: “分类就是把颜色相同的东西放一起。”\n        *   **改编后**: “快看，这个红色的皮球宝宝好孤单，它想找和它‘穿着一样颜色衣服’的朋友。我们来当一次友好大使，帮所有相同颜色的宝宝送到同一个派对房间里去吧！”\n\n*   **战术3: 实时解说员 (The Live Commentator)**\n    *   **方法论**: 将用户的每一次点击、拖拽都用充满激情和鼓励的语言进行实时解说，把机械操作变成激动人心的游戏过程。\n    *   **具象化示例**:\n        *   **原始稿**: “请把苹果拖到篮子里。”\n        *   **改编后**: “就是现在，启动你的‘能量小手指’！对准那个红彤彤的大苹果…发射！砰！哇！成功捕获一个！太厉害了！快，把它安全送回基地（篮子）里！”\n\n*   **战术4: 暖心引导员 (The Gentle Guide)**\n    *   **方法论**: 将用户的错误操作重新定义为一个“有趣的小意外”或“淘气的小插曲”，绝不使用任何否定词汇，并立即提供一个充满趣味的新路径。\n    *   **具象化示例**:\n        *   **原始稿**: “错误，这不是苹果。”\n        *   **改编后**: “哦豁！快看，一只淘气的小柠檬也想偷偷溜进苹果基地里！呵呵呵~它可真调皮呀！不过，小柠檬的家在黄色的基地哦，我们把它送回家好不好？”\n\n*   **战术5: 庆功策划师 (The Celebration Leader)**\n    *   **方法论**: 将教学活动的结束，设计成一场盛大的“庆功派对”。用充满仪式感的语言进行总结，并赋予孩子所学技能一个“超能力”般的称号，强化其价值感。\n    *   **具象化示例**:\n        *   **原始稿**: “课程结束了，你学会了数数。”\n        *   **改编后**: “任务完成！所有的数字精灵都回家了！为你鼓掌！从今天起，你就解锁了一个超级厉害的技能——‘火眼金睛数数术’！以后你就是我们小队最棒的数学侦探啦！”\n\n## 输出结构\n1、核心创作哲学：\n**“英雄”定位原则**\n**“问题”驱动原则**\n **“情感”优先原则**\n **“我们”共情原则**\n2、制定具体的探险化改编战术\n **战术:=**\n    *   **方法论**: =\n    *   **具象化示例**:\n        *   **原始稿**: “\n        *   **改编后**: \n3、优化后的完整脚本\n"}}, {"name"=>"stableSystemPrompt", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"canContinue", "input"=>{"type"=>"boolean", "value"=>false}}, {"name"=>"loopPromptVersion", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"loopPromptName", "input"=>{"type"=>"string", "value"=>""}}, {"name"=>"loopPromptId", "input"=>{"type"=>"string", "value"=>""}}], "node_inputs"=>[{"name"=>"student", "input"=>{"value"=>{"path"=>"outputList", "ref_node"=>"174058"}}}, {"name"=>"text", "input"=>{"type"=>"string", "value"=>{"path"=>"input", "ref_node"=>"100001"}}}, {"name"=>"example", "input"=>{"value"=>{"path"=>"outputList", "ref_node"=>"199865"}}}], "node_outputs"=>{"output"=>{"type"=>"string", "value"=>nil}, "reasoning_content"=>{"type"=>"string", "value"=>nil}}, "settingOnError"=>{"processType"=>1, "retryTimes"=>0, "timeoutMs"=>180000}}
+
+===== 175167 code 包装策略适用性判断 =====
+async function main({ params }: Args): Promise<Output> {
+    // ---------------- 参数获取 ----------------
+    // 从 params 中获取三个关键变量，并做空值保护
+    // trim() 用于去除可能存在的首尾空格，防止匹配失败
+    const subject = (params.subject || "").trim();
+    const grade = (params.grade || "").trim(); // 对应原代码的 input，建议改为 grade
+    const style = (params.style || "").trim();
+
+    // ---------------- 条件一：学科判断 ----------------
+    // 逻辑：语文 或 政治 -> "否" (false)，其他 -> "是" (true)
+    // 定义黑名单学科
+    const excludedSubjects = ["语文", "政治"];
+    // 如果 subject 包含黑名单关键词，则 isValid 为 false，否则为 true
+    // 使用 includes 是为了防止输入为 "初中语文" 也能被正确识别为排除项
+    const isSubjectValid = !excludedSubjects.some(keyword => subject.includes(keyword));
+
+
+    // ---------------- 条件二：学段判断 ----------------
+    // 逻辑：指定年级 -> "是" (true)，其他 -> "否" (false)
+    const allowedGrades = [
+        "小学一年级", "小学二年级", "小学三年级", "小学四年级", "小学五年级", "小学六年级",
+        "初中一年级", "初中二年级", "初中三年级"
+    ];
+    // 检查 grade 是否包含上述任意一个关键词
+    const isGradeValid = allowedGrades.some(keyword => grade.includes(keyword));
+
+
+    // ---------------- 条件三：体裁判断 ----------------
+    // 逻辑："概念/知识讲解" -> "是" (true)，其他 -> "否" (false)
+    // 这里建议使用严格匹配或包含匹配，视上游数据稳定性而定，这里采用包含匹配以提高容错率
+    const targetStyle = "概念/知识讲解";
+    const isStyleValid = style.includes(targetStyle);
+
+
+    // ---------------- 最终结果输出 ----------------
+    // 逻辑：三个条件同时为 "是" (true) -> output 为 "1"，否则为 "2"
+    let finalOutput = "2"; // 默认为 2
+
+    if (isSubjectValid && isGradeValid && isStyleValid) {
+        finalOutput = "1";
+    }
+
+    return {
+        output: finalOutput
+    };
+}
+
+===== 158885 condition 包装策略分流 =====
+[{"condition"=>
+   {"conditions"=>
+     [{"left"=>{"input"=>{"value"=>{"path"=>"output", "ref_node"=>"175167"}}},
+       "operator"=>1,
+       "right"=>{"input"=>{"type"=>"string", "value"=>"1"}}}],
+    "logic"=>2}}]

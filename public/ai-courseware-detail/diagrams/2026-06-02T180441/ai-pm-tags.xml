@@ -1,0 +1,76 @@
+<hr/>
+<h2>AI 产品经理核心技能标签</h2>
+<callout emoji="🏷️" background-color="light-blue" border-color="blue" text-color="blue">
+  <p><b>标签结论：</b>这个项目体现的不是单点“会用 AI”，而是把大模型能力产品化为稳定工作流的能力：定义输入、拆解任务、编排模型节点、设计提示词、控制质量，并最终交付可复用的内容生产系统。</p>
+</callout>
+<p>
+  <span background-color="light-blue">AI 工作流设计</span>
+  <span background-color="light-purple">Prompt Engineering</span>
+  <span background-color="light-green">上下文工程</span>
+  <span background-color="light-yellow">模型编排</span>
+  <span background-color="light-purple">风格化生成</span>
+  <span background-color="light-blue">结构化输出</span>
+  <span background-color="light-green">AI 质量评估</span>
+  <span background-color="light-yellow">自动化产品化</span>
+  <span background-color="light-blue">人机协作设计</span>
+</p>
+<table>
+  <colgroup><col width="150"/><col width="230"/><col width="360"/></colgroup>
+  <thead>
+    <tr>
+      <th background-color="light-gray">能力标签</th>
+      <th background-color="light-gray">在项目中的体现</th>
+      <th background-color="light-gray">AI 产品经理视角的价值</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>AI 工作流设计</b></td>
+      <td>将“原文 → 风格化讲稿”拆成准入判断、原文理解、风格拆解、风格包装、质检润色等模块。</td>
+      <td>能把模糊的 AI 需求转化为可执行、可解释、可复用的产品流程。</td>
+    </tr>
+    <tr>
+      <td><b>Prompt Engineering</b></td>
+      <td>每个节点都有独立提示词目标，例如大纲分析、语言风格、比喻例子、包袱策略、完整性检查。</td>
+      <td>能通过任务拆解和提示词约束，提高模型输出稳定性，而不是依赖一次性大提示词。</td>
+    </tr>
+    <tr>
+      <td><b>上下文工程</b></td>
+      <td>输入字段包含 text、style、grade、length、subject，并在后续节点中持续引用。</td>
+      <td>能设计模型需要的上下文结构，减少信息遗漏、错配和无效生成。</td>
+    </tr>
+    <tr>
+      <td><b>模型编排与节点化</b></td>
+      <td>把多个 AI 节点串联成链路，前一节点的结构化产出成为后一节点的输入。</td>
+      <td>具备 Agent/Workflow 产品思维，能设计多步骤 AI 系统，而不只是单轮对话。</td>
+    </tr>
+    <tr>
+      <td><b>风格化生成策略</b></td>
+      <td>把“顾爷风格”拆成性格、语言风格、比喻例子、包袱/包装策略等可执行组件。</td>
+      <td>能把抽象的内容风格转译成模型可遵循的生成规则。</td>
+    </tr>
+    <tr>
+      <td><b>结构化输出设计</b></td>
+      <td>通过原文结构化分析、大纲分析和分段改写规则，控制输出的章节、逻辑和长度。</td>
+      <td>能定义 AI 输出格式与验收标准，让产物可直接用于业务场景。</td>
+    </tr>
+    <tr>
+      <td><b>AI 质量评估与防幻觉</b></td>
+      <td>设置“完整性检查”节点，核对是否漏掉原文重点、是否改变事实、是否逻辑断裂。</td>
+      <td>能为 AI 产品设计质量门禁，降低胡编、跑题、漏点等风险。</td>
+    </tr>
+    <tr>
+      <td><b>自动化产品化</b></td>
+      <td>把一套讲稿风格化方法沉淀为可运行工作流，而不是人工手工改写。</td>
+      <td>能把 AI 能力包装成可交付、可复用、可规模化的产品能力。</td>
+    </tr>
+    <tr>
+      <td><b>人机协作设计</b></td>
+      <td>人负责设定题材、对象、风格和验收口径，AI 负责分析、生成、检查和润色。</td>
+      <td>能设计人和 AI 的分工边界，让 AI 成为稳定的生产力工具。</td>
+    </tr>
+  </tbody>
+</table>
+<callout emoji="✅" background-color="light-green" border-color="green" text-color="green">
+  <p><b>项目表达建议：</b>对外介绍时可以概括为：“我设计了一套面向内容风格化生产的 AI Workflow，把风格理解、提示词链路、上下文输入、质量校验和最终交付封装成可复用流程，体现了 AI 产品经理在工作流设计、模型编排和质量控制方面的能力。”</p>
+</callout>

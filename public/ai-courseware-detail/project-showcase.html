@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI课件自动化生成系统</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{--indigo:#6366f1;--indigo-dim:#e0e7ff;--bg:#f5f6fa;--surface:#fff;--text:#0f172a;--text-2:#475569;--text-3:#94a3b8;--border:#e2e8f0}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+
+/* Nav */
+.nav{position:fixed;left:0;top:0;bottom:0;width:64px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:20px 0;gap:8px;z-index:100}
+.nav-logo{width:36px;height:36px;background:var(--indigo);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:800;margin-bottom:16px}
+.nav-divider{width:24px;height:1px;background:var(--border);margin:8px 0}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:var(--border);cursor:pointer;transition:.25s;position:relative}
+.nav-dot.active,.nav-dot:hover{background:var(--indigo);transform:scale(1.4)}
+.nav-dot::after{content:attr(data-label);position:absolute;left:18px;top:50%;transform:translateY(-50%);background:var(--text);color:#fff;font-size:11px;white-space:nowrap;padding:4px 8px;border-radius:5px;opacity:0;pointer-events:none;transition:opacity .2s}
+.nav-dot:hover::after{opacity:1}
+
+body{padding-left:64px}
+
+/* Hero - fullscreen video carousel */
+.hero{position:relative;width:100%;height:100vh;overflow:hidden;background:#0f0a1e}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;pointer-events:none}
+.hero-video.active{opacity:1;pointer-events:auto}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,rgba(0,0,0,.15) 55%,transparent 100%);pointer-events:none;z-index:1}
+/* play btn */
+.hero-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4);backdrop-filter:blur(8px);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.3s}
+.hero-play:hover{background:rgba(255,255,255,.25);transform:translate(-50%,-50%) scale(1.08)}
+.hero-play svg{width:28px;height:28px;fill:#fff;margin-left:4px}
+.hero-play.hidden{opacity:0;pointer-events:none}
+/* arrows */
+.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s;color:#fff;font-size:20px;line-height:1}
+.hero-arrow:hover{background:rgba(255,255,255,.25)}
+.hero-arrow.left{left:24px}
+.hero-arrow.right{right:24px}
+/* progress bar */
+.hero-progress{position:absolute;bottom:0;left:0;right:0;z-index:4;height:20px;display:flex;align-items:flex-end;padding:0 0 4px;cursor:pointer;opacity:0;transition:opacity .3s}
+.hero:hover .hero-progress{opacity:1}
+.hero-progress-track{width:100%;height:3px;background:rgba(255,255,255,.3);border-radius:2px;position:relative;transition:height .2s}
+.hero-progress:hover .hero-progress-track{height:5px}
+.hero-progress-fill{height:100%;background:#fff;border-radius:2px;width:0%;transition:width .1s linear;pointer-events:none}
+/* dots */
+.hero-dots{position:absolute;bottom:24px;right:32px;z-index:3;display:flex;gap:8px}
+.hero-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:.25s}
+.hero-dot.active{background:#fff;transform:scale(1.3)}
+/* text bottom-left */
+.hero-content{position:absolute;left:60px;bottom:60px;z-index:3;transition:opacity .4s,transform .4s}
+.hero-content.hidden{opacity:0;transform:translateY(10px);pointer-events:none}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#c7d2fe;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;letter-spacing:1px;margin-bottom:20px}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:#34d399;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:52px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:16px}
+.hero h1 span{color:#a5b4fc}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.7);line-height:1.8;margin-bottom:32px;max-width:560px}
+.hero-metrics{display:flex;gap:32px}
+.hm-val{font-size:28px;font-weight:800;color:#fff;line-height:1;margin-bottom:4px}
+.hm-label{font-size:11px;color:rgba(255,255,255,.55)}
+.hm-divider{width:1px;background:rgba(255,255,255,.2)}
+
+/* Section */
+.sec{max-width:1200px;margin:0 auto;padding:100px 60px}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--indigo);text-transform:uppercase;margin-bottom:12px}
+.sec-title{font-size:38px;font-weight:800;color:var(--text);margin-bottom:48px}
+
+/* ── Context 第二页 ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes lineGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes floatOrb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-30px) scale(1.05)}}
+
+#s-context{
+  height:100vh;
+  background:var(--bg);
+  position:relative;overflow:hidden;
+  display:flex;align-items:stretch;justify-content:center;
+  padding:24px 48px 24px 112px;
+}
+/* 装饰光晕保留（无背景色时提供微妙层次） */
+#s-context::before{
+  content:'';position:absolute;top:-160px;left:-160px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(99,102,241,.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+#s-context::after{
+  content:'';position:absolute;bottom:-120px;right:-80px;
+  width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle,rgba(59,130,246,.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+/* Bento 网格 — 左侧窄，右侧宽；左侧卡片错落重叠 */
+.cr-bento{
+  position:relative;z-index:1;
+  display:grid;
+  grid-template-columns:5fr 7fr;
+  gap:0;
+  width:100%;height:100%;
+}
+
+/* 左侧容器：相对定位，两张卡片错落堆叠 */
+.cr-left-stack{
+  position:relative;
+  padding:32px 0 32px 0;
+  display:flex;flex-direction:column;justify-content:center;
+}
+
+/* 玻璃面板基础 */
+.glass{
+  background:rgba(255,255,255,.58);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:22px;
+  box-shadow:0 8px 32px rgba(99,102,241,.1),0 1px 0 rgba(255,255,255,.9) inset;
+  overflow:hidden;
+}
+
+/* 左上：标题卡片 — 宽度 88%，右移 */
+.cr-hero{
+  position:relative;
+  width:88%;align-self:flex-end;margin-right:0;
+  padding:26px 32px;
+  z-index:2;
+}
+.cr-eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:#6366f1;margin-bottom:12px;opacity:0;
+}
+.cr-eyebrow::before{content:'';width:4px;height:4px;border-radius:50%;background:#6366f1}
+/* 绿色框：标题字体缩小 */
+.cr-why-title{font-size:30px;font-weight:800;color:#1e1b4b;line-height:1.18;margin-bottom:12px;opacity:0}
+.cr-why-title em{font-style:normal;background:linear-gradient(135deg,#6366f1,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cr-positioning{font-size:12px;color:#475569;line-height:1.7;opacity:0;padding:10px 14px;background:rgba(99,102,241,.06);border-left:3px solid #6366f1;border-radius:0 8px 8px 0;margin-bottom:0}
+.cr-positioning strong{color:#4338ca;font-weight:600}
+.cr-bento.is-visible .cr-positioning{animation:fadeUp .5s ease .34s both}
+
+/* 左下：数据卡片 — 宽度 88%，左对齐，上移与标题卡重叠 */
+.cr-stats{
+  position:relative;
+  width:88%;align-self:flex-start;
+  margin-top:-28px;z-index:1;
+  padding:20px 28px;
+  display:flex;gap:0;align-items:stretch;
+}
+.cr-stat{flex:1;text-align:center;padding:0 12px;position:relative;opacity:0;display:flex;flex-direction:column;justify-content:center}
+.cr-stat+.cr-stat::before{content:'';position:absolute;left:0;top:15%;height:70%;width:1px;background:rgba(99,102,241,.15)}
+/* 绿色框：数据大字缩小 */
+.cs-val{font-size:36px;font-weight:800;line-height:1;margin-bottom:4px;background:linear-gradient(135deg,#6366f1,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cs-label{font-size:11px;color:#64748b;line-height:1.5}
+
+/* 左下方：痛点卡片（第3张，进一步向右偏移重叠） */
+.cr-pain-grid{
+  position:relative;
+  width:88%;align-self:flex-end;
+  margin-top:-20px;z-index:2;
+  padding:18px 24px;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+/* 红色框：痛点字体调大 */
+.pain-card{
+  display:flex;flex-direction:column;gap:4px;
+  padding:14px 16px;border-radius:14px;
+  background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7);
+  opacity:0;transition:.2s;
+}
+.pain-card:hover{background:rgba(255,255,255,.75);transform:translateY(-2px)}
+.pain-card strong{font-size:18px;font-weight:700;color:#312e81}
+.pain-card span{font-size:15px;color:#64748b;line-height:1.6}
+
+/* 右：我负责什么 — 更宽更突出 */
+.cr-roles{
+  grid-column:2;grid-row:1;
+  padding:36px 52px;
+  display:flex;flex-direction:column;
+  margin:24px 24px 24px 14px;
+}
+/* 红色框：右侧模块字体调大 */
+.cr-roles-label{font-size:11px;font-weight:700;letter-spacing:3px;color:#6366f1;text-transform:uppercase;margin-bottom:8px;opacity:0}
+.cr-roles h2{font-size:38px;font-weight:800;color:#1e1b4b;margin-bottom:0;opacity:0}
+.cr-divider{width:36px;height:3px;background:linear-gradient(90deg,#6366f1,#8b5cf6);border-radius:2px;margin:12px 0 20px;transform-origin:left;transform:scaleX(0)}
+
+.role-list{display:flex;flex-direction:column;gap:0;flex:1}
+.role-item{
+  display:flex;gap:20px;align-items:flex-start;
+  padding:20px 0;border-bottom:1px solid rgba(99,102,241,.08);
+  opacity:0;transition:.2s;flex:1;
+}
+.role-mechanism{margin:6px 0 10px;padding:8px 12px;background:rgba(99,102,241,.04);border-radius:8px;border:1px solid rgba(99,102,241,.1)}
+.role-mech-label{font-size:10px;font-weight:700;letter-spacing:2px;color:#8b5cf6;text-transform:uppercase;margin-bottom:6px}
+.role-mech-steps{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px 16px}
+.role-mech-step{font-size:12px;font-style:italic;color:#6366f1;line-height:1.5}
+.role-item:last-child{border-bottom:none}
+.role-num{
+  font-size:34px;font-weight:800;line-height:1;
+  color:rgba(99,102,241,.15);flex-shrink:0;width:52px;text-align:right;transition:.2s;
+}
+.role-item:hover .role-num{color:rgba(99,102,241,.35)}
+.role-body{flex:1}
+/* 红色框：模块标题和描述调大 */
+.role-title{font-size:18px;font-weight:700;color:#1e1b4b;margin-bottom:5px;line-height:1.3}
+.role-desc{font-size:15px;color:#64748b;line-height:1.7;margin-bottom:8px}
+.role-tags{display:flex;flex-wrap:wrap;gap:6px}
+.role-tag{
+  background:rgba(99,102,241,.08);color:#4338ca;
+  font-size:12px;font-weight:600;padding:3px 11px;border-radius:20px;
+  border:1px solid rgba(99,102,241,.15);
+}
+
+/* 动效触发 */
+.cr-bento.is-visible .cr-eyebrow{animation:fadeUp .4s ease .1s both}
+.cr-bento.is-visible .cr-why-title{animation:fadeUp .45s ease .22s both}
+.cr-bento.is-visible .cr-stat:nth-child(1){animation:fadeUp .4s ease .3s both}
+.cr-bento.is-visible .cr-stat:nth-child(2){animation:fadeUp .4s ease .38s both}
+.cr-bento.is-visible .cr-stat:nth-child(3){animation:fadeUp .4s ease .46s both}
+.cr-bento.is-visible .cr-roles-label{animation:fadeUp .4s ease .18s both}
+.cr-bento.is-visible .cr-roles h2{animation:fadeUp .45s ease .28s both}
+.cr-bento.is-visible .cr-divider{animation:lineGrow .45s ease .48s both}
+.cr-bento.is-visible .role-item:nth-child(1){animation:fadeUp .4s ease .55s both}
+.cr-bento.is-visible .role-item:nth-child(2){animation:fadeUp .4s ease .65s both}
+.cr-bento.is-visible .role-item:nth-child(3){animation:fadeUp .4s ease .75s both}
+.cr-bento.is-visible .role-item:nth-child(4){animation:fadeUp .4s ease .85s both}
+.cr-bento.is-visible .pain-card:nth-child(1){animation:fadeUp .4s ease .36s both}
+.cr-bento.is-visible .pain-card:nth-child(2){animation:fadeUp .4s ease .44s both}
+.cr-bento.is-visible .pain-card:nth-child(3){animation:fadeUp .4s ease .52s both}
+.cr-bento.is-visible .pain-card:nth-child(4){animation:fadeUp .4s ease .6s both}
+
+/* 痛点卡片（左下第二行横向3列） */
+.cr-pain-grid{
+  grid-column:1;grid-row:2;
+  padding:36px 48px;
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.pain-card{
+  display:flex;flex-direction:column;gap:6px;
+  padding:20px 22px;border-radius:18px;
+  background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.7);
+  opacity:0;transition:.2s;
+}
+.pain-card:hover{background:rgba(255,255,255,.7);transform:translateY(-2px)}
+.cr-bento.is-visible .pain-card:nth-child(1){animation:fadeUp .4s ease .36s both}
+.cr-bento.is-visible .pain-card:nth-child(2){animation:fadeUp .4s ease .44s both}
+.cr-bento.is-visible .pain-card:nth-child(3){animation:fadeUp .4s ease .52s both}
+.cr-bento.is-visible .pain-card:nth-child(4){animation:fadeUp .4s ease .6s both}
+
+/* Flow横向 */
+/* ── Blueprint Light 第三页 ── */
+#s-flow{background:#f7f9fc;padding:80px 0 100px;position:relative;overflow:visible}
+#s-flow::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(99,102,241,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.06) 1px,transparent 1px);
+  background-size:24px 24px}
+.flow-sec{max-width:100%;padding:0 40px;position:relative;z-index:1}
+.flow-header{max-width:1600px;margin:0 auto 40px;padding:0 20px}
+.flow-header .sec-label{color:#6366f1}
+.flow-header .sec-title{color:#1e293b}
+.flow-hint{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #c7d2fe;color:#6366f1;font-size:12px;font-weight:600;padding:6px 14px;border-radius:20px}
+.flow-hint::before{content:'👆'}
+
+/* 横向滚动 */
+.bp-scroll{overflow-x:visible;overflow-y:visible;padding:30px 0 60px;scrollbar-width:none}
+.bp-scroll::-webkit-scrollbar{height:6px}
+.bp-scroll::-webkit-scrollbar-thumb{background:#c7d2fe;border-radius:3px}
+
+/* 主画布：横向flex */
+.bp-canvas{position:relative;display:flex;align-items:center;gap:0;min-width:max-content;padding:40px 60px}
+.bp-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* 大卡片 */
+.bp-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.05);position:relative;z-index:1;min-width:200px}
+.bp-card-title{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#6366f1;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid #e0e7ff;display:flex;align-items:center;gap:6px}
+.bp-card.amber{border-color:#fde68a;background:#fffbeb}
+.bp-card.amber .bp-card-title{color:#d97706;border-bottom-color:#fcd34d}
+
+/* 串行箭头（节点间） */
+.bp-seq-arrow{text-align:center;color:#94a3b8;font-size:16px;line-height:1;margin:4px 0;user-select:none}
+
+/* 小节点 */
+.bp-node{background:#fff;border:1px solid #e2e8f0;border-left:3px solid #6366f1;border-radius:8px;padding:9px 13px;font-size:15px;font-weight:600;color:#1e293b;transition:.2s;cursor:default;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.bp-node:hover{box-shadow:0 3px 10px rgba(99,102,241,.12);transform:translateY(-1px)}
+.bp-node.hi{border-left-color:#8b5cf6;background:linear-gradient(135deg,#faf5ff,#f3e8ff);border-color:#e9d5ff;cursor:pointer}
+.bp-node.hi:hover{box-shadow:0 4px 16px rgba(139,92,246,.25);transform:translateY(-2px)}
+.bp-node.success{border-left-color:#10b981;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#bbf7d0;color:#065f46}
+.bp-node-sm{font-size:15px;padding:7px 10px}
+
+/* 并行区（横向排列 + 标签） */
+.bp-parallel{position:relative;margin:8px 0}
+.bp-parallel-label{font-size:9px;font-weight:700;letter-spacing:1.5px;color:#94a3b8;text-transform:uppercase;margin-bottom:5px;display:flex;align-items:center;gap:4px}
+.bp-parallel-label::before,.bp-parallel-label::after{content:'';flex:1;height:1px;background:#e2e8f0}
+.bp-parallel-inner{display:flex;gap:8px}
+.bp-parallel-inner .bp-node{flex:1;margin:0;text-align:center}
+
+/* 串行区（垂直，带内部箭头） */
+.bp-serial{display:flex;flex-direction:column;gap:0;margin:8px 0}
+
+/* 子卡片（Agent区域） */
+.bp-subcard{background:rgba(99,102,241,.03);border:1px dashed #c7d2fe;border-radius:10px;padding:12px;margin-bottom:10px}
+.bp-subcard-title{font-size:9px;font-weight:700;color:#6366f1;letter-spacing:1px;margin-bottom:8px;text-transform:uppercase}
+
+/* 菱形判断节点 */
+.bp-diamond-box{display:flex;align-items:center;justify-content:center;width:130px;height:130px;position:relative;z-index:1;flex-shrink:0}
+.bp-diamond{width:90px;height:90px;background:linear-gradient(135deg,#fff7ed,#ffedd5);border:2px solid #fb923c;border-radius:6px;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(251,146,60,.2)}
+.bp-diamond-text{transform:rotate(-45deg);font-size:10px;font-weight:700;color:#9a3412;text-align:center;line-height:1.4;white-space:nowrap}
+
+/* 分支容器（两个卡片上下排列） */
+.bp-fork{display:flex;flex-direction:column;gap:20px;position:relative;z-index:1}
+
+/* 连接箭头间距 */
+.bp-gap{width:40px;flex-shrink:0;position:relative;z-index:1}
+
+/* 分支标签 badge */
+.bp-branch-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:10px;margin-bottom:8px}
+.bp-branch-badge.indigo{background:#ede9fe;color:#6d28d9}
+.bp-branch-badge.amber{background:#fef3c7;color:#d97706}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--surface);border-radius:20px;width:90%;max-width:820px;max-height:85vh;overflow-y:auto;padding:40px 44px;transform:translateY(20px);transition:transform .3s;box-shadow:0 24px 64px rgba(0,0,0,.2)}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.modal-title{font-size:20px;font-weight:700;color:var(--text)}
+.modal-close{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:none;cursor:pointer;font-size:16px;color:var(--text-2);display:flex;align-items:center;justify-content:center;transition:background .2s}
+.modal-close:hover{background:var(--bg)}
+.modal-placeholder{text-align:center;padding:60px 20px;color:var(--text-3);font-size:14px;border:2px dashed var(--border);border-radius:12px}
+.modal-placeholder p:first-child{font-size:32px;margin-bottom:12px}
+
+.cr-right.is-visible .cr-right-label{animation:fadeUp .5s ease .15s both}
+.cr-right.is-visible h2{animation:fadeUp .55s ease .3s both}
+.cr-right.is-visible .cr-underline{animation:lineGrow .5s ease .5s both}
+.cr-right.is-visible .role-item:nth-child(1){animation:fadeUp .45s ease .65s both}
+.cr-right.is-visible .role-item:nth-child(2){animation:fadeUp .45s ease .78s both}
+.cr-right.is-visible .role-item:nth-child(3){animation:fadeUp .45s ease .91s both}
+.cr-right.is-visible .role-item:nth-child(4){animation:fadeUp .45s ease 1.04s both}
+
+@media(max-width:1024px){
+  .hero-wrap,.cr-wrap{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">AI</div>
+  <div class="nav-divider"></div>
+  <div class="nav-dot active" data-label="项目概览" data-target="hero"></div>
+  <div class="nav-dot" data-label="背景职责" data-target="s-context"></div>
+  <div class="nav-dot" data-label="生产流程" data-target="s-flow"></div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <!-- 三个视频，命名 hero-video-1/2/3.mp4 -->
+  <video class="hero-video active" data-idx="0" playsinline loop preload="metadata"><source src="assets/hero-video-1.mp4" type="video/mp4"></video>
+  <video class="hero-video" data-idx="1" playsinline loop preload="metadata"><source src="assets/hero-video-2.mp4" type="video/mp4"></video>
+  <video class="hero-video" data-idx="2" playsinline loop preload="metadata"><source src="assets/hero-video-3.mp4" type="video/mp4"></video>
+  <!-- 左右箭头 -->
+  <button class="hero-arrow left" id="arrow-left">&#8249;</button>
+  <button class="hero-arrow right" id="arrow-right">&#8250;</button>
+  <!-- 进度条 -->
+  <div class="hero-progress" id="hero-progress">
+    <div class="hero-progress-track">
+      <div class="hero-progress-fill" id="hero-progress-fill"></div>
+    </div>
+  </div>
+  <!-- 指示点 -->
+  <div class="hero-dots">
+    <div class="hero-dot active"></div>
+    <div class="hero-dot"></div>
+    <div class="hero-dot"></div>
+  </div>
+  <!-- 播放按钮 -->
+  <button class="hero-play" id="play-btn" aria-label="播放视频">
+    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+  </button>
+  <!-- 左下文案 -->
+  <div class="hero-content" id="hero-content">
+    <div class="hero-tag">PROJECT 01 · 2023-03 — 至今</div>
+    <h1>AI 课件<br><span>自动化生成</span>系统</h1>
+    <p class="hero-sub">系统采用「主调度 Agent + 多垂直 Agent + 多模态生成引擎」分层架构，将传统人工课件制作流程全面自动化，支持两条并行生产路径。</p>
+    <div class="hero-metrics">
+      <div class="hm-item"><div class="hm-val">2周→1天</div><div class="hm-label">制作周期缩短</div></div>
+      <div class="hm-divider"></div>
+      <div class="hm-item"><div class="hm-val">2000+</div><div class="hm-label">课件套装</div></div>
+      <div class="hm-divider"></div>
+      <div class="hm-item"><div class="hm-val">70%</div><div class="hm-label">采纳率</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Context + Role -->
+<section id="s-context">
+  <div class="cr-bento" id="cr-bento">
+
+    <!-- 左侧：错落堆叠容器 -->
+    <div class="cr-left-stack">
+
+      <!-- 左上：标题卡片 -->
+      <div class="cr-hero glass">
+        <div class="cr-eyebrow">Why We Built This</div>
+        <div class="cr-why-title">课件生产，卡在哪里？<br><em>卡在人身上。</em></div>
+        <p class="cr-positioning">产品定位：通过 <strong>大模型 + 多模态 AIGC + 知识库</strong>技术，实现从「原始教材」到「可直接授课的完整课件」的端到端自动化生成</p>
+      </div>
+
+      <!-- 左下：数据 + 痛点 -->
+      <div class="cr-pain-grid glass">
+      <div class="cr-stats-row" style="grid-column:1/-1;display:flex;margin-bottom:16px;gap:0;padding-bottom:16px;border-bottom:1px solid rgba(99,102,241,.1)">
+        <div class="cr-stat"><div class="cs-val">2周</div><div class="cs-label">制作一套系列课件</div></div>
+        <div class="cr-stat"><div class="cs-val">∞</div><div class="cs-label">依赖资深教师经验</div></div>
+        <div class="cr-stat"><div class="cs-val">0×</div><div class="cs-label">无法规模化复制</div></div>
+      </div>
+      <div class="pain-card">
+        <strong>周期极长</strong>
+        <span>K12/幼教课件从立项到交付平均 2 周，迭代成本极高</span>
+      </div>
+      <div class="pain-card">
+        <strong>强人力依赖</strong>
+        <span>质量严重依赖资深教师个人经验，无法标准化交付</span>
+      </div>
+      <div class="pain-card">
+        <strong>无法规模化</strong>
+        <span>单点优质经验无法复制，业务扩张受限于人力瓶颈</span>
+      </div>
+      <div class="pain-card">
+        <strong>解法：端到端自动化</strong>
+        <span>大模型 + 多模态 AIGC + 知识库，从原始教材到可授课课件全自动生成</span>
+      </div>
+    </div><!-- /cr-pain-grid -->
+
+    </div><!-- /cr-left-stack -->
+
+    <!-- 右：我负责什么 -->
+    <div class="cr-roles glass">
+      <div class="cr-roles-label">My Contributions</div>
+      <h2>我负责哪些模块？</h2>
+      <div class="cr-divider"></div>
+      <div class="role-list">
+        <div class="role-item">
+          <div class="role-num">01</div>
+          <div class="role-body">
+            <div class="role-title">IP 风格化讲稿工作流设计</div>
+            <div class="role-mechanism">
+              <div class="role-mech-label">Core Mechanism</div>
+              <div class="role-mech-steps">
+                <span class="role-mech-step">文本分快处理</span>
+                <span class="role-mech-step">碎片化风格化特征</span>
+                <span class="role-mech-step">多重检测机制</span>
+                <span class="role-mech-step">知识红线保护</span>
+              </div>
+            </div>
+            <div class="role-desc">设计完整的讲稿风格化生产流程，核心是在保留知识红线的前提下实现 IP 风格迁移。通过结构化输入治理、三路包装策略分流和批量改写机制，让 AI 既有创意表达空间，又不破坏教学内容的准确性。</div>
+            <div class="role-tags"><span class="role-tag">Prompt 设计</span><span class="role-tag">工作流编排</span></div>
+          </div>
+        </div>
+        <div class="role-item">
+          <div class="role-num">02</div>
+          <div class="role-body">
+            <div class="role-title">批量表演方案设计与脚本生产</div>
+            <div class="role-mechanism">
+              <div class="role-mech-label">Core Mechanism</div>
+              <div class="role-mech-steps">
+                <span class="role-mech-step">按节奏切分颗粒</span>
+                <span class="role-mech-step">prev/next 上下文补全</span>
+                <span class="role-mech-step">5 种表演类型判断</span>
+                <span class="role-mech-step">入场 Hook & 出场 Bridge</span>
+                <span class="role-mech-step">TTS 脚本聚合</span>
+              </div>
+            </div>
+            <div class="role-desc">设计"总导演"式的表演方案生产流程，核心是创意判断与知识保真的拆解：AI 负责为每段内容选择最合适的表演类型，但不触动原文知识结构。通过 prev/next 上下文补全机制，解决批量生产中的衔接断裂问题。</div>
+            <div class="role-tags"><span class="role-tag">颗粒度设计</span><span class="role-tag">上下游打通</span></div>
+          </div>
+        </div>
+        <div class="role-item">
+          <div class="role-num">03</div>
+          <div class="role-body">
+            <div class="role-title">受众驱动的自适应课件生产线</div>
+            <div class="role-mechanism">
+              <div class="role-mech-label">Core Mechanism</div>
+              <div class="role-mech-steps">
+                <span class="role-mech-step">贯彻始终的风格化策略</span>
+                <span class="role-mech-step">动态提示词</span>
+                <span class="role-mech-step">动态风格分析</span>
+                <span class="role-mech-step">上下文保护机制</span>
+                <span class="role-mech-step">剪映草稿交付</span>
+              </div>
+            </div>
+            <div class="role-desc">设计从"受众画像"到"可交付视频草稿"的全链路生产流水线，核心亮点是两个动态机制：受众画像驱动分集规划与讲稿风格，脚本内容驱动视觉风格选择与镜头生成方式，让整条流水线随内容和受众自适应调整。</div>
+            <div class="role-tags"><span class="role-tag">动态 Prompt</span><span class="role-tag">生产线设计</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Flow -->
+<section id="s-flow">
+  <div class="flow-sec">
+    <div class="flow-header">
+      <div class="sec-label">Production Pipeline</div>
+      <h2 class="sec-title">是怎么实现的？</h2>
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="flow-hint">点击紫色高亮节点，查看我负责的详细子流程</div>
+        <button id="edit-toggle" style="padding:6px 16px;border-radius:20px;border:1.5px solid #6366f1;background:#fff;color:#6366f1;font-size:12px;font-weight:600;cursor:pointer;transition:.2s">编辑文字</button>
+      </div>
+    </div>
+
+    <div class="bp-scroll">
+      <div class="bp-canvas" id="bp-canvas">
+        <svg class="bp-svg" id="bp-svg">
+          <defs>
+            <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L0,8 L8,4 z" fill="#94a3b8"/></marker>
+            <marker id="arr-hi" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L0,8 L8,4 z" fill="#8b5cf6"/></marker>
+            <marker id="arr-am" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L0,8 L8,4 z" fill="#f59e0b"/></marker>
+          </defs>
+        </svg>
+
+        <!-- ①  输入 + 解析（串行） -->
+        <div id="c1" class="bp-card">
+          <div class="bp-card-title">⬛ INPUT</div>
+          <div class="bp-serial">
+            <div class="bp-node">课程需求输入</div>
+            <div class="bp-seq-arrow">↓</div>
+            <div class="bp-node">课程需求解析</div>
+          </div>
+        </div>
+
+        <div class="bp-gap" id="gap12"></div>
+
+        <!-- ② 路径选择菱形 -->
+        <div id="c2" class="bp-diamond-box">
+          <div class="bp-diamond"><div class="bp-diamond-text">生产路径<br>选择</div></div>
+        </div>
+
+        <div class="bp-gap" id="gap23"></div>
+
+        <!-- ③ AI专家 + 名师专家（并行分支） -->
+        <div class="bp-fork">
+
+          <!-- AI 专家模式 -->
+          <div id="c3" class="bp-card" style="width:380px">
+            <div class="bp-branch-badge indigo">◈ 路径 A</div>
+            <div class="bp-card-title">AI 专家模式</div>
+            <!-- 三种输入素材并行 -->
+            <div class="bp-parallel">
+              <div class="bp-parallel-label">parallel inputs</div>
+              <div class="bp-parallel-inner">
+                <div class="bp-node bp-node-sm" style="text-align:center">有参照<br>的教材</div>
+                <div class="bp-node bp-node-sm" style="text-align:center">导教材<br>书稿</div>
+                <div class="bp-node bp-node-sm" style="text-align:center">有生产方向<br>相关素材</div>
+              </div>
+            </div>
+            <!-- 串行主流程 -->
+            <div class="bp-serial">
+              <div class="bp-seq-arrow">↓</div>
+              <div class="bp-node">教材生成</div>
+              <div class="bp-seq-arrow">↓</div>
+              <div class="bp-node">教学大纲设计</div>
+              <div class="bp-seq-arrow">↓</div>
+              <div class="bp-node">系列微课拆解</div>
+              <div class="bp-seq-arrow">↓</div>
+              <div class="bp-node">设计学习目标清单</div>
+              <div class="bp-seq-arrow">↓</div>
+              <div class="bp-node">讲稿生成</div>
+              <div class="bp-seq-arrow">↓</div>
+              <div class="bp-node">可用素材匹配</div>
+            </div>
+          </div>
+
+          <!-- 名师专家模式 -->
+          <div id="c4" class="bp-card" style="width:380px">
+            <div class="bp-branch-badge indigo">◈ 路径 B</div>
+            <div class="bp-card-title">名师专家模式</div>
+            <!-- 三种输入素材并行 -->
+            <div class="bp-parallel">
+              <div class="bp-parallel-label">parallel inputs</div>
+              <div class="bp-parallel-inner">
+                <div class="bp-node bp-node-sm" style="text-align:center">提供<br>课程稿PPT</div>
+                <div class="bp-node bp-node-sm" style="text-align:center">提供教学<br>设计文件</div>
+                <div class="bp-node bp-node-sm" style="text-align:center">PPT课件<br>+备注讲稿</div>
+              </div>
+            </div>
+            <!-- 串行：汇聚到AI整理 -->
+            <div class="bp-serial">
+              <div class="bp-seq-arrow">↓</div>
+              <div class="bp-node">AI 材料整理</div>
+              <div class="bp-seq-arrow">↓</div>
+            </div>
+            <!-- 四路并行输出 -->
+            <div class="bp-parallel">
+              <div class="bp-parallel-label">parallel outputs</div>
+              <div class="bp-parallel-inner">
+                <div class="bp-node bp-node-sm" style="text-align:center">教学<br>大纲</div>
+                <div class="bp-node bp-node-sm" style="text-align:center">学习<br>目标</div>
+                <div class="bp-node bp-node-sm" style="text-align:center">讲稿</div>
+                <div class="bp-node bp-node-sm" style="text-align:center">教学<br>素材</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bp-gap" id="gap34"></div>
+
+        <!-- ④ 风格处理（汇聚后串行） -->
+        <div id="c5" class="bp-card">
+          <div class="bp-card-title">✦ STYLE</div>
+          <div class="bp-serial">
+            <div class="bp-node">风格分析</div>
+            <div class="bp-seq-arrow">↓</div>
+            <div class="bp-node hi" data-page="styled-script">风格化讲稿生成</div>
+          </div>
+        </div>
+
+        <div class="bp-gap" id="gap45"></div>
+
+        <!-- ⑤ 动画方式判断 -->
+        <div id="c6" class="bp-diamond-box">
+          <div class="bp-diamond"><div class="bp-diamond-text">动画课件<br>方式判断</div></div>
+        </div>
+
+        <div class="bp-gap" id="gap56"></div>
+
+        <!-- ⑥ 两条输出路径（并行分支） -->
+        <div class="bp-fork">
+
+          <!-- II 角色课件 -->
+          <div id="c7" class="bp-card amber" style="width:460px">
+            <div class="bp-branch-badge amber">▶ 路径 I</div>
+            <div class="bp-card-title">II 角色课件</div>
+
+            <!-- 表演素材Agent — 并行三子任务 -->
+            <div class="bp-subcard">
+              <div class="bp-subcard-title">表演素材生成 Agent（并行）</div>
+              <div class="bp-parallel">
+                <div class="bp-parallel-inner">
+                  <div class="bp-node bp-node-sm" style="text-align:center">角色集风格化<br>角色信息统计汇报</div>
+                  <div class="bp-node bp-node-sm" style="text-align:center">风格化<br>角色生成</div>
+                  <div class="bp-node bp-node-sm" style="text-align:center">素材风格化<br>建议词语生成</div>
+                </div>
+              </div>
+              <div class="bp-seq-arrow">↓ 汇聚</div>
+              <div class="bp-node bp-node-sm">角色动作生成</div>
+            </div>
+
+            <!-- 主流程串行 -->
+            <div class="bp-serial">
+              <div class="bp-node">教学方案拆解</div>
+              <div class="bp-seq-arrow">↓</div>
+              <div class="bp-node">单一讲解课时生成</div>
+              <div class="bp-seq-arrow">↓ 任务细分</div>
+            </div>
+            <!-- 细分后并行分析 -->
+            <div class="bp-parallel">
+              <div class="bp-parallel-label">parallel analysis</div>
+              <div class="bp-parallel-inner">
+                <div class="bp-node bp-node-sm" style="text-align:center">提取<br>知识点</div>
+                <div class="bp-node bp-node-sm" style="text-align:center">判断知识<br>点类型</div>
+                <div class="bp-node bp-node-sm" style="text-align:center">判断学生<br>理解难点</div>
+              </div>
+            </div>
+            <!-- 汇聚后串行输出 -->
+            <div class="bp-serial">
+              <div class="bp-seq-arrow">↓ 汇聚</div>
+              <div class="bp-node hi" data-page="granular-split">表演方案匹配</div>
+              <div class="bp-seq-arrow">↓</div>
+              <div class="bp-node hi" data-page="shot-design">表演生成</div>
+              <div class="bp-seq-arrow">↓</div>
+              <div class="bp-node success">✓ 智能纠课</div>
+            </div>
+          </div>
+
+          <!-- 故事演绎课件 -->
+          <div id="c8" class="bp-card amber" style="width:460px">
+            <div class="bp-branch-badge amber">▶ 路径 II</div>
+            <div class="bp-card-title">故事演绎课件</div>
+
+            <!-- 风格化准备：并行三个 -->
+            <div class="bp-parallel">
+              <div class="bp-parallel-label">parallel style prep</div>
+              <div class="bp-parallel-inner">
+                <div class="bp-node bp-node-sm" style="text-align:center">角色集<br>风格化汇报</div>
+                <div class="bp-node bp-node-sm" style="text-align:center">故事风格化<br>建议词语</div>
+                <div class="bp-node bp-node-sm" style="text-align:center">素材风格化<br>建议词语</div>
+              </div>
+            </div>
+
+            <!-- 串行主流程 -->
+            <div class="bp-serial">
+              <div class="bp-seq-arrow">↓</div>
+              <div class="bp-node">教学方案拆解</div>
+              <div class="bp-seq-arrow">↓</div>
+              <div class="bp-node">单一讲解课时生成</div>
+              <div class="bp-seq-arrow">↓ 任务细分</div>
+            </div>
+            <!-- 并行分析 -->
+            <div class="bp-parallel">
+              <div class="bp-parallel-label">parallel analysis</div>
+              <div class="bp-parallel-inner">
+                <div class="bp-node bp-node-sm" style="text-align:center">提取<br>知识点</div>
+                <div class="bp-node bp-node-sm" style="text-align:center">判断知识<br>点类型</div>
+                <div class="bp-node bp-node-sm" style="text-align:center">对应学生<br>理解难点</div>
+              </div>
+            </div>
+            <!-- 汇聚串行输出 -->
+            <div class="bp-serial">
+              <div class="bp-seq-arrow">↓ 汇聚</div>
+              <div class="bp-node hi" data-page="story-course">故事方案设计</div>
+              <div class="bp-seq-arrow">↓</div>
+              <div class="bp-node success">✓ 动态课件生成</div>
+            </div>
+          </div>
+
+        </div><!-- /bp-fork -->
+      </div><!-- /bp-canvas -->
+    </div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title"></div>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div id="modal-content">
+      <div class="modal-placeholder">
+        <p>📋</p>
+        <p>子流程图待上传</p>
+        <p style="font-size:12px;color:#cbd5e1;margin-top:6px">上传对应子流程图后此处将自动渲染</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Nav
+const dots=document.querySelectorAll('.nav-dot');
+dots.forEach(d=>d.addEventListener('click',()=>{
+  document.getElementById(d.dataset.target)?.scrollIntoView({behavior:'smooth'});
+}));
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      dots.forEach(d=>d.classList.remove('active'));
+      const dot=document.querySelector(`.nav-dot[data-target="${e.target.id}"]`);
+      if(dot)dot.classList.add('active');
+    }
+  });
+},{threshold:.4});
+['hero','s-context','s-flow'].forEach(id=>io.observe(document.getElementById(id)));
+
+// Hero video carousel
+const vids=document.querySelectorAll('.hero-video');
+const heroDots=document.querySelectorAll('.hero-dot');
+const playBtn=document.getElementById('play-btn');
+const heroContent=document.getElementById('hero-content');
+let cur=0;
+vids.forEach((v,i)=>{
+  v.addEventListener('loadedmetadata',()=>v.currentTime=0);
+  v.addEventListener('click',()=>{
+    if(!v.paused){v.pause();playBtn.classList.remove('hidden');heroContent.classList.remove('hidden')}
+  });
+});
+function showVid(idx){
+  vids[cur].classList.remove('active');vids[cur].pause();
+  heroDots[cur].classList.remove('active');
+  cur=idx;
+  vids[cur].classList.add('active');
+  heroDots[cur].classList.add('active');
+  playBtn.classList.remove('hidden');
+  heroContent.classList.remove('hidden');
+}
+document.getElementById('arrow-left').addEventListener('click',()=>showVid((cur-1+3)%3));
+document.getElementById('arrow-right').addEventListener('click',()=>showVid((cur+1)%3));
+heroDots.forEach((d,i)=>d.addEventListener('click',()=>showVid(i)));
+playBtn.addEventListener('click',()=>{
+  vids[cur].play();
+  playBtn.classList.add('hidden');
+  heroContent.classList.add('hidden');
+});
+
+// Progress bar
+const progressFill=document.getElementById('hero-progress-fill');
+const progressBar=document.getElementById('hero-progress');
+vids.forEach(v=>{
+  v.addEventListener('timeupdate',()=>{
+    if(v===vids[cur]&&v.duration)
+      progressFill.style.width=(v.currentTime/v.duration*100)+'%';
+  });
+});
+progressBar.addEventListener('click',e=>{
+  const v=vids[cur];
+  if(!v.duration)return;
+  const rect=progressBar.getBoundingClientRect();
+  v.currentTime=(e.clientX-rect.left)/rect.width*v.duration;
+});
+
+// Context入场动效 — IntersectionObserver触发
+const crBento=document.getElementById('cr-bento');
+const crObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('is-visible');
+      crObserver.unobserve(e.target);
+    }
+  });
+},{threshold:.1});
+if(crBento)crObserver.observe(crBento);
+
+// Modal
+const overlay=document.getElementById('modal-overlay');
+const modalTitle=document.getElementById('modal-title');
+const modalClose=document.getElementById('modal-close');
+function openModal(name){modalTitle.textContent=name;overlay.classList.add('open')}
+function closeModal(){overlay.classList.remove('open')}
+modalClose.addEventListener('click',closeModal);
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+document.querySelectorAll('.bp-node.hi[data-page]').forEach(n=>{
+  n.addEventListener('click',()=>{
+    if(editing)return;
+    window.open(`pages/${n.dataset.page}/index.html`,'_blank');
+  });
+});
+
+// SVG 连线
+function pts(el){
+  const canvas=document.getElementById('bp-canvas');
+  const cr=canvas.getBoundingClientRect();
+  const er=el.getBoundingClientRect();
+  const cx=er.left-cr.left+er.width/2, cy=er.top-cr.top+er.height/2;
+  return{
+    r:{x:er.left-cr.left+er.width,y:cy},
+    l:{x:er.left-cr.left,y:cy},
+    t:{x:cx,y:er.top-cr.top},
+    b:{x:cx,y:er.top-cr.top+er.height},
+    mid:{x:cx,y:cy}
+  };
+}
+function edge(svg,a,b,color='#94a3b8',marker='arr',dash=''){
+  const dx=(b.x-a.x)*0.5;
+  const d=`M${a.x},${a.y} C${a.x+dx},${a.y} ${b.x-dx},${b.y} ${b.x},${b.y}`;
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d',d);p.setAttribute('fill','none');
+  p.setAttribute('stroke',color);p.setAttribute('stroke-width','1.8');
+  p.setAttribute('marker-end',`url(#${marker})`);
+  if(dash)p.setAttribute('stroke-dasharray',dash);
+  svg.appendChild(p);
+}
+function drawLines(){
+  const svg=document.getElementById('bp-svg');
+  [...svg.querySelectorAll('path')].forEach(p=>p.remove());
+  const g=id=>document.getElementById(id);
+  if(!g('c1')||!g('c2'))return;
+  const p1=pts(g('c1')),p2=pts(g('c2')),p3=pts(g('c3')),p4=pts(g('c4'));
+  const p5=pts(g('c5')),p6=pts(g('c6')),p7=pts(g('c7')),p8=pts(g('c8'));
+
+  // 主流: c1 → c2
+  edge(svg,p1.r,p2.l);
+
+  // c2 分叉 → c3(上) 和 c4(下)
+  edge(svg,{x:p2.r.x,y:p2.mid.y},{x:p3.l.x,y:p3.mid.y},'#6366f1','arr-hi');
+  edge(svg,{x:p2.r.x,y:p2.mid.y},{x:p4.l.x,y:p4.mid.y},'#94a3b8','arr');
+
+  // c3 + c4 汇聚 → c5
+  edge(svg,p3.r,p5.l,'#8b5cf6','arr-hi');
+  edge(svg,p4.r,{x:p5.l.x,y:p5.l.y},'#94a3b8','arr');
+
+  // c5 → c6
+  edge(svg,p5.r,p6.l);
+
+  // c6 分叉 → c7(上) 和 c8(下)
+  edge(svg,{x:p6.r.x,y:p6.mid.y},{x:p7.l.x,y:p7.mid.y},'#f59e0b','arr-am');
+  edge(svg,{x:p6.r.x,y:p6.mid.y},{x:p8.l.x,y:p8.mid.y},'#f59e0b','arr-am');
+}
+window.addEventListener('load',()=>setTimeout(drawLines,200));
+window.addEventListener('resize',drawLines);
+
+// Edit mode with localStorage persistence
+const editBtn=document.getElementById('edit-toggle');
+let editing=false;
+const EDIT_KEY='bp-edits';
+
+// 加载保存的内容
+const saved=JSON.parse(localStorage.getItem(EDIT_KEY)||'{}');
+document.querySelectorAll('.bp-node,.bp-card-title,.bp-diamond-text').forEach(n=>{
+  const key=n.dataset.editId||(n.dataset.editId=btoa(encodeURIComponent(n.textContent.trim())).slice(0,20));
+  if(saved[key])n.textContent=saved[key];
+});
+
+editBtn.addEventListener('click',()=>{
+  editing=!editing;
+  const nodes=document.querySelectorAll('.bp-node,.bp-card-title,.bp-diamond-text');
+  if(!editing){
+    // 保存到 localStorage
+    const data=JSON.parse(localStorage.getItem(EDIT_KEY)||'{}');
+    nodes.forEach(n=>{if(n.dataset.editId)data[n.dataset.editId]=n.textContent});
+    localStorage.setItem(EDIT_KEY,JSON.stringify(data));
+  }
+  nodes.forEach(n=>{
+    n.contentEditable=editing;
+    n.style.outline=editing?'1.5px dashed #6366f1':'';
+    n.style.cursor=editing?'text':'';
+  });
+  editBtn.textContent=editing?'完成编辑':'编辑文字';
+  editBtn.style.background=editing?'#6366f1':'#fff';
+  editBtn.style.color=editing?'#fff':'#6366f1';
+});
+
+// Page snap on scrollend (fires once after trackpad inertia completes)
+const snapPages=['hero','s-context','s-flow'].map(id=>document.getElementById(id));
+document.addEventListener('scrollend',()=>{
+  const vy=window.scrollY;
+  let closest=snapPages[0],minDist=Infinity;
+  snapPages.forEach(p=>{
+    const dist=Math.abs(p.offsetTop-vy);
+    if(dist<minDist){minDist=dist;closest=p;}
+  });
+  // only snap if within 40% of viewport height from snap point
+  if(minDist<window.innerHeight*0.4)
+    window.scrollTo({top:closest.offsetTop,behavior:'smooth'});
+});
+</script>
+</body>
+</html>

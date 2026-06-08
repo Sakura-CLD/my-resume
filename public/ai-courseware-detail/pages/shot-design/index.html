@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分镜拆解及单分镜生成</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:#f5f6fa;color:#1e293b}
+/* Hero */
+.hero{height:100vh;display:grid;grid-template-columns:1fr 3fr;gap:48px;align-items:center;padding:0 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(99,102,241,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.05) 1px,transparent 1px);background-size:32px 32px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.25);color:#6366f1;font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;width:fit-content}
+.tag::before{content:'';width:6px;height:6px;border-radius:50%;background:#34d399;animation:p 2s infinite}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-size:36px;font-weight:800;line-height:1.25;margin-bottom:14px}
+h1 em{color:#6366f1;font-style:normal}
+.desc{font-size:13px;color:#475569;line-height:1.85;margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:#fff;border:1px solid #e2e8f0;color:#475569;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px}
+.chip.hi{background:#ede9fe;border-color:#c4b5fd;color:#6d28d9}
+.vw{position:relative;border-radius:16px;overflow:hidden;background:#e8edf5;border:1.5px solid #dde3ee;box-shadow:0 12px 40px rgba(99,102,241,.1)}
+.vw::before{content:'';display:block;padding-top:56.25%}
+.vp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.vi{width:56px;height:56px;border-radius:50%;background:#e0e7ff;border:2px solid #a5b4fc;display:flex;align-items:center;justify-content:center}
+.vi svg{width:20px;height:20px;fill:#6366f1;margin-left:3px}
+/* Flow */
+.flow{width:100vw;height:100vh;background:#f0f4ff;display:flex;flex-direction:column;overflow:hidden}
+.fh{padding:20px 40px 10px;flex-shrink:0}
+.fl{font-size:10px;font-weight:700;letter-spacing:3px;color:#6366f1;text-transform:uppercase;margin-bottom:4px}
+.ft{font-size:22px;font-weight:800;margin-bottom:3px}
+.fs{font-size:11px;color:#64748b}
+.fw{flex:1;padding:6px 20px 16px;overflow:hidden}
+.fw svg{width:100%;height:100%;display:block}
+.tt{position:fixed;display:none;background:#1e293b;color:#f1f5f9;font-size:11px;line-height:1.6;padding:10px 13px;border-radius:9px;width:240px;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none}
+.tt strong{color:#a5f3fc;display:block;margin-bottom:3px}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div style="position:relative;z-index:1">
+    <div class="tag">真实阶段 4 · 素材生成</div>
+    <h1>分镜拆解及<em>单分镜生成</em></h1>
+    <p class="desc">把脚本变成镜头级任务，按角色一致性和动作复杂度选择素材路线。同一集里不同镜头走不同生成策略，不套模板。</p>
+    <div class="chips">
+      <span class="chip hi">镜头级拆解</span>
+      <span class="chip hi">is_ip × method 四路路由</span>
+      <span class="chip">image_prompt 风格注入</span>
+      <span class="chip">豆包 TTS 并行</span>
+      <span class="chip">变量聚合器</span>
+    </div>
+  </div>
+  <div class="vw" style="position:relative;z-index:1">
+    <div class="vp">
+      <div class="vi"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <span style="font-size:13px;color:#94a3b8">演示视频</span>
+    </div>
+  </div>
+</section>
+
+<div class="flow">
+  <div class="fh">
+    <div class="fl">SHOT DESIGN · TTS DURATION · MATERIAL ROUTING</div>
+    <div class="ft">分镜拆解及单分镜生成</div>
+    <div class="fs">分镜拆解 → 提示词构建 → 遍历每个 shot（TTS 并行）→ is_ip 判断 → method 判断 → 四路素材生成 → 变量聚合 → 剪映草稿</div>
+  </div>
+  <div class="fw">
+    <svg viewBox="0 0 1440 530" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <marker id="a0" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="#94a3b8"/></marker>
+      <marker id="av" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="#8b5cf6"/></marker>
+      <marker id="ab" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="#3b82f6"/></marker>
+      <marker id="ag" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="#10b981"/></marker>
+    </defs>
+    <style>
+      text{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+      .Nb{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.5;rx:10;ry:10;cursor:pointer}
+      .Nv{fill:#faf5ff;stroke:#c4b5fd;stroke-width:1.5;rx:10;ry:10;cursor:pointer}
+      .Na{fill:#fffbeb;stroke:#fcd34d;stroke-width:1.5;rx:10;ry:10;cursor:pointer}
+      .Ng{fill:#f0fdf4;stroke:#6ee7b7;stroke-width:1.5;rx:10;ry:10;cursor:pointer}
+      .Dm{fill:#fffbeb;stroke:#f59e0b;stroke-width:2.5;cursor:pointer}
+      .Lb{fill:#1e40af;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:middle}
+      .Lv{fill:#6d28d9;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:middle}
+      .La{fill:#92400e;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:middle}
+      .Lg{fill:#065f46;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:middle}
+      .S{fill:#94a3b8;font-size:9.5px;text-anchor:middle;dominant-baseline:middle;font-family:monospace}
+      .ea{fill:none;stroke:#94a3b8;stroke-width:1.8;marker-end:url(#a0)}
+      .ev{fill:none;stroke:#8b5cf6;stroke-width:1.8;marker-end:url(#av)}
+      .eb{fill:none;stroke:#3b82f6;stroke-width:1.8;marker-end:url(#ab)}
+      .eg{fill:none;stroke:#10b981;stroke-width:1.8;marker-end:url(#ag)}
+      g[data-k]:hover rect,g[data-k]:hover polygon{filter:brightness(.95)}
+    </style>
+
+    <!-- ══ 阶段4 大背景 ══ -->
+    <rect fill="rgba(219,234,254,.35)" stroke="#93c5fd" stroke-width="1.5" rx="14" x="10" y="6" width="1040" height="518"/>
+    <text font-size="9" font-weight="700" fill="#6366f1" letter-spacing="2" x="24" y="22">真实阶段 4</text>
+    <text font-size="14" font-weight="800" fill="#1e3a8a" x="86" y="23">分镜拆解及单分镜生成</text>
+    <text font-size="8" fill="#94a3b8" letter-spacing="1.5" x="24" y="36">SHOT DESIGN + TTS DURATION + MATERIAL ROUTING</text>
+
+    <!-- ══ 阶段5 大背景 ══ -->
+    <rect fill="rgba(209,250,229,.35)" stroke="#6ee7b7" stroke-width="1.5" rx="14" x="1062" y="6" width="370" height="518"/>
+    <text font-size="9" font-weight="700" fill="#059669" letter-spacing="2" x="1076" y="22">真实阶段 5</text>
+    <text font-size="14" font-weight="800" fill="#065f46" x="1136" y="23">聚合、剪映与交付</text>
+    <text font-size="8" fill="#94a3b8" letter-spacing="1.5" x="1076" y="36">FINAL ASSEMBLY + CAPCUT DRAFT</text>
+
+    <!-- ══════════════ 阶段4 主流程 ══════════════ -->
+    <!-- 主干中心 X=420 -->
+
+    <!-- ROW1: 分镜拆解(左) + 标题内容提取(右) 并排 -->
+    <g data-k="split"><rect class="Nb" x="240" y="48" width="170" height="46"/>
+    <text class="Lb" x="325" y="65">分镜拆解</text>
+    <text class="S" x="325" y="82">连续故事拆解镜头表</text></g>
+
+    <g data-k="extract"><rect class="Nb" x="440" y="48" width="170" height="46"/>
+    <text class="Lb" x="525" y="65">标题内容提取</text>
+    <text class="S" x="525" y="82">抽取标题镜头内容</text></g>
+
+    <!-- 两者向下汇聚到 X=420 -->
+    <line class="ea" x1="325" y1="94" x2="325" y2="110"/>
+    <path class="ea" d="M325,110 H420 V120" fill="none"/>
+    <line class="ea" x1="525" y1="94" x2="525" y2="110"/>
+    <path d="M525,110 H420" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+
+    <!-- ROW2: 素材生成策略与提示词构建（宽节点） -->
+    <g data-k="prompt"><rect class="Nv" x="168" y="120" width="504" height="56"/>
+    <text class="Lv" x="420" y="140">素材生成策略与提示词构建</text>
+    <text class="S" x="420" y="160">输出 prompts：shot_id / text_content / is_ip / method / image_prompt / start_img / end_img / video_prompt</text></g>
+
+    <line class="ea" x1="420" y1="176" x2="420" y2="192"/>
+
+    <!-- ROW3: 代码执行9 -->
+    <g data-k="code9"><rect class="Nb" x="330" y="192" width="180" height="46"/>
+    <text class="Lb" x="420" y="209">代码执行 9</text>
+    <text class="S" x="420" y="226">提取 prompts 数据用于遍历</text></g>
+
+    <line class="ea" x1="420" y1="238" x2="420" y2="254"/>
+
+    <!-- ROW4: 遍历每个shot -->
+    <g data-k="loop"><rect class="Nb" x="330" y="254" width="180" height="46"/>
+    <text class="Lb" x="420" y="271">遍历每个 shot</text>
+    <text class="S" x="420" y="288">结构化信息提取镜头字段</text></g>
+
+    <!-- 向下到分叉 -->
+    <line x1="420" y1="300" x2="420" y2="316" stroke="#94a3b8" stroke-width="1.8" fill="none"/>
+    <!-- 横向分叉 -->
+    <line x1="290" y1="316" x2="550" y2="316" stroke="#94a3b8" stroke-width="1.8" fill="none"/>
+    <line class="ea" x1="290" y1="316" x2="290" y2="330"/>
+    <line class="ea" x1="550" y1="316" x2="550" y2="330"/>
+
+    <!-- ROW5: TTS合成(左) + 时长计算(右) 并排 -->
+    <g data-k="tts"><rect class="Na" x="196" y="330" width="188" height="46"/>
+    <text class="La" x="290" y="347">TTS 合成</text>
+    <text class="S" x="290" y="363">text_content → audio_url</text></g>
+
+    <g data-k="dur"><rect class="Na" x="456" y="330" width="188" height="46"/>
+    <text class="La" x="550" y="347">时长计算</text>
+    <text class="S" x="550" y="363">duration → video 参数</text></g>
+
+    <!-- TTS + 时长 向下汇聚到 is_ip -->
+    <line class="ea" x1="290" y1="376" x2="290" y2="396"/>
+    <path class="ea" d="M290,396 H420 V404" fill="none"/>
+    <line class="ea" x1="550" y1="376" x2="550" y2="396"/>
+    <path d="M550,396 H420" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+
+    <!-- ROW6: is_ip 菱形（中心 420,440） -->
+    <g data-k="isip">
+      <polygon class="Dm" points="420,404 490,444 420,484 350,444"/>
+      <text class="La" x="420" y="438" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#92400e">is_ip?</text>
+      <text class="S" x="420" y="458">是否含 IP 考虑</text>
+    </g>
+
+    <!-- TRUE 左 → IP路径 -->
+    <path class="ev" d="M350,444 H230 V492" fill="none"/>
+    <text font-size="10" font-weight="700" fill="#8b5cf6" text-anchor="middle" x="282" y="436">TRUE</text>
+
+    <!-- TRUE 右 → 非IP路径 -->
+    <path class="eb" d="M490,444 H680 V492" fill="none"/>
+    <text font-size="10" font-weight="700" fill="#3b82f6" text-anchor="middle" x="592" y="436">TRUE</text>
+
+    <!-- ROW7: 4个终点节点横排 -->
+    <!-- IP + 图生视频 -->
+    <g data-k="ip-vid"><rect class="Nv" x="116" y="492" width="168" height="44"/>
+    <text class="Lv" x="200" y="508">IP + 图生视频</text>
+    <text class="S" x="200" y="524">带 IP 形象约束生成</text></g>
+
+    <!-- IP + 首尾帧 -->
+    <line class="ev" x1="284" y1="514" x2="306" y2="514"/>
+    <g data-k="ip-frame"><rect class="Nv" x="306" y="492" width="168" height="44"/>
+    <text class="Lv" x="390" y="508">IP + 首尾帧</text>
+    <text class="S" x="390" y="524">首尾帧保持形象</text></g>
+
+    <!-- 非IP + 图生视频 -->
+    <g data-k="noip-vid"><rect class="Nb" x="540" y="492" width="188" height="44"/>
+    <text class="Lb" x="634" y="508">非 IP + 图生视频</text>
+    <text class="S" x="634" y="524">文/图生图 → URL → 即时</text></g>
+
+    <!-- 非IP + 首尾帧 -->
+    <line class="eb" x1="728" y1="514" x2="748" y2="514"/>
+    <g data-k="noip-frame"><rect class="Nb" x="748" y="492" width="188" height="44"/>
+    <text class="Lb" x="842" y="508">非 IP + 首尾帧</text>
+    <text class="S" x="842" y="524">首尾帧 → URL → 即时</text></g>
+
+    <!-- 时长计算 → 阶段5 -->
+    <path class="eg" d="M644,353 H1062" fill="none"/>
+
+    <!-- ══════════════ 阶段5 ══════════════ -->
+    <!-- 代码执行13 -->
+    <g data-k="code13"><rect class="Ng" x="1076" y="48" width="342" height="46"/>
+    <text class="Lg" x="1247" y="65">代码执行 13</text>
+    <text class="S" x="1247" y="81">video_url + audio_url + caption</text></g>
+    <line class="eg" x1="1247" y1="94" x2="1247" y2="110"/>
+
+    <!-- CapCut数据组装 -->
+    <g data-k="capcut"><rect class="Ng" x="1076" y="110" width="342" height="54"/>
+    <text class="Lg" x="1247" y="130">CapCut 数据组装</text>
+    <text class="S" x="1247" y="148">video_infos / audio_infos / caption_infos 组装</text></g>
+    <line class="eg" x1="1247" y1="164" x2="1247" y2="180"/>
+
+    <!-- 创建视频草稿 -->
+    <g data-k="draft"><rect class="Ng" x="1076" y="180" width="342" height="46"/>
+    <text class="Lg" x="1247" y="197">创建视频草稿</text>
+    <text class="S" x="1247" y="213">create_draft</text></g>
+    <line class="eg" x1="1247" y1="226" x2="1247" y2="242"/>
+
+    <!-- 批量添加轨道 -->
+    <g data-k="tracks"><rect class="Ng" x="1076" y="242" width="342" height="46"/>
+    <text class="Lg" x="1247" y="259">批量添加轨道</text>
+    <text class="S" x="1247" y="275">add_videos → add_audios / add_captions</text></g>
+
+    <!-- 向下分叉到 BGM + 最终输出 -->
+    <line x1="1247" y1="288" x2="1247" y2="304" stroke="#10b981" stroke-width="1.8" fill="none"/>
+    <line x1="1120" y1="304" x2="1374" y2="304" stroke="#10b981" stroke-width="1.8" fill="none"/>
+    <line class="eg" x1="1120" y1="304" x2="1120" y2="320"/>
+    <line class="eg" x1="1374" y1="304" x2="1374" y2="320"/>
+
+    <!-- BGM -->
+    <g data-k="bgm"><rect class="Ng" x="1076" y="320" width="176" height="64"/>
+    <text class="Lg" x="1164" y="340">BGM</text>
+    <text class="S" x="1164" y="358">LLMs → LLM$</text>
+    <text class="S" x="1164" y="371">Suno → BGM</text></g>
+
+    <!-- 最终输出 -->
+    <g data-k="final"><rect class="Ng" x="1266" y="320" width="176" height="64"/>
+    <text class="Lg" x="1354" y="340">最终输出</text>
+    <text class="S" x="1354" y="358">结束节点 output</text>
+    <text class="S" x="1354" y="371">draft_url</text></g>
+
+    </svg>
+  </div>
+</div>
+
+<div class="tt" id="tt"></div>
+<script>
+const T={
+  split:'<strong>分镜拆解</strong>读取 full_script，按情节切分为带序号的 shot 列表，每个 shot 含台词文本、镜头描述和情绪标签。',
+  extract:'<strong>标题内容提取</strong>从分镜列表抽取每个 shot 的标题和核心内容。',
+  prompt:'<strong>提示词构建</strong>注入风格词、IP 设定和构图约束，为每个 shot 生成 image_prompt，标记 is_ip 和 method。',
+  code9:'<strong>代码执行 9</strong>将所有 shot prompts 写入数据库，供遍历节点按 shot_id 读取。',
+  loop:'<strong>遍历每个 shot</strong>逐镜头进入处理子流程，并行触发 TTS 合成和 is_ip 判断。',
+  tts:'<strong>TTS 合成</strong>将 text_content 发送豆包 TTS，返回 audio_url，与画面在剪映轨道对齐。',
+  dur:'<strong>时长计算</strong>读取音频 duration，换算视频时长参数，确保画面与口播同步。',
+  isip:'<strong>is_ip 判断</strong>TRUE左 → IP 路径（角色一致性）；TRUE右 → 非 IP 路径（文生图）。',
+  'ip-vid':'<strong>IP + 图生视频</strong>以 IP 角色图像为参考帧生成连续动态视频，适合角色动作镜头。',
+  'ip-frame':'<strong>IP + 首尾帧</strong>生成保留 IP 特征的首帧和尾帧，模型插值，成本低。',
+  'noip-vid':'<strong>非 IP + 图生视频</strong>直接文生图再图生视频，适合场景、背景等无角色镜头。',
+  'noip-frame':'<strong>非 IP + 首尾帧</strong>生成两张无 IP 关键帧后插值，成本最低，适合转场画面。',
+  code13:'<strong>代码执行 13</strong>组装每个 shot 的 video_id、audio_url、caption。',
+  capcut:'<strong>CapCut 数据组装</strong>合并所有 shot 的 video/audio/caption 为完整草稿 JSON。',
+  draft:'<strong>创建视频草稿</strong>调用 create_draft，生成可在剪映打开的工程文件。',
+  tracks:'<strong>批量添加轨道</strong>添加视频、音频、字幕轨道。',
+  bgm:'<strong>BGM</strong>通过 Suno 生成背景音乐并混入草稿。',
+  final:'<strong>最终输出</strong>输出 draft_url，完成从脚本到可编辑草稿的全链路交付。'
+};
+const tt=document.getElementById('tt');
+document.querySelectorAll('[data-k]').forEach(g=>{
+  const k=g.dataset.k;if(!T[k])return;
+  g.addEventListener('mouseenter',e=>{tt.innerHTML=T[k];tt.style.display='block';tt.style.left=Math.min(e.clientX+14,window.innerWidth-255)+'px';tt.style.top=Math.max(e.clientY-72,8)+'px';});
+  g.addEventListener('mousemove',e=>{tt.style.left=Math.min(e.clientX+14,window.innerWidth-255)+'px';tt.style.top=Math.max(e.clientY-72,8)+'px';});
+  g.addEventListener('mouseleave',()=>tt.style.display='none');
+});
+</script>
+</body>
+</html>

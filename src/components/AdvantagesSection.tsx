@@ -34,7 +34,7 @@ export function AdvantagesSection() {
                 <div className="shrink-0 w-8 h-8 rounded-full bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-sm">
                   {idx + 1}
                 </div>
-                <div className="text-sm md:text-base leading-relaxed">
+                <div className="text-base md:text-lg leading-relaxed">
                   {(() => {
                     const sep = adv.indexOf(' — ');
                     if (sep === -1) return <span className="text-slate-600">{adv}</span>;
@@ -70,10 +70,10 @@ export function AdvantagesSection() {
                     <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-shadow">
                       <div className="flex flex-col mb-1">
                         <span className="font-black text-slate-900">{exp.company}</span>
-                        <span className="text-sm font-bold text-indigo-600 uppercase tracking-wider">{exp.role}</span>
-                        <span className="text-xs text-slate-400 mt-1">{exp.time}</span>
+                        <span className="text-base font-bold text-indigo-600 uppercase tracking-wider">{exp.role}</span>
+                        <span className="text-sm text-slate-400 mt-1">{exp.time}</span>
                       </div>
-                      <p className="text-sm text-slate-600 mt-2">{exp.desc}</p>
+                      <p className="text-base text-slate-600 mt-2">{exp.desc}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -100,8 +100,8 @@ export function AdvantagesSection() {
                     <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-shadow">
                       <div className="flex flex-col">
                         <span className="font-black text-slate-900">{edu.school}</span>
-                        <span className="text-sm text-slate-600">{edu.major}</span>
-                        <span className="text-xs text-slate-400 mt-1">{edu.time}</span>
+                        <span className="text-base text-slate-600">{edu.major}</span>
+                        <span className="text-sm text-slate-400 mt-1">{edu.time}</span>
                       </div>
                     </div>
                   </motion.div>

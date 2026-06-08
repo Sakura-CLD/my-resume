@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2480" height="1260" viewBox="0 0 2480 1260">
+  <rect x="0" y="0" width="2480" height="1260" fill="#f4f7fb"/>
+
+  <text x="78" y="68" font-family="Noto Sans SC, Arial, sans-serif" font-size="34" font-weight="800" fill="#17295a">AI生产线：表演方案分析及设计工作流</text>
+  <text x="78" y="106" font-family="Noto Sans SC, Arial, sans-serif" font-size="17" fill="#566781">基于导出 YAML 重绘：输入治理 → 辅助画像 → 原文切分 → 策略决策 → 条件改写 → 聚合交付</text>
+
+  <rect x="78" y="136" width="2324" height="58" rx="4" fill="#ffffff" stroke="#bcd7ff"/>
+  <text x="112" y="171" font-family="Noto Sans SC, Arial, sans-serif" font-size="18" font-weight="800" fill="#1763ff">总逻辑</text>
+  <text x="206" y="171" font-family="Noto Sans SC, Arial, sans-serif" font-size="18" font-weight="600" fill="#24324b">先保证原文不被切分和决策阶段改写，再用策略路由判断哪些片段需要表演化，最后输出设计表与 TTS 脚本。</text>
+
+  <!-- Module 1 -->
+  <rect x="64" y="258" width="296" height="660" rx="5" fill="#fffdfb" stroke="#ff9b4a" stroke-width="1.4"/>
+  <rect x="92" y="284" width="106" height="28" rx="14" fill="#fff1e4"/>
+  <text x="116" y="304" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" font-weight="800" fill="#ff6b00">模块 1</text>
+  <text x="92" y="348" font-family="Noto Sans SC, Arial, sans-serif" font-size="24" font-weight="800" fill="#a63a10">输入治理与辅助画像</text>
+  <line x1="92" y1="378" x2="330" y2="378" stroke="#ffad70"/>
+  <text x="92" y="405" font-family="Noto Sans SC, Arial, sans-serif" font-size="13" fill="#ff6b00">INPUT CONTROL</text>
+
+  <rect x="98" y="442" width="226" height="64" rx="5" fill="#f8fbff" stroke="#a7b8d0"/>
+  <text x="126" y="468" font-family="Noto Sans SC, Arial, sans-serif" font-size="16" font-weight="800" fill="#1f2b45">开始：输入参数</text>
+  <text x="126" y="491" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#3d4c63">raw_transcript / artist / 课时名称</text>
+  <line x1="211" y1="506" x2="211" y2="548" stroke="#8797ad" stroke-width="2"/>
+  <polygon points="211,562 203,548 219,548" fill="#8797ad"/>
+
+  <rect x="98" y="570" width="226" height="72" rx="5" fill="#fff7ef" stroke="#ff7f24"/>
+  <text x="126" y="598" font-family="Noto Sans SC, Arial, sans-serif" font-size="16" font-weight="800" fill="#a63a10">主人翁画像分析</text>
+  <text x="126" y="623" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#a63a10">姓名、性格、人生底色、语言风格</text>
+  <line x1="211" y1="642" x2="211" y2="684" stroke="#8797ad" stroke-width="2"/>
+  <polygon points="211,698 203,684 219,684" fill="#8797ad"/>
+
+  <rect x="98" y="704" width="226" height="72" rx="5" fill="#fff7ef" stroke="#ff7f24"/>
+  <text x="126" y="732" font-family="Noto Sans SC, Arial, sans-serif" font-size="16" font-weight="800" fill="#a63a10">生卒年与年龄计算</text>
+  <text x="126" y="757" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#a63a10">提取 birth/death → age/time_range</text>
+  <polyline points="98,806 80,806 80,860 131,860" fill="none" stroke="#333b49" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <polygon points="142,860 130,853 130,867" fill="#333b49"/>
+  <text x="86" y="845" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#ff6b00">失败兜底待补</text>
+  <rect x="142" y="839" width="140" height="34" rx="17" fill="#f8fbff" stroke="#8797ad"/>
+  <text x="188" y="861" font-family="Noto Sans SC, Arial, sans-serif" font-size="13" fill="#1f2b45">辅助输出</text>
+
+  <!-- Connector 1 -->
+  <line x1="360" y1="588" x2="420" y2="588" stroke="#637084" stroke-width="4"/>
+  <polygon points="438,588 418,576 418,600" fill="#637084"/>
+
+  <!-- Module 2 -->
+  <rect x="438" y="258" width="332" height="660" rx="5" fill="#ffffff" stroke="#6aa8ff" stroke-width="1.4"/>
+  <rect x="466" y="284" width="106" height="28" rx="14" fill="#dceaff"/>
+  <text x="490" y="304" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" font-weight="800" fill="#1763ff">模块 2</text>
+  <text x="466" y="348" font-family="Noto Sans SC, Arial, sans-serif" font-size="24" font-weight="800" fill="#1754d6">原文保真切分</text>
+  <line x1="466" y1="378" x2="740" y2="378" stroke="#a7c8ff"/>
+  <text x="466" y="405" font-family="Noto Sans SC, Arial, sans-serif" font-size="13" fill="#1763ff">ZERO MODIFICATION</text>
+
+  <rect x="484" y="452" width="238" height="74" rx="5" fill="#f2f7ff" stroke="#2d7dff"/>
+  <text x="524" y="482" font-family="Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="800" fill="#1754d6">表演片段切分</text>
+  <text x="524" y="507" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#1754d6">视觉 / 画作 / 时空 / 逻辑 / 情感</text>
+  <line x1="603" y1="526" x2="603" y2="580" stroke="#8797ad" stroke-width="2"/>
+  <polygon points="603,594 595,580 611,580" fill="#8797ad"/>
+
+  <rect x="484" y="600" width="238" height="74" rx="5" fill="#f2f7ff" stroke="#2d7dff"/>
+  <text x="524" y="630" font-family="Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="800" fill="#1754d6">格式提取</text>
+  <text x="524" y="655" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#1754d6">解析 JSON，得到 segments</text>
+
+  <rect x="484" y="744" width="238" height="76" rx="5" fill="#f8fbff" stroke="#a7b8d0" stroke-dasharray="5 5"/>
+  <text x="524" y="774" font-family="Noto Sans SC, Arial, sans-serif" font-size="16" font-weight="800" fill="#1f2b45">完整性校验意识</text>
+  <text x="524" y="799" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#3d4c63">所有 content 拼接应等于原稿</text>
+
+  <!-- Connector 2 -->
+  <line x1="770" y1="588" x2="832" y2="588" stroke="#637084" stroke-width="4"/>
+  <polygon points="850,588 830,576 830,600" fill="#637084"/>
+
+  <!-- Module 3 -->
+  <rect x="850" y="258" width="334" height="660" rx="5" fill="#ffffff" stroke="#9b6cff" stroke-width="1.4"/>
+  <rect x="878" y="284" width="106" height="28" rx="14" fill="#ece5ff"/>
+  <text x="902" y="304" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" font-weight="800" fill="#7a35ff">模块 3</text>
+  <text x="878" y="348" font-family="Noto Sans SC, Arial, sans-serif" font-size="24" font-weight="800" fill="#6a27d9">导演策略决策</text>
+  <line x1="878" y1="378" x2="1154" y2="378" stroke="#c8b6ff"/>
+  <text x="878" y="405" font-family="Noto Sans SC, Arial, sans-serif" font-size="13" fill="#7a35ff">STRATEGY ROUTING</text>
+
+  <rect x="888" y="448" width="258" height="74" rx="5" fill="#fbf8ff" stroke="#8a35ff"/>
+  <text x="928" y="478" font-family="Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="800" fill="#5e20c2">确定表演方案类型</text>
+  <text x="928" y="503" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#5e20c2">A / C / D / E / F / G + reasoning</text>
+  <line x1="1017" y1="522" x2="1017" y2="568" stroke="#8797ad" stroke-width="2"/>
+  <polygon points="1017,582 1009,568 1025,568" fill="#8797ad"/>
+
+  <rect x="888" y="588" width="258" height="84" rx="5" fill="#fbf8ff" stroke="#8a35ff"/>
+  <text x="928" y="618" font-family="Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="800" fill="#5e20c2">策略矩阵</text>
+  <text x="928" y="644" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#5e20c2">A/C/E 改写；D/F/G 保留</text>
+  <text x="928" y="664" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#5e20c2">B 在代码兜底集合中需统一口径</text>
+  <line x1="1017" y1="672" x2="1017" y2="718" stroke="#8797ad" stroke-width="2"/>
+  <polygon points="1017,732 1009,718 1025,718" fill="#8797ad"/>
+
+  <rect x="888" y="738" width="258" height="74" rx="5" fill="#fbf8ff" stroke="#8a35ff"/>
+  <text x="928" y="768" font-family="Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="800" fill="#5e20c2">数据对齐与滑窗</text>
+  <text x="928" y="793" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#5e20c2">按 id 合并 + prev/next context</text>
+
+  <!-- Connector 3 -->
+  <line x1="1184" y1="588" x2="1246" y2="588" stroke="#637084" stroke-width="4"/>
+  <polygon points="1264,588 1244,576 1244,600" fill="#637084"/>
+
+  <!-- Module 4 -->
+  <rect x="1264" y="230" width="392" height="716" rx="5" fill="#ffffff" stroke="#1ea7ff" stroke-width="1.4"/>
+  <rect x="1292" y="256" width="106" height="28" rx="14" fill="#dff3ff"/>
+  <text x="1316" y="276" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" font-weight="800" fill="#008de0">模块 4</text>
+  <text x="1292" y="320" font-family="Noto Sans SC, Arial, sans-serif" font-size="24" font-weight="800" fill="#006cae">条件分支与逐段执行</text>
+  <line x1="1292" y1="350" x2="1626" y2="350" stroke="#9edfff"/>
+  <text x="1292" y="377" font-family="Noto Sans SC, Arial, sans-serif" font-size="13" fill="#008de0">ITERATION + BRANCH</text>
+
+  <rect x="1330" y="418" width="260" height="56" rx="5" fill="#eef9ff" stroke="#00a6ff"/>
+  <text x="1418" y="453" font-family="Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="800" fill="#006cae">遍历逐段处理</text>
+  <line x1="1460" y1="474" x2="1460" y2="512" stroke="#8797ad" stroke-width="2"/>
+  <polygon points="1460,526 1452,512 1468,512" fill="#8797ad"/>
+
+  <polygon points="1460,532 1562,592 1460,652 1358,592" fill="#ffffff" stroke="#00a6ff" stroke-width="1.4"/>
+  <text x="1410" y="588" font-family="Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="800" fill="#006cae">是否需要改写</text>
+  <text x="1418" y="612" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#006cae">is_rewrite</text>
+
+  <polyline points="1358,592 1308,592 1308,720 1340,720" fill="none" stroke="#00a6ff" stroke-width="2"/>
+  <polygon points="1354,720 1340,712 1340,728" fill="#00a6ff"/>
+  <text x="1276" y="574" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#006cae">TRUE</text>
+
+  <polyline points="1562,592 1614,592 1614,720 1582,720" fill="none" stroke="#8ea0b8" stroke-width="2"/>
+  <polygon points="1568,720 1582,712 1582,728" fill="#8ea0b8"/>
+  <text x="1604" y="574" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#4b5c75">FALSE</text>
+
+  <rect x="1340" y="690" width="224" height="76" rx="5" fill="#eef9ff" stroke="#00a6ff"/>
+  <text x="1372" y="720" font-family="Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="800" fill="#006cae">语料改编</text>
+  <text x="1372" y="746" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#006cae">A/C/E：对话、故事、独白脚本</text>
+
+  <rect x="1340" y="810" width="224" height="76" rx="5" fill="#f8fbff" stroke="#8ea0b8"/>
+  <text x="1372" y="840" font-family="Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="800" fill="#1f2b45">不改编整理</text>
+  <text x="1372" y="866" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#3d4c63">D/F/G：保留原文，清理 TTS</text>
+
+  <line x1="1452" y1="766" x2="1452" y2="802" stroke="#8797ad" stroke-width="2"/>
+  <polygon points="1452,816 1444,802 1460,802" fill="#8797ad"/>
+  <line x1="1452" y1="886" x2="1452" y2="918" stroke="#8797ad" stroke-width="2"/>
+  <polygon points="1452,932 1444,918 1460,918" fill="#8797ad"/>
+
+  <!-- Connector 4 -->
+  <line x1="1656" y1="588" x2="1718" y2="588" stroke="#637084" stroke-width="4"/>
+  <polygon points="1736,588 1716,576 1716,600" fill="#637084"/>
+
+  <!-- Module 5 -->
+  <rect x="1736" y="258" width="336" height="660" rx="5" fill="#ffffff" stroke="#00b88a" stroke-width="1.4"/>
+  <rect x="1764" y="284" width="106" height="28" rx="14" fill="#cdf8ec"/>
+  <text x="1788" y="304" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" font-weight="800" fill="#00866c">模块 5</text>
+  <text x="1764" y="348" font-family="Noto Sans SC, Arial, sans-serif" font-size="24" font-weight="800" fill="#00785f">批量聚合输出</text>
+  <line x1="1764" y1="378" x2="2042" y2="378" stroke="#6de0c1"/>
+  <text x="1764" y="405" font-family="Noto Sans SC, Arial, sans-serif" font-size="13" fill="#00866c">AGGREGATION</text>
+
+  <rect x="1780" y="454" width="246" height="72" rx="5" fill="#edfff9" stroke="#00b88a"/>
+  <text x="1816" y="484" font-family="Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="800" fill="#00785f">变量聚合器</text>
+  <text x="1816" y="509" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#00785f">统一改写 / 保留分支结果</text>
+  <line x1="1903" y1="526" x2="1903" y2="574" stroke="#8797ad" stroke-width="2"/>
+  <polygon points="1903,588 1895,574 1911,574" fill="#8797ad"/>
+
+  <rect x="1780" y="594" width="246" height="72" rx="5" fill="#edfff9" stroke="#00b88a"/>
+  <text x="1816" y="624" font-family="Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="800" fill="#00785f">遍历内数据整合</text>
+  <text x="1816" y="649" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#00785f">id / type / original / optimized</text>
+  <line x1="1903" y1="666" x2="1903" y2="714" stroke="#8797ad" stroke-width="2"/>
+  <polygon points="1903,728 1895,714 1911,714" fill="#8797ad"/>
+
+  <rect x="1780" y="734" width="246" height="72" rx="5" fill="#edfff9" stroke="#00b88a"/>
+  <text x="1816" y="764" font-family="Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="800" fill="#00785f">数据聚合输出</text>
+  <text x="1816" y="789" font-family="Noto Sans SC, Arial, sans-serif" font-size="12" fill="#00785f">设计表 + age/time_range + TTS</text>
+
+  <!-- Connector 5 -->
+  <line x1="2072" y1="588" x2="2134" y2="588" stroke="#637084" stroke-width="4"/>
+  <polygon points="2152,588 2132,576 2132,600" fill="#637084"/>
+
+  <!-- Module 6 -->
+  <rect x="2152" y="258" width="264" height="660" rx="5" fill="#ffffff" stroke="#ff6172" stroke-width="1.4"/>
+  <rect x="2180" y="284" width="106" height="28" rx="14" fill="#ffe0e4"/>
+  <text x="2204" y="304" font-family="Noto Sans SC, Arial, sans-serif" font-size="14" font-weight="800" fill="#d21f37">模块 6</text>
+  <text x="2180" y="348" font-family="Noto Sans SC, Arial, sans-serif" font-size="24" font-weight="800" fill="#b81d2e">质量与交付</text>
+  <line x1="2180" y1="378" x2="2386" y2="378" stroke="#ffa6af"/>
+  <text x="2180" y="405" font-family="Noto Sans SC, Arial, sans-serif" font-size="13" fill="#d21f37">QUALITY</text>
+
+  <rect x="2190" y="448" width="196" height="58" rx="5" fill="#fff4f5" stroke="#ff4d61"/>
+  <text x="2224" y="484" font-family="Noto Sans SC, Arial, sans-serif" font-size="16" font-weight="800" fill="#b81d2e">原文逐字匹配</text>
+  <line x1="2288" y1="506" x2="2288" y2="552" stroke="#8797ad" stroke-width="2"/>
+  <polygon points="2288,566 2280,552 2296,552" fill="#8797ad"/>
+
+  <rect x="2190" y="572" width="196" height="58" rx="5" fill="#fff4f5" stroke="#ff4d61"/>
+  <text x="2212" y="608" font-family="Noto Sans SC, Arial, sans-serif" font-size="16" font-weight="800" fill="#b81d2e">策略限额与隔离</text>
+  <line x1="2288" y1="630" x2="2288" y2="676" stroke="#8797ad" stroke-width="2"/>
+  <polygon points="2288,690 2280,676 2296,676" fill="#8797ad"/>
+
+  <rect x="2190" y="696" width="196" height="58" rx="5" fill="#fff4f5" stroke="#ff4d61"/>
+  <text x="2224" y="732" font-family="Noto Sans SC, Arial, sans-serif" font-size="16" font-weight="800" fill="#b81d2e">风险兜底建议</text>
+  <line x1="2288" y1="754" x2="2288" y2="800" stroke="#8797ad" stroke-width="2"/>
+  <polygon points="2288,814 2280,800 2296,800" fill="#8797ad"/>
+
+  <rect x="2190" y="820" width="196" height="58" rx="5" fill="#fff4f5" stroke="#ff4d61"/>
+  <text x="2239" y="856" font-family="Noto Sans SC, Arial, sans-serif" font-size="16" font-weight="800" fill="#b81d2e">最终交付</text>
+
+  <rect x="78" y="1020" width="2324" height="76" rx="4" fill="#ffffff" stroke="#d2dbe8"/>
+  <text x="112" y="1056" font-family="Noto Sans SC, Arial, sans-serif" font-size="17" font-weight="800" fill="#24324b">读图方式</text>
+  <text x="210" y="1056" font-family="Noto Sans SC, Arial, sans-serif" font-size="15" fill="#566781">从左到右看主链路：输入与画像支撑切分，策略决策决定改写或保留，迭代处理后聚合输出。</text>
+  <text x="210" y="1084" font-family="Noto Sans SC, Arial, sans-serif" font-size="15" fill="#566781">颜色含义：橙色是输入与辅助画像，蓝色是原文保真，紫色是策略判断，青色是分支执行，绿色是聚合输出，红色是质量交付。</text>
+</svg>

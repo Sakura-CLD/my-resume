@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分镜拆解及单分镜生成流程图</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:#0f1419;color:#e4e7eb;overflow:hidden}
+.container{width:100vw;height:100vh;display:flex;flex-direction:column;padding:32px}
+.header{margin-bottom:24px}
+.title{font-size:32px;font-weight:800;background:linear-gradient(135deg,#a78bfa,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.subtitle{font-size:14px;color:#9ca3af;font-weight:500}
+.flow{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;overflow:auto}
+.module{background:linear-gradient(135deg,#1e293b,#0f172a);border:2px solid #334155;border-radius:16px;padding:20px;display:flex;flex-direction:column;position:relative}
+.module::before{content:'';position:absolute;top:-2px;left:-2px;right:-2px;bottom:-2px;border-radius:16px;background:linear-gradient(135deg,transparent,rgba(139,92,246,.2));pointer-events:none}
+.m-header{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid}
+.m1 .m-header{color:#a78bfa;border-color:#a78bfa}
+.m2 .m-header{color:#60a5fa;border-color:#60a5fa}
+.m3 .m-header{color:#c084fc;border-color:#c084fc}
+.m4 .m-header{color:#34d399;border-color:#34d399}
+.m5 .m-header{color:#fbbf24;border-color:#fbbf24}
+.node{background:rgba(255,255,255,.05);border-left:3px solid;border-radius:8px;padding:12px;margin-bottom:10px;font-size:13px;font-weight:600;line-height:1.4;position:relative;cursor:help;transition:all .2s}
+.node:hover{background:rgba(255,255,255,.1);transform:translateX(2px)}
+.node-sub{font-size:10px;font-weight:400;opacity:.7;margin-top:4px;font-family:monospace;color:#94a3b8}
+.n-violet{border-color:#a78bfa}
+.n-blue{border-color:#60a5fa}
+.n-amber{border-color:#fbbf24}
+.n-green{border-color:#34d399}
+.arrow{text-align:center;color:#64748b;font-size:16px;margin:6px 0;user-select:none}
+.parallel{display:flex;gap:8px;margin-bottom:10px}
+.parallel .node{flex:1;margin:0;text-align:center;font-size:11px;padding:8px;border-left:none;border-top:3px solid}
+.diamond{width:64px;height:64px;background:rgba(251,191,36,.1);border:2px solid #fbbf24;transform:rotate(45deg);margin:12px auto;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.diamond span{transform:rotate(-45deg);font-size:11px;font-weight:700;color:#fbbf24}
+.diamond-note{display:flex;justify-content:space-between;font-size:10px;color:#64748b;margin:-8px auto 10px;width:140px}
+.subcard{border:1px dashed rgba(139,92,246,.4);border-radius:10px;padding:12px;margin-bottom:10px;background:rgba(139,92,246,.05)}
+.subcard-title{font-size:9px;font-weight:700;color:#a78bfa;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.tooltip{display:none;position:absolute;left:105%;top:0;width:260px;background:#1e293b;border:1px solid #475569;border-radius:10px;padding:14px;font-size:11px;line-height:1.6;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.tooltip::before{content:'';position:absolute;right:100%;top:16px;border:8px solid transparent;border-right-color:#475569}
+.tooltip strong{color:#a5f3fc;display:block;margin-bottom:6px;font-size:12px}
+.node:hover .tooltip{display:block}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="title">分镜拆解及单分镜生成流程</div>
+    <div class="subtitle">SHOT DESIGN + TTS DURATION + MATERIAL ROUTING · 镜头级策略路由与素材生成</div>
+  </div>
+
+  <div class="flow">
+    <!-- 模块1：分镜拆解 -->
+    <div class="module m1">
+      <div class="m-header">模块 1 · 分镜拆解</div>
+      <div class="node n-violet">
+        分镜拆解
+        <div class="node-sub">full_script → shot列表</div>
+        <div class="tooltip"><strong>分镜拆解</strong>读取完整课程脚本，按情节切分为镜头级任务列表，每个shot含台词、描述、情绪标签。</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node n-blue">
+        标题内容提取
+        <div class="node-sub">title / content</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node n-violet">
+        素材生成策略与提示词构建
+        <div class="node-sub">shot_id / is_ip / method<br>image_prompt / video_prompt</div>
+        <div class="tooltip"><strong>提示词构建</strong>注入风格词、IP设定、构图约束，生成每个shot的image_prompt，并标记is_ip（角色一致性）和method（生成策略）。</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node n-blue">
+        代码执行 9
+        <div class="node-sub">遍历prompts数据库</div>
+      </div>
+    </div>
+
+    <!-- 模块2：循环体 -->
+    <div class="module m2">
+      <div class="m-header">模块 2 · per-shot循环</div>
+      <div class="node n-blue">
+        遍历每个 shot
+        <div class="node-sub">逐镜头处理</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="parallel">
+        <div class="node n-amber" style="border-top-color:#fbbf24">
+          TTS合成
+          <div class="node-sub">text→audio_url</div>
+          <div class="tooltip"><strong>TTS合成</strong>将文本发送TTS引擎，生成口播音频，返回audio_url。</div>
+        </div>
+        <div class="node n-amber" style="border-top-color:#fbbf24">
+          时长计算
+          <div class="node-sub">duration→video参数</div>
+          <div class="tooltip"><strong>时长计算</strong>根据音频时长换算视频帧数和时长参数，确保画面口播同步。</div>
+        </div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="diamond"><span>is_ip?</span></div>
+      <div class="diamond-note"><span>FALSE</span><span>TRUE</span></div>
+    </div>
+
+    <!-- 模块3a：IP路径 -->
+    <div class="module m3">
+      <div class="m-header">模块 3a · IP分支</div>
+      <div class="subcard">
+        <div class="subcard-title">is_ip = TRUE</div>
+        <div class="diamond" style="width:56px;height:56px;margin:8px auto"><span style="font-size:9px">method</span></div>
+        <div class="node n-violet">
+          IP + 图生视频
+          <div class="node-sub">fixed_img2vid</div>
+          <div class="tooltip"><strong>IP+图生视频</strong>使用IP角色图像作参考帧，生成连续动态视频。适合角色动作表演镜头。</div>
+        </div>
+        <div class="arrow" style="font-size:12px">↓</div>
+        <div class="node n-violet">
+          IP + 首尾帧
+          <div class="node-sub">first_last_frame</div>
+          <div class="tooltip"><strong>IP+首尾帧</strong>生成起始帧和结束帧后插值。适合静态展示类镜头，成本更低。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模块3b：零IP路径 -->
+    <div class="module m2">
+      <div class="m-header">模块 3b · 零IP分支</div>
+      <div class="subcard" style="border-color:rgba(96,165,250,.4);background:rgba(96,165,250,.05)">
+        <div class="subcard-title" style="color:#60a5fa">is_ip = FALSE</div>
+        <div class="diamond" style="width:56px;height:56px;margin:8px auto"><span style="font-size:9px">method</span></div>
+        <div class="node n-blue">
+          零IP + 图生视频
+          <div class="node-sub">fixed_img2vid</div>
+          <div class="tooltip"><strong>零IP+图生视频</strong>不使用角色IP，直接文生图再图生视频。适合场景素材。</div>
+        </div>
+        <div class="arrow" style="font-size:12px">↓</div>
+        <div class="node n-blue">
+          零IP + 首尾帧
+          <div class="node-sub">first_last_frame</div>
+          <div class="tooltip"><strong>零IP+首尾帧</strong>生成两张无IP关键帧后插值。成本更低，适合转场画面。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模块4：汇聚 -->
+    <div class="module m4">
+      <div class="m-header">模块 4 · 变量聚合</div>
+      <div class="arrow" style="color:#34d399">↑ 四路汇聚</div>
+      <div class="node n-green">
+        变量聚合器
+        <div class="node-sub">shot_id / video_url<br>audio_url / duration<br>caption / start_img / end_img</div>
+        <div class="tooltip"><strong>变量聚合器</strong>收集四条分支输出，封装为下游可用数据结构。</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="subcard" style="border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.05)">
+        <div class="subcard-title" style="color:#34d399">下游流向</div>
+        <div class="node n-green" style="font-size:11px;padding:8px">
+          代码执行 13
+          <div class="node-sub">video_id / audio_url / caption</div>
+        </div>
+        <div class="arrow" style="font-size:12px">↓</div>
+        <div class="node n-green" style="font-size:11px;padding:8px">
+          CapCut 数据组装
+          <div class="node-sub">组装剪映草稿结构</div>
+        </div>
+        <div class="arrow" style="font-size:12px;color:#34d399">↓ 剪映草稿</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

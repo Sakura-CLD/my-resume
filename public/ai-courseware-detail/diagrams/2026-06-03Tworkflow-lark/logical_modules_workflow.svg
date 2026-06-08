@@ -1,0 +1,325 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1840" viewBox="0 0 2600 1840">
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}
+      .title{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:38px;font-weight:700;fill:#10245b}
+      .sub{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;fill:#41526f}
+      .logic{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;font-weight:700;fill:#11285f}
+      .mTitle{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:24px;font-weight:700}
+      .mLabel{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:13px;font-weight:700;fill:#fff}
+      .nodeTitle{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:15px;font-weight:700;fill:#1e2a3a}
+      .txt{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:12.5px;fill:#42526a}
+      .tiny{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:11px;fill:#667085}
+      .note{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:12px;fill:#7a3413}
+      .arrow{stroke:#667085;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      .thin{stroke:#8b96a8;stroke-width:1.8;fill:none;marker-end:url(#arrow)}
+      .dash{stroke:#ff7a1a;stroke-width:1.8;fill:none;stroke-dasharray:8 7;marker-end:url(#arrowOrange)}
+      .dashGray{stroke:#98a2b3;stroke-width:1.8;fill:none;stroke-dasharray:7 7;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#667085"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#ff7a1a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="2600" height="1840"/>
+  <text class="title" x="72" y="72">畅销书 AI 微课生产工作流：按真实逻辑拆成 9 个模块</text>
+  <text class="sub" x="74" y="108">模块数来自工作流职责边界：题材/受众 → 分集规划 → 微课颗粒 → 单集配置 → 分镜提示词 → 语音时长 → 视觉素材分支 → 镜头聚合 → 剪映交付。</text>
+
+  <rect x="72" y="138" width="2456" height="66" rx="8" fill="#ffffff" stroke="#b8cdf8"/>
+  <text class="logic" x="102" y="177">读图总线</text>
+  <text class="logic" x="202" y="177">上游把一本书拆成 fenjicelue；下游把每个 fenjicelue / full_script 变成分镜、音频、视频素材和剪映草稿。角色自定义是风格/IP资产支线，服务于单集生产。</text>
+
+  <!-- Module 1 -->
+  <rect x="72" y="250" width="720" height="360" rx="10" fill="#fffdfb" stroke="#ff6b1a" stroke-width="2.2"/>
+  <rect x="104" y="278" width="110" height="28" rx="14" fill="#ff6b1a"/>
+  <text class="mLabel" x="128" y="297">模块 1</text>
+  <text class="mTitle" x="104" y="344" fill="#b8320a">题材输入与受众策略</text>
+  <line x1="104" y1="370" x2="760" y2="370" stroke="#ffb18a"/>
+
+  <rect x="142" y="408" width="188" height="60" rx="6" fill="#f8fbff" stroke="#a8b8d0"/>
+  <text class="nodeTitle" x="184" y="432">开始输入</text>
+  <text class="tiny" x="164" y="452">书名 / 作者 / 平台 / 时长</text>
+
+  <rect x="108" y="512" width="190" height="70" rx="6" fill="#fff4ed" stroke="#ff6b1a"/>
+  <text class="nodeTitle" x="150" y="538">受众与场景分析</text>
+  <text class="txt" x="130" y="560">身份标签、痛点、场景</text>
+  <text class="txt" x="130" y="578">爆款逻辑、内容策略</text>
+
+  <rect x="346" y="512" width="178" height="70" rx="6" fill="#fff4ed" stroke="#ff6b1a"/>
+  <text class="nodeTitle" x="390" y="538">标题知识库</text>
+  <text class="txt" x="376" y="560">query = platform</text>
+  <text class="txt" x="376" y="578">补齐平台表达</text>
+
+  <rect x="572" y="512" width="178" height="70" rx="6" fill="#fff4ed" stroke="#ff6b1a"/>
+  <text class="nodeTitle" x="608" y="538">动态提示词</text>
+  <text class="txt" x="592" y="560">按受众画像生成</text>
+  <text class="txt" x="592" y="578">分集规划规则</text>
+
+  <path class="thin" d="M236 468 V500"/>
+  <path class="thin" d="M298 547 H346"/>
+  <path class="thin" d="M524 547 H572"/>
+  <text class="note" x="576" y="492">不是直接写脚本，先确定讲给谁看</text>
+
+  <!-- Module 2 -->
+  <rect x="920" y="250" width="720" height="360" rx="10" fill="#fbfdff" stroke="#1f7aff" stroke-width="2.2"/>
+  <rect x="952" y="278" width="110" height="28" rx="14" fill="#1f7aff"/>
+  <text class="mLabel" x="976" y="297">模块 2</text>
+  <text class="mTitle" x="952" y="344" fill="#0057d9">书籍分级与系列微课规划</text>
+  <line x1="952" y1="370" x2="1608" y2="370" stroke="#aac7ff"/>
+
+  <rect x="1000" y="420" width="250" height="82" rx="6" fill="#eef6ff" stroke="#1f7aff"/>
+  <text class="nodeTitle" x="1048" y="446">获取信息及分级策略分析</text>
+  <text class="txt" x="1028" y="468">输出 plan_overview + episodes</text>
+  <text class="txt" x="1028" y="488">集数、标题、时长、内容范围</text>
+
+  <rect x="1320" y="420" width="250" height="82" rx="6" fill="#eef6ff" stroke="#1f7aff"/>
+  <text class="nodeTitle" x="1382" y="446">episodes 结构</text>
+  <text class="txt" x="1348" y="468">episode_id / title / style_mode</text>
+  <text class="txt" x="1348" y="488">planning_logic / core_plot_points</text>
+
+  <rect x="1142" y="532" width="290" height="56" rx="6" fill="#fff8e6" stroke="#d49b00"/>
+  <text class="nodeTitle" x="1220" y="556">核心输出</text>
+  <text class="tiny" x="1188" y="576">可生产的系列微课颗粒</text>
+
+  <path class="thin" d="M1250 461 H1320"/>
+  <path class="thin" d="M1445 502 C1445 526, 1288 510, 1288 532"/>
+  <path class="arrow" d="M750 547 C820 547, 820 432, 920 432"/>
+
+  <!-- Module 3 -->
+  <rect x="1788" y="250" width="740" height="360" rx="10" fill="#fffdf6" stroke="#d49b00" stroke-width="2.2"/>
+  <rect x="1820" y="278" width="110" height="28" rx="14" fill="#d49b00"/>
+  <text class="mLabel" x="1844" y="297">模块 3</text>
+  <text class="mTitle" x="1820" y="344" fill="#9a6a00">微课颗粒交接与分集语料</text>
+  <line x1="1820" y1="370" x2="2490" y2="370" stroke="#e7c567"/>
+
+  <rect x="1860" y="420" width="190" height="70" rx="6" fill="#ffffff" stroke="#d49b00"/>
+  <text class="nodeTitle" x="1912" y="446">遍历 episodes</text>
+  <text class="txt" x="1892" y="468">逐集进入处理</text>
+
+  <rect x="2100" y="420" width="190" height="70" rx="6" fill="#ffffff" stroke="#d49b00"/>
+  <text class="nodeTitle" x="2154" y="446">数据提取</text>
+  <text class="txt" x="2130" y="468">把情节点列表转字符串</text>
+  <text class="txt" x="2130" y="486">保证下游稳定读取</text>
+
+  <rect x="2340" y="420" width="150" height="70" rx="6" fill="#ffffff" stroke="#d49b00"/>
+  <text class="nodeTitle" x="2372" y="446">分集脚本</text>
+  <text class="txt" x="2360" y="468">口播 / 时间</text>
+  <text class="txt" x="2360" y="486">视觉 / 动作</text>
+
+  <rect x="2080" y="532" width="310" height="56" rx="6" fill="#fff8e6" stroke="#d49b00"/>
+  <text class="nodeTitle" x="2144" y="556">结束输出 fenjicelue</text>
+  <text class="tiny" x="2116" y="576">作为第二个工作流 full_script 的来源</text>
+
+  <path class="thin" d="M2050 455 H2100"/>
+  <path class="thin" d="M2290 455 H2340"/>
+  <path class="thin" d="M2415 490 C2415 528, 2235 510, 2235 532"/>
+  <path class="arrow" d="M1432 560 C1560 560, 1640 455, 1788 455"/>
+
+  <!-- Module 4 -->
+  <rect x="72" y="710" width="720" height="420" rx="10" fill="#fffdfd" stroke="#8b4cff" stroke-width="2.2"/>
+  <rect x="104" y="738" width="110" height="28" rx="14" fill="#8b4cff"/>
+  <text class="mLabel" x="128" y="757">模块 4</text>
+  <text class="mTitle" x="104" y="804" fill="#6425d6">单集输入、风格与 IP 资产</text>
+  <line x1="104" y1="830" x2="760" y2="830" stroke="#ceb6ff"/>
+
+  <rect x="126" y="870" width="230" height="64" rx="6" fill="#f5f0ff" stroke="#8b4cff"/>
+  <text class="nodeTitle" x="174" y="896">单集生产输入</text>
+  <text class="txt" x="150" y="916">full_script / style / IP / IPxingxiang</text>
+
+  <rect x="126" y="974" width="154" height="74" rx="6" fill="#ffffff" stroke="#b79cff"/>
+  <text class="nodeTitle" x="172" y="1000">风格选型</text>
+  <text class="txt" x="150" y="1022">selected_style_id</text>
+  <text class="txt" x="150" y="1040">style_name</text>
+
+  <rect x="324" y="974" width="154" height="74" rx="6" fill="#ffffff" stroke="#b79cff"/>
+  <text class="nodeTitle" x="370" y="1000">知识检索</text>
+  <text class="txt" x="348" y="1022">按风格 ID</text>
+  <text class="txt" x="348" y="1040">取提示词库</text>
+
+  <rect x="522" y="974" width="210" height="74" rx="6" fill="#f5f0ff" stroke="#8b4cff"/>
+  <text class="nodeTitle" x="590" y="1000">风格获得</text>
+  <text class="txt" x="546" y="1022">positive / negative prompts</text>
+  <text class="txt" x="546" y="1040">visual_guide 注入下游</text>
+
+  <rect x="324" y="1074" width="286" height="52" rx="6" fill="#f7f9ff" stroke="#b8c2d6" stroke-dasharray="7 6"/>
+  <text class="nodeTitle" x="404" y="1098">角色自定义支线</text>
+  <text class="tiny" x="386" y="1116">生成可复用 IP 形象</text>
+
+  <path class="thin" d="M241 934 V974"/>
+  <path class="thin" d="M280 1011 H324"/>
+  <path class="thin" d="M478 1011 H522"/>
+  <path class="dashGray" d="M468 1074 V1048"/>
+  <path class="arrow" d="M2235 588 C2235 650, 240 650, 240 870"/>
+
+  <!-- Module 5 -->
+  <rect x="920" y="710" width="720" height="420" rx="10" fill="#f8fcff" stroke="#0095ff" stroke-width="2.2"/>
+  <rect x="952" y="738" width="110" height="28" rx="14" fill="#0095ff"/>
+  <text class="mLabel" x="976" y="757">模块 5</text>
+  <text class="mTitle" x="952" y="804" fill="#0072c6">分镜拆解与素材提示词构建</text>
+  <line x1="952" y1="830" x2="1608" y2="830" stroke="#9edbff"/>
+
+  <rect x="982" y="880" width="190" height="66" rx="6" fill="#eaf7ff" stroke="#0095ff"/>
+  <text class="nodeTitle" x="1034" y="906">分镜拆解</text>
+  <text class="txt" x="1006" y="928">完整单集脚本 → 镜头表</text>
+
+  <rect x="1230" y="880" width="190" height="66" rx="6" fill="#eaf7ff" stroke="#0095ff"/>
+  <text class="nodeTitle" x="1278" y="906">标题内容提取</text>
+  <text class="txt" x="1260" y="928">识别标题镜头内容</text>
+
+  <rect x="1014" y="984" width="374" height="80" rx="6" fill="#eaf7ff" stroke="#0095ff"/>
+  <text class="nodeTitle" x="1118" y="1010">素材生成策略与提示词构建</text>
+  <text class="txt" x="1044" y="1032">输出 prompts：shot_id / text_content / is_ip / method</text>
+  <text class="txt" x="1044" y="1050">image_prompt / start_img / end_img / video_prompt</text>
+
+  <rect x="1438" y="984" width="156" height="80" rx="6" fill="#ffffff" stroke="#79caff"/>
+  <text class="nodeTitle" x="1476" y="1010">代码执行 9</text>
+  <text class="txt" x="1460" y="1032">抽出 prompts</text>
+  <text class="txt" x="1460" y="1050">数组供遍历</text>
+
+  <path class="thin" d="M1172 913 H1230"/>
+  <path class="thin" d="M1325 946 C1325 980, 1202 956, 1202 984"/>
+  <path class="thin" d="M1388 1024 H1438"/>
+  <path class="arrow" d="M732 1011 C812 1011, 840 913, 920 913"/>
+
+  <!-- Module 6 -->
+  <rect x="1788" y="710" width="740" height="420" rx="10" fill="#fbfffd" stroke="#00a878" stroke-width="2.2"/>
+  <rect x="1820" y="738" width="110" height="28" rx="14" fill="#00a878"/>
+  <text class="mLabel" x="1844" y="757">模块 6</text>
+  <text class="mTitle" x="1820" y="804" fill="#007a58">单镜头遍历、TTS 与时长基准</text>
+  <line x1="1820" y1="830" x2="2490" y2="830" stroke="#8fe4ca"/>
+
+  <rect x="1850" y="884" width="194" height="70" rx="6" fill="#eafff7" stroke="#00a878"/>
+  <text class="nodeTitle" x="1896" y="910">遍历每个 shot</text>
+  <text class="txt" x="1874" y="932">结构化信息提取镜头字段</text>
+
+  <rect x="2112" y="884" width="170" height="70" rx="6" fill="#eafff7" stroke="#00a878"/>
+  <text class="nodeTitle" x="2160" y="910">豆包 TTS</text>
+  <text class="txt" x="2148" y="932">文本 → audio_url</text>
+
+  <rect x="2348" y="884" width="150" height="70" rx="6" fill="#eafff7" stroke="#00a878"/>
+  <text class="nodeTitle" x="2388" y="910">时长计算</text>
+  <text class="txt" x="2370" y="932">音频时长</text>
+  <text class="txt" x="2370" y="950">反推视频参数</text>
+
+  <rect x="2000" y="1000" width="340" height="82" rx="6" fill="#ffffff" stroke="#b5e5d5"/>
+  <text class="nodeTitle" x="2070" y="1026">为什么单独成模块</text>
+  <text class="txt" x="2026" y="1048">TTS 不是素材分支的附属动作，它定义了每个镜头</text>
+  <text class="txt" x="2026" y="1066">的视频时长、字幕节奏和剪映时间线。</text>
+
+  <path class="thin" d="M2044 919 H2112"/>
+  <path class="thin" d="M2282 919 H2348"/>
+  <path class="arrow" d="M1594 1024 C1680 1024, 1705 919, 1788 919"/>
+
+  <!-- Module 7 -->
+  <rect x="72" y="1230" width="960" height="450" rx="10" fill="#fffaf5" stroke="#ff7a1a" stroke-width="2.2"/>
+  <rect x="104" y="1258" width="110" height="28" rx="14" fill="#ff7a1a"/>
+  <text class="mLabel" x="128" y="1277">模块 7</text>
+  <text class="mTitle" x="104" y="1324" fill="#c2410c">视觉素材生成路由</text>
+  <line x1="104" y1="1350" x2="996" y2="1350" stroke="#ffbd8a"/>
+
+  <polygon points="232,1410 318,1460 232,1510 146,1460" fill="#ffffff" stroke="#ff7a1a" stroke-width="2"/>
+  <text class="nodeTitle" x="210" y="1452">is_ip?</text>
+  <text class="tiny" x="194" y="1472">是否含 IP</text>
+
+  <polygon points="488,1410 584,1460 488,1510 392,1460" fill="#ffffff" stroke="#ff7a1a" stroke-width="2"/>
+  <text class="nodeTitle" x="456" y="1452">method?</text>
+  <text class="tiny" x="446" y="1472">Image2Video?</text>
+
+  <rect x="118" y="1550" width="184" height="70" rx="6" fill="#fff4ed" stroke="#ff7a1a"/>
+  <text class="nodeTitle" x="150" y="1576">IP + 图生视频</text>
+  <text class="txt" x="142" y="1598">带 IP 形象约束</text>
+
+  <rect x="348" y="1550" width="184" height="70" rx="6" fill="#fff4ed" stroke="#ff7a1a"/>
+  <text class="nodeTitle" x="380" y="1576">IP + 首尾帧</text>
+  <text class="txt" x="374" y="1598">首尾帧保持形象</text>
+
+  <rect x="578" y="1550" width="184" height="70" rx="6" fill="#fff4ed" stroke="#ff7a1a"/>
+  <text class="nodeTitle" x="602" y="1576">非 IP + 图生视频</text>
+  <text class="txt" x="602" y="1598">文/图生图 → URL → 即梦</text>
+
+  <rect x="808" y="1550" width="184" height="70" rx="6" fill="#fff4ed" stroke="#ff7a1a"/>
+  <text class="nodeTitle" x="830" y="1576">非 IP + 首尾帧</text>
+  <text class="txt" x="832" y="1598">首尾帧图 → URL → 即梦</text>
+
+  <rect x="660" y="1418" width="280" height="76" rx="6" fill="#ffffff" stroke="#f59e0b"/>
+  <text class="nodeTitle" x="718" y="1444">对应真实工具节点</text>
+  <text class="txt" x="690" y="1466">即梦文/图生图、图生视频、首尾帧生视频</text>
+  <text class="txt" x="690" y="1484">HTTP 请求与多处 URL 提取代码</text>
+
+  <path class="thin" d="M2423 954 C2423 1190, 232 1190, 232 1410"/>
+  <path class="thin" d="M318 1460 H392"/>
+  <path class="dash" d="M232 1510 V1550"/>
+  <path class="dash" d="M488 1510 C488 1532, 440 1526, 440 1550"/>
+  <path class="dashGray" d="M488 1510 C488 1536, 670 1528, 670 1550"/>
+  <path class="dashGray" d="M584 1460 C720 1460, 900 1518, 900 1550"/>
+
+  <!-- Module 8 -->
+  <rect x="1160" y="1230" width="580" height="450" rx="10" fill="#f8fbff" stroke="#5b7cfa" stroke-width="2.2"/>
+  <rect x="1192" y="1258" width="110" height="28" rx="14" fill="#5b7cfa"/>
+  <text class="mLabel" x="1216" y="1277">模块 8</text>
+  <text class="mTitle" x="1192" y="1324" fill="#3745c9">镜头结果聚合</text>
+  <line x1="1192" y1="1350" x2="1700" y2="1350" stroke="#b7c2ff"/>
+
+  <rect x="1218" y="1410" width="210" height="72" rx="6" fill="#ffffff" stroke="#8ea2ff"/>
+  <text class="nodeTitle" x="1268" y="1436">URL 提取代码</text>
+  <text class="txt" x="1246" y="1458">从各工具返回中提取</text>
+  <text class="txt" x="1246" y="1476">video_url / image_url</text>
+
+  <rect x="1492" y="1410" width="200" height="72" rx="6" fill="#ffffff" stroke="#8ea2ff"/>
+  <text class="nodeTitle" x="1540" y="1436">变量聚合器</text>
+  <text class="txt" x="1520" y="1458">统一四条分支的结果</text>
+  <text class="txt" x="1520" y="1476">避免下游关心路径差异</text>
+
+  <rect x="1348" y="1532" width="220" height="72" rx="6" fill="#eef2ff" stroke="#5b7cfa"/>
+  <text class="nodeTitle" x="1402" y="1558">代码执行 13</text>
+  <text class="txt" x="1374" y="1580">video_url + audio_url</text>
+  <text class="txt" x="1374" y="1598">duration + caption</text>
+
+  <path class="arrow" d="M992 1585 C1060 1585, 1088 1446, 1218 1446"/>
+  <path class="thin" d="M1428 1446 H1492"/>
+  <path class="thin" d="M1592 1482 C1592 1528, 1458 1504, 1458 1532"/>
+
+  <!-- Module 9 -->
+  <rect x="1868" y="1230" width="660" height="450" rx="10" fill="#f7fffb" stroke="#00a878" stroke-width="2.2"/>
+  <rect x="1900" y="1258" width="110" height="28" rx="14" fill="#00a878"/>
+  <text class="mLabel" x="1924" y="1277">模块 9</text>
+  <text class="mTitle" x="1900" y="1324" fill="#007a58">剪映草稿、BGM 与最终交付</text>
+  <line x1="1900" y1="1350" x2="2490" y2="1350" stroke="#8fe4ca"/>
+
+  <rect x="1902" y="1394" width="190" height="62" rx="6" fill="#eafff7" stroke="#00a878"/>
+  <text class="nodeTitle" x="1942" y="1420">CapCut 数据组装</text>
+  <text class="txt" x="1926" y="1442">video/audio/caption infos</text>
+
+  <rect x="2142" y="1394" width="150" height="62" rx="6" fill="#eafff7" stroke="#00a878"/>
+  <text class="nodeTitle" x="2180" y="1420">创建草稿</text>
+  <text class="txt" x="2184" y="1442">create_draft</text>
+
+  <rect x="2342" y="1394" width="150" height="62" rx="6" fill="#eafff7" stroke="#00a878"/>
+  <text class="nodeTitle" x="2380" y="1420">添加轨道</text>
+  <text class="txt" x="2364" y="1442">视频/音频/字幕</text>
+
+  <rect x="2002" y="1516" width="190" height="72" rx="6" fill="#eafff7" stroke="#00a878"/>
+  <text class="nodeTitle" x="2058" y="1542">BGM 生成</text>
+  <text class="txt" x="2028" y="1564">LLM6 → LLM5 → Suno</text>
+  <text class="txt" x="2028" y="1582">获取 bgm_infos 后添加</text>
+
+  <rect x="2266" y="1516" width="190" height="72" rx="6" fill="#eafff7" stroke="#00a878"/>
+  <text class="nodeTitle" x="2318" y="1542">最终输出</text>
+  <text class="txt" x="2300" y="1564">批量添加字幕</text>
+  <text class="txt" x="2300" y="1582">结束 output = draft_url</text>
+
+  <path class="arrow" d="M1568 1568 C1710 1568, 1748 1425, 1902 1425"/>
+  <path class="thin" d="M2092 1425 H2142"/>
+  <path class="thin" d="M2292 1425 H2342"/>
+  <path class="thin" d="M2417 1456 C2417 1510, 2361 1490, 2361 1516"/>
+  <path class="thin" d="M2192 1552 H2266"/>
+  <path class="dashGray" d="M2097 1516 C2097 1482, 1997 1482, 1997 1456"/>
+
+  <rect x="72" y="1720" width="2456" height="74" rx="8" fill="#ffffff" stroke="#ccd6e0"/>
+  <text class="logic" x="102" y="1752">模块划分说明</text>
+  <text class="sub" x="232" y="1752">9 个模块来自真实职责边界，不来自参考图数量。模块 7 单独放大，因为它承载 is_ip 与 method 两层路由，是最容易被追问、也最容易画乱的部分。</text>
+  <text class="sub" x="232" y="1778">如果必须压成单屏汇报版，可再折叠模块 7/8；如果用于面试讲解，当前详细版更适合逐步讲清楚。</text>
+</svg>

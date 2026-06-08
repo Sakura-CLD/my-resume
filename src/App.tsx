@@ -12,7 +12,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, Home, Star, BookOpen, Layers, Target, Compass } from 'lucide-react';
 import { projects } from './data';
 
-function Navbar() {
+function Navbar({ currentPage }: { currentPage: number }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
@@ -28,16 +28,18 @@ function Navbar() {
     <>
       <nav className="fixed left-6 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-4">
         <div className="bg-white/40 backdrop-blur-xl border border-white/60 p-4 rounded-full shadow-[0_8px_32px_rgba(31,38,135,0.1)] flex flex-col gap-4">
-          {navLinks.map((link) => {
+          {navLinks.map((link, idx) => {
             const Icon = link.icon;
+            const active = currentPage === idx;
             return (
-              <a 
-                key={link.name} 
-                href={link.href} 
-                className="w-12 h-12 rounded-full font-bold flex items-center justify-center text-slate-500 hover:text-indigo-600 hover:bg-white transition-all shadow-sm group relative"
+              <a
+                key={link.name}
+                href={link.href}
+                className={`w-12 h-12 rounded-full font-bold flex items-center justify-center transition-all shadow-sm group relative
+                  ${active ? 'bg-indigo-600 text-white shadow-indigo-200 shadow-lg' : 'text-slate-500 hover:text-indigo-600 hover:bg-white'}`}
               >
                 <Icon className="w-5 h-5" />
-                <span className="absolute left-full ml-4 px-3 py-1.5 bg-slate-800 text-white text-xs font-bold rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none translate-y-0 shadow-lg">
+                <span className="absolute left-full ml-4 px-3 py-1.5 bg-slate-800 text-white text-xs font-bold rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-lg">
                   {link.name}
                 </span>
               </a>
@@ -90,6 +92,16 @@ export default function App() {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const pageRef = React.useRef(0);
   const isScrolling = React.useRef(false);
+  const [currentPage, setCurrentPage] = useState(0);
+  const [zoom, setZoom] = useState(1);
+
+  React.useEffect(() => {
+    const BASE_HEIGHT = 900;
+    const updateZoom = () => setZoom(Math.min(1, window.innerHeight / BASE_HEIGHT));
+    updateZoom();
+    window.addEventListener('resize', updateZoom);
+    return () => window.removeEventListener('resize', updateZoom);
+  }, []);
 
   React.useEffect(() => {
     const el = containerRef.current;
@@ -110,19 +122,30 @@ export default function App() {
 
       if (next === pageRef.current) return;
       pageRef.current = next;
+      setCurrentPage(next);
       isScrolling.current = true;
       el.scrollTo({ top: next * el.clientHeight, behavior: 'smooth' });
       setTimeout(() => { isScrolling.current = false; }, 800);
     };
 
+    const onScroll = () => {
+      const page = Math.round(el.scrollTop / el.clientHeight);
+      pageRef.current = page;
+      setCurrentPage(page);
+    };
+
     el.addEventListener('wheel', onWheel, { passive: false });
-    return () => el.removeEventListener('wheel', onWheel);
+    el.addEventListener('scroll', onScroll);
+    return () => {
+      el.removeEventListener('wheel', onWheel);
+      el.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   return (
     <div ref={containerRef} className="font-sans text-slate-800 antialiased selection:bg-indigo-200 h-[100dvh] w-full overflow-y-auto overflow-x-hidden scroll-smooth">
-      <Navbar />
-      <main className="w-full">
+      <Navbar currentPage={currentPage} />
+      <main className="w-full" style={{ zoom }}>
         <HeroSection />
         <AdvantagesSection />
         <ProjectSection />

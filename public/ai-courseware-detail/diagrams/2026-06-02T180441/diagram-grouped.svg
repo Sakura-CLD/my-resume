@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1200" viewBox="0 0 2600 1200">
+  <rect x="0" y="0" width="2600" height="1200" fill="#f7faff"/>
+
+  <text x="100" y="92" font-family="Noto Sans SC, Arial" font-size="42" font-weight="700" fill="#172554">顾爷风格化讲稿工作流</text>
+  <text x="100" y="136" font-family="Noto Sans SC, Arial" font-size="22" fill="#64748b">从原文输入到顾爷风格化最终稿：先判断、再理解、再拆解风格、最后生成与润色</text>
+
+  <rect x="92" y="175" width="2350" height="72" rx="8" fill="#ffffff" stroke="#dbeafe" stroke-width="2"/>
+  <text x="132" y="220" font-family="Noto Sans SC, Arial" font-size="24" font-weight="700" fill="#2563eb">总逻辑</text>
+  <text x="250" y="220" font-family="Noto Sans SC, Arial" font-size="24" fill="#1e293b">不是一次“改写”，而是一条带准入门禁、风格拆解和质量校验的内容生产流水线。</text>
+
+  <!-- Module 1 -->
+  <rect x="90" y="315" width="380" height="640" rx="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="120" y="345" width="135" height="34" rx="17" fill="#eef2ff"/>
+  <text x="142" y="368" font-family="Noto Sans SC, Arial" font-size="18" font-weight="700" fill="#4f46e5">模块 1</text>
+  <text x="120" y="420" font-family="Noto Sans SC, Arial" font-size="28" font-weight="700" fill="#1d4ed8">输入与准入判断</text>
+  <line x1="120" y1="452" x2="440" y2="452" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="120" y="486" font-family="Noto Sans SC, Arial" font-size="17" letter-spacing="4" fill="#94a3b8">INPUT GATE</text>
+
+  <rect x="130" y="525" width="300" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="170" y="554" font-family="Noto Sans SC, Arial" font-size="20" font-weight="700" fill="#0f172a">输入字段</text>
+  <text x="170" y="577" font-family="Noto Sans SC, Arial" font-size="15" fill="#475569">text / style / grade / length</text>
+  <text x="170" y="598" font-family="Noto Sans SC, Arial" font-size="15" fill="#475569">subject</text>
+  <line x1="280" y1="600" x2="280" y2="638" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="280,652 271,636 289,636" fill="#94a3b8"/>
+
+  <rect x="130" y="660" width="300" height="70" rx="8" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text x="170" y="689" font-family="Noto Sans SC, Arial" font-size="20" font-weight="700" fill="#7c2d12">目标用户判断</text>
+  <text x="170" y="716" font-family="Noto Sans SC, Arial" font-size="16" fill="#9a3412">grade 是否符合适用对象</text>
+  <line x1="280" y1="735" x2="280" y2="773" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="280,787 271,771 289,771" fill="#94a3b8"/>
+
+  <rect x="130" y="795" width="300" height="70" rx="8" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text x="170" y="824" font-family="Noto Sans SC, Arial" font-size="20" font-weight="700" fill="#7c2d12">学科判断</text>
+  <text x="170" y="851" font-family="Noto Sans SC, Arial" font-size="16" fill="#9a3412">subject 是否为艺术/美术相关</text>
+  <path d="M130 830 C80 830 78 920 130 920" fill="none" stroke="#fb923c" stroke-width="3"/>
+  <text x="112" y="906" font-family="Noto Sans SC, Arial" font-size="16" fill="#ea580c">否</text>
+  <rect x="160" y="890" width="240" height="44" rx="22" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="203" y="919" font-family="Noto Sans SC, Arial" font-size="17" fill="#334155">不进入该流程</text>
+
+  <!-- Arrow 1 -->
+  <line x1="470" y1="635" x2="540" y2="635" stroke="#64748b" stroke-width="4"/>
+  <polygon points="560,635 538,623 538,647" fill="#64748b"/>
+
+  <!-- Module 2 -->
+  <rect x="560" y="315" width="380" height="640" rx="24" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="590" y="345" width="135" height="34" rx="17" fill="#dbeafe"/>
+  <text x="612" y="368" font-family="Noto Sans SC, Arial" font-size="18" font-weight="700" fill="#2563eb">模块 2</text>
+  <text x="590" y="420" font-family="Noto Sans SC, Arial" font-size="28" font-weight="700" fill="#1d4ed8">原文理解与结构化</text>
+  <line x1="590" y1="452" x2="910" y2="452" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="590" y="486" font-family="Noto Sans SC, Arial" font-size="17" letter-spacing="4" fill="#94a3b8">CONTENT UNDERSTANDING</text>
+
+  <rect x="600" y="555" width="300" height="86" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="640" y="589" font-family="Noto Sans SC, Arial" font-size="20" font-weight="700" fill="#1e3a8a">原始文本结构化分析</text>
+  <text x="640" y="613" font-family="Noto Sans SC, Arial" font-size="15" fill="#1d4ed8">段落、切分点、字数、逻辑</text>
+  <text x="640" y="634" font-family="Noto Sans SC, Arial" font-size="15" fill="#1d4ed8">与注意事项</text>
+  <line x1="750" y1="646" x2="750" y2="690" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="750,704 741,688 759,688" fill="#94a3b8"/>
+
+  <rect x="600" y="715" width="300" height="86" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="640" y="749" font-family="Noto Sans SC, Arial" font-size="20" font-weight="700" fill="#1e3a8a">原文大纲分析</text>
+  <text x="640" y="776" font-family="Noto Sans SC, Arial" font-size="16" fill="#1d4ed8">章节层级、论证链路与关键信息</text>
+
+  <!-- Arrow 2 -->
+  <line x1="940" y1="635" x2="1010" y2="635" stroke="#64748b" stroke-width="4"/>
+  <polygon points="1030,635 1008,623 1008,647" fill="#64748b"/>
+
+  <!-- Module 3 -->
+  <rect x="1030" y="275" width="430" height="720" rx="24" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
+  <rect x="1060" y="305" width="135" height="34" rx="17" fill="#ede9fe"/>
+  <text x="1082" y="328" font-family="Noto Sans SC, Arial" font-size="18" font-weight="700" fill="#7c3aed">模块 3</text>
+  <text x="1060" y="380" font-family="Noto Sans SC, Arial" font-size="28" font-weight="700" fill="#6d28d9">顾爷风格化拆解</text>
+  <line x1="1060" y1="412" x2="1430" y2="412" stroke="#ddd6fe" stroke-width="2"/>
+  <text x="1060" y="446" font-family="Noto Sans SC, Arial" font-size="17" letter-spacing="4" fill="#a78bfa">STYLE DECOMPOSITION</text>
+
+  <rect x="1080" y="495" width="340" height="70" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
+  <text x="1120" y="538" font-family="Noto Sans SC, Arial" font-size="21" font-weight="700" fill="#3b0764">顾爷性格</text>
+  <line x1="1250" y1="570" x2="1250" y2="604" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="1250,618 1241,602 1259,602" fill="#94a3b8"/>
+
+  <rect x="1080" y="630" width="340" height="70" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
+  <text x="1120" y="673" font-family="Noto Sans SC, Arial" font-size="21" font-weight="700" fill="#3b0764">顾爷语言风格</text>
+  <line x1="1250" y1="705" x2="1250" y2="739" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="1250,753 1241,737 1259,737" fill="#94a3b8"/>
+
+  <rect x="1080" y="765" width="340" height="70" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
+  <text x="1120" y="808" font-family="Noto Sans SC, Arial" font-size="21" font-weight="700" fill="#3b0764">顾爷比喻例子分析</text>
+  <line x1="1250" y1="840" x2="1250" y2="874" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="1250,888 1241,872 1259,872" fill="#94a3b8"/>
+
+  <rect x="1080" y="900" width="340" height="70" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
+  <text x="1120" y="943" font-family="Noto Sans SC, Arial" font-size="21" font-weight="700" fill="#3b0764">顾爷包袱/包装策略</text>
+
+  <!-- Arrow 3 -->
+  <line x1="1460" y1="635" x2="1530" y2="635" stroke="#64748b" stroke-width="4"/>
+  <polygon points="1550,635 1528,623 1528,647" fill="#64748b"/>
+
+  <!-- Module 4 -->
+  <rect x="1550" y="315" width="380" height="640" rx="24" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
+  <rect x="1580" y="345" width="135" height="34" rx="17" fill="#e0f2fe"/>
+  <text x="1602" y="368" font-family="Noto Sans SC, Arial" font-size="18" font-weight="700" fill="#0284c7">模块 4</text>
+  <text x="1580" y="420" font-family="Noto Sans SC, Arial" font-size="28" font-weight="700" fill="#0369a1">顾爷风格化包装</text>
+  <line x1="1580" y1="452" x2="1900" y2="452" stroke="#bae6fd" stroke-width="2"/>
+  <text x="1580" y="486" font-family="Noto Sans SC, Arial" font-size="17" letter-spacing="4" fill="#7dd3fc">STYLE PACKAGING</text>
+
+  <rect x="1590" y="555" width="300" height="76" rx="8" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+  <text x="1630" y="602" font-family="Noto Sans SC, Arial" font-size="21" font-weight="700" fill="#0c4a6e">风格化策略</text>
+  <line x1="1740" y1="636" x2="1740" y2="676" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="1740,690 1731,674 1749,674" fill="#94a3b8"/>
+
+  <rect x="1590" y="705" width="300" height="76" rx="8" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+  <text x="1630" y="752" font-family="Noto Sans SC, Arial" font-size="21" font-weight="700" fill="#0c4a6e">分段改写规则</text>
+  <line x1="1740" y1="786" x2="1740" y2="826" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="1740,840 1731,824 1749,824" fill="#94a3b8"/>
+
+  <rect x="1590" y="855" width="300" height="76" rx="8" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+  <text x="1630" y="902" font-family="Noto Sans SC, Arial" font-size="21" font-weight="700" fill="#0c4a6e">顾爷风格化初稿</text>
+
+  <!-- Arrow 4 -->
+  <line x1="1930" y1="635" x2="2000" y2="635" stroke="#64748b" stroke-width="4"/>
+  <polygon points="2020,635 1998,623 1998,647" fill="#64748b"/>
+
+  <!-- Module 5 -->
+  <rect x="2020" y="315" width="380" height="640" rx="24" fill="#ffffff" stroke="#99f6e4" stroke-width="2"/>
+  <rect x="2050" y="345" width="135" height="34" rx="17" fill="#ccfbf1"/>
+  <text x="2072" y="368" font-family="Noto Sans SC, Arial" font-size="18" font-weight="700" fill="#0f766e">模块 5</text>
+  <text x="2050" y="420" font-family="Noto Sans SC, Arial" font-size="28" font-weight="700" fill="#0f766e">顾爷风格化润色</text>
+  <line x1="2050" y1="452" x2="2370" y2="452" stroke="#99f6e4" stroke-width="2"/>
+  <text x="2050" y="486" font-family="Noto Sans SC, Arial" font-size="17" letter-spacing="4" fill="#5eead4">QUALITY POLISH</text>
+
+  <rect x="2060" y="555" width="300" height="76" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="2100" y="602" font-family="Noto Sans SC, Arial" font-size="21" font-weight="700" fill="#064e3b">顾爷式完整性检查</text>
+  <line x1="2210" y1="636" x2="2210" y2="676" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="2210,690 2201,674 2219,674" fill="#94a3b8"/>
+
+  <rect x="2060" y="705" width="300" height="76" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="2100" y="752" font-family="Noto Sans SC, Arial" font-size="21" font-weight="700" fill="#064e3b">语言润色</text>
+  <line x1="2210" y1="786" x2="2210" y2="826" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="2210,840 2201,824 2219,824" fill="#94a3b8"/>
+
+  <rect x="2060" y="855" width="300" height="76" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="2100" y="902" font-family="Noto Sans SC, Arial" font-size="21" font-weight="700" fill="#064e3b">最终稿输出</text>
+
+  <!-- Final -->
+  <line x1="2400" y1="635" x2="2470" y2="635" stroke="#64748b" stroke-width="4"/>
+  <polygon points="2490,635 2468,623 2468,647" fill="#64748b"/>
+  <rect x="2490" y="597" width="70" height="76" rx="35" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="2508" y="642" font-family="Noto Sans SC, Arial" font-size="20" font-weight="700" fill="#334155">结束</text>
+
+  <!-- Legend -->
+  <rect x="100" y="1040" width="2350" height="72" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <circle cx="145" cy="1076" r="12" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text x="168" y="1083" font-family="Noto Sans SC, Arial" font-size="18" fill="#475569">准入判断</text>
+  <circle cx="300" cy="1076" r="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="323" y="1083" font-family="Noto Sans SC, Arial" font-size="18" fill="#475569">原文理解</text>
+  <circle cx="465" cy="1076" r="12" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
+  <text x="488" y="1083" font-family="Noto Sans SC, Arial" font-size="18" fill="#475569">风格拆解</text>
+  <circle cx="630" cy="1076" r="12" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+  <text x="653" y="1083" font-family="Noto Sans SC, Arial" font-size="18" fill="#475569">风格包装</text>
+  <circle cx="795" cy="1076" r="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="818" y="1083" font-family="Noto Sans SC, Arial" font-size="18" fill="#475569">质检润色</text>
+  <text x="1070" y="1083" font-family="Noto Sans SC, Arial" font-size="18" fill="#64748b">大模块用于讲清“这一组节点在解决同一类问题”，小节点用于解释实际执行步骤。</text>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "visual-explainer": {
+      "source": "nicobailon/visual-explainer",
+      "sourceType": "github",
+      "skillPath": "plugins/visual-explainer/SKILL.md",
+      "computedHash": "af1b98dda4cc5aeec848c2e97e0f8dcd4461ba22c34abc4c13852af4e8e41cb8"
+    }
+  }
+}

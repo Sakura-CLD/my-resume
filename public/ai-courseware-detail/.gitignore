@@ -1,0 +1,6 @@
+# 大视频文件
+assets/*.mp4
+pages/*/video.mov
+
+# macOS
+.DS_Store

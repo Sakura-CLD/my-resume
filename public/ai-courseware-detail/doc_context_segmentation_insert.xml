@@ -1,0 +1,24 @@
+<callout emoji="📌" background-color="light-blue" border-color="blue">
+  <p><b>本次重点：</b>这条工作流最值得讲的不是“能改写”，而是它先通过表演颗粒切分控制每段的知识闭环，再通过前后文滑窗把每个片段放回整节课语境里改写，从而减少脚本断裂、突兀转场和上下文抢词。</p>
+</callout>
+<h2>重点机制 A：为了保证改编时上下文衔接，工作流做了什么调整</h2>
+<table>
+  <thead><tr><th background-color="light-gray">调整点</th><th background-color="light-gray">工作流中的实现</th><th background-color="light-gray">解决的问题</th></tr></thead>
+  <tbody>
+    <tr><td>切分后重新补上下文</td><td>数据对齐与合并节点在每个片段上新增 <code>prev_context_hint</code> 和 <code>next_context_hint</code>，分别取上一段结尾和下一段开头作为滑窗提示。</td><td>单段进入改写节点时不再是孤立文本，能知道前面讲到哪里、后面要接什么。</td></tr>
+    <tr><td>把上下文传入改写 Prompt</td><td>语料改编节点显式读取“前情提要（上一段结尾）”和“后文预告（下一段开头）”。</td><td>改写出的入场旁白能承接上一段，出场旁白能给下一段铺垫。</td></tr>
+    <tr><td>禁止抢下一段核心词</td><td>改写 Prompt 要求出场旁白不能提前说出下一段的核心实体词、人名、年份和专有名词。</td><td>避免上一段结尾把下一段开头讲完，导致后续片段失去悬念或重复。</td></tr>
+    <tr><td>旁白桥接机制</td><td>策略 B、C、E 都要求根据前情和后文设计 Hook 与 Bridge。</td><td>让跨时空访谈、主人翁故事、独白这类高表演化片段仍能和课程主线咬合。</td></tr>
+  </tbody>
+</table>
+<h2>重点机制 B：表演颗粒切分遵从什么原则</h2>
+<table>
+  <thead><tr><th background-color="light-gray">原则</th><th background-color="light-gray">具体含义</th><th background-color="light-gray">为什么重要</th></tr></thead>
+  <tbody>
+    <tr><td>原文逐字保真</td><td>切分只决定边界，不改写、不润色、不补词；所有 <code>content</code> 拼接后应等于原始讲稿。</td><td>保护艺术史事实和后续策略判断的输入可信度。</td></tr>
+    <tr><td>虚拟幻灯片原则</td><td>当观众注意力从一个对象、场景、作品或论点切换到另一个对象时，就像换一页 PPT，需要切出新颗粒。</td><td>颗粒边界跟随认知焦点，而不是机械按字数切。</td></tr>
+    <tr><td>画作出现优先切</td><td>当显著画作名称或画作展示句出现时，在该句前立即切分，让画作呈现段成为新颗粒开头。</td><td>保证视觉素材、画面描述和表演方案能够对齐。</td></tr>
+    <tr><td>完整知识闭环</td><td>每个颗粒要讲完一个观看、分析、语境或升华单元，不能切在光线、构图、理论解释的一半。</td><td>避免改写节点拿到半句话或半个论证，导致脚本不完整。</td></tr>
+    <tr><td>识别五类切分信号</td><td>视觉引导、画作切换、时空转换、逻辑推演、情感升华，都会触发边界判断。</td><td>让颗粒既适合导演策略判断，也适合后续批量生成。</td></tr>
+  </tbody>
+</table>

@@ -1,0 +1,35 @@
+flowchart LR
+    Start([开始：输入原文与参数])
+    Inputs["输入字段<br/>text 原文<br/>style 风格<br/>grade 年级/对象<br/>length 字数<br/>subject 学科"]
+    Audience{"目标用户判断<br/>grade 是否为成人"}
+    Subject{"学科判断<br/>subject 是否为艺术/美术相关"}
+    Struct["原始文本结构化分析<br/>把原文拆成段落、切分点、字数、逻辑与注意事项"]
+    Outline["原文大纲分析<br/>提炼章节层级、论证链路与关键信息"]
+    Persona["顾爷性格<br/>建立讲述者人设：懂行、嘴毒、亲切、会调侃"]
+    Language["顾爷语言风格<br/>提炼口语节奏、短句、反问、转折和评价腔"]
+    Metaphor["顾爷比喻例子分析<br/>把抽象概念转成生活化、戏剧化类比"]
+    Humor["顾爷包袱策略<br/>设计吐槽、悬念、反差与收束"]
+    Strategy["风格化策略<br/>生成每段改写规则：保留信息，改变表达"]
+    Check["顾爷式完整性检查<br/>核对原文要点、不新增硬事实、不丢逻辑"]
+    Polish["语言润色<br/>统一口吻、节奏、可讲性和段落衔接"]
+    Output["顾爷风格化讲稿最终稿<br/>输出可直接讲解/录制的文本"]
+    End([结束])
+    Stop([结束：不进入该风格化流程])
+
+    Start --> Inputs --> Audience
+    Audience -- 是 --> Subject
+    Audience -- 否 --> Stop
+    Subject -- 是 --> Struct --> Outline --> Persona --> Language --> Metaphor --> Humor --> Strategy --> Check --> Polish --> Output --> End
+    Subject -- 否 --> Stop
+
+    classDef gate fill:#fff7ed,stroke:#f97316,stroke-width:2px,color:#431407;
+    classDef analysis fill:#eef6ff,stroke:#2563eb,stroke-width:2px,color:#172554;
+    classDef flavor fill:#f5f0ff,stroke:#7c3aed,stroke-width:2px,color:#2e1065;
+    classDef quality fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#064e3b;
+    classDef terminal fill:#f8fafc,stroke:#64748b,stroke-width:2px,color:#0f172a;
+
+    class Audience,Subject gate;
+    class Struct,Outline analysis;
+    class Persona,Language,Metaphor,Humor,Strategy flavor;
+    class Check,Polish,Output quality;
+    class Start,Inputs,End,Stop terminal;

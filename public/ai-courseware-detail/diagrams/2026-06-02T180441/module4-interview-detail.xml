@@ -1,0 +1,31 @@
+<h4>面试追问：模块 4 输出什么？</h4>
+<p>模块 4 的输出是“包装策略说明书”，它会告诉后续的风格化策略制定和改写节点：这篇讲稿应该套用哪一种表达包装、包装强度是多少、哪些结构标记或语言方式可以用、哪些不能用。</p>
+<table>
+  <colgroup><col width="150"/><col width="260"/><col width="355"/></colgroup>
+  <thead>
+    <tr><th background-color="light-gray">策略分支</th><th background-color="light-gray">输出内容</th><th background-color="light-gray">示例</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>顾爷策略</b></td>
+      <td>输出口语化讲解节奏、犀利点评点、可用比喻、包袱位置、段落收束方式。</td>
+      <td>把“定义解释”包装成“先别急着背，先看它到底解决了什么问题”，用点评和类比降低理解门槛。</td>
+    </tr>
+    <tr>
+      <td><b>侦探/探险策略</b></td>
+      <td>输出任务设定、角色定位、线索结构、闯关步骤、庆祝式结尾。</td>
+      <td>把“学习分类方法”包装成“整理线索、找到规律、完成任务”的小侦探流程。</td>
+    </tr>
+    <tr>
+      <td><b>常规风格化策略</b></td>
+      <td>输出更克制的表达优化规则：保留原文结构，只调整语气、顺序、过渡和可读性。</td>
+      <td>对严肃题材只做清晰化和口语化，不加入玩笑、游戏化称呼或强剧情包装。</td>
+    </tr>
+  </tbody>
+</table>
+<callout emoji="🧭" background-color="light-green" border-color="green" text-color="green">
+  <p><b>产品设计重点：</b>模块 4 不是“越有趣越好”，而是控制包装强度。它解决的是 AI 产品里的策略路由问题：什么时候该强包装，什么时候该弱包装，什么时候应该只做常规润色。</p>
+</callout>
+<callout emoji="🎤" background-color="light-yellow" border-color="yellow" text-color="yellow">
+  <p><b>面试回答口径：</b>“我把包装策略做成分流，是为了避免所有内容都被同一种风格覆盖。比如概念讲解可以用侦探/探险降低理解难度，顾爷策略适合做有个人风格的讲解，但严肃或审美类内容更适合常规风格化。”</p>
+</callout>
